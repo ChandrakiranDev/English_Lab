@@ -1,0 +1,2226 @@
+Vocabularies for architecture and system design
+
+1. "Tool-agnostic"
+Meaning: Not tied to any specific programming language, framework, database, cloud provider, or software tool.
+-> agnostic = not dependent on one specific technology, platform, language, or vendor.
+ 
+2. trade-off :
+a situation where you gain one benefit but have to give up another.
+In other words:
+You cannot have everything. To get one advantage, you must accept one disadvantage.
+ 
+3. last for years:
+remain useful and continue working for many years.
+ 
+4. vendor
+a person or company that sells products or services to another person or company.
+In IT, a vendor is usually a company that provides software, hardware, cloud services, or other technology solutions.
+ 
+5. In Scope
+✅ Meaning / Definition (Simple English)
+In scope means:
+included in the project, task, or requirement.
+ 
+6. Out of Scope
+✅ Meaning / Definition (Simple English)
+Out of scope means:
+not included in the project or current work.
+It means:
+We are not expected to do it right now.
+ 
+7. Deliberate (Adjective)
+done intentionally or on purpose, not by accident.
+ 
+8. Modules
+a 'self-contained' part of a software application that performs a specific responsibility.
+Think of a module as a building block of your application.
+Each module has one main job.
+ 
+9. Cohesion
+how closely related the responsibilities inside a module, class, or component are.
+A module has high cohesion if:
+everything inside it works together for one clear purpose.
+ 
+10. Coupling:
+How much one module depends on another module.
+Ask yourself:
+"If I change Module A, will Module B also break?"
+If yes, the modules are tightly connected.
+ 
+11. domain:
+- What business is this software built for?
+Examples:
+Banking software → Banking domain
+Hospital software → Healthcare domain
+- The domain is the business itself, while the domain rules are the rules that govern that business. That's why, in architectures like Clean Architecture, the domain is kept at the center—because the business is usually more important and changes much less often than the technologies used to implement it.
+ 
+12. Scale
+Scale means the size, capacity, extent, or level at which something exists, operates, or can grow.
+Think of it as answering the question:
+"How big?", "How much?", or "How many?
+ 
+13. Design for failure
+When you design your software, assume that something will fail one day.
+Don't design your system thinking:
+❌ "Everything will always work."
+Instead think:
+✅ "Failures will happen. My system should be ready for them."
+ 
+14. ility
+Here, "-ility" does not literally mean the English suffix.
+The author is referring to software quality attributes, many of which end in "-ility".
+General Pattern
+Adjective  →  Noun
+ 
+reliable   → reliability
+available  → availability
+scalable   → scalability
+flexible   → flexibility
+compatible → compatibility
+Notice that -able/-ible often changes to -ability/-ibility.
+- These describe how good a system is in different aspects. 
+ 
+============================================================
+ 
+15. Functional Requirements  vs Non-Functional Requirements (NFRs). vs Quality
+Attributes :
+ 
+Functional Requirements vs Non-Functional Requirements (NFRs) vs Quality Attributes
+ 
+1. Functional Requirements (FR)
+Definition:
+Functional Requirements describe WHAT the system should do. They define the features and business functions of the application.
+ 
+Key Question:
+"What should the system do?"
+ 
+Examples:
+- User can log in.
+- User can create an order.
+- User can upload a file.
+- Admin can delete a post.
+ 
+------------------------------------------------------------
+ 
+2. Non-Functional Requirements (NFRs)
+ 
+Definition:
+Non-Functional Requirements describe HOW WELL the system should perform its functions. They specify measurable expectations for the system's quality.
+ 
+Key Question:
+"How well should the system perform?"
+ 
+Examples:
+- Login response time must be less than 2 seconds.
+- The system must support 100,000 concurrent users.
+- System availability must be 99.9%.
+- All sensitive data must be encrypted.
+ 
+------------------------------------------------------------
+ 
+3. Quality Attributes
+Quality Attributes are the characteristics or qualities of a software system. They represent the areas of quality that architects consider when designing a system.
+ 
+Key Question:
+"What quality is important?"
+ 
+Common Quality Attributes:
+- Performance
+- Scalability
+- Availability
+- Reliability
+- Maintainability
+- Security
+- Usability
+- Testability
+- Portability
+- Observability
+- Recoverability
+ 
+------------------------------------------------------------
+ 
+Relationship
+ 
+Functional Requirement
+    ↓
+Describes WHAT the system does.
+ 
+Quality Attribute
+    ↓
+Identifies WHICH quality matters.
+ 
+Non-Functional Requirement
+    ↓
+Defines a measurable goal for that quality.
+ 
+Example:
+ 
+Functional Requirement:
+- User can search products.
+ 
+Quality Attribute:
+- Performance.
+ 
+Non-Functional Requirement:
+- Product search must return results within 500 milliseconds.
+ 
+------------------------------------------------------------
+ 
+Easy Way to Remember
+ 
+Functional Requirement = WHAT the system does.
+Quality Attribute = WHICH quality is important.
+Non-Functional Requirement = HOW MUCH or HOW WELL that quality must be achieved.
+ 
+Examples:
+ 
+Functional Requirement:
+- User can place an order.
+ 
+Quality Attribute:
+- Performance
+ 
+Non-Functional Requirement:
+- Order placement must complete within 2 seconds.
+ 
+Functional Requirement:
+- User can log in.
+ 
+Quality Attribute:
+- Security
+ 
+Non-Functional Requirement:
+- Login must use multi-factor authentication and all passwords must be securely hashed.
+================================================================
+ 
+16. Concrete vs vague(అస్పష్టమైన) :
+Concrete
+✅ Meaning (Simple English)
+Concrete means:
+Clearly defined with specific details, numbers, or conditions so that everyone understands exactly what is expected.  = స్పష్టమైన 
+Vague:
+of uncertain, indefinite, or unclear character or meaning.
+ 
+17. Stimulus :
+In software architecture, stimulus means:
+An event, action, or request that causes the system to respond.
+Think of it as:
+"What happens that triggers the system?"
+ 
+18. Artifact :
+This word is often confusing.
+Artifact means:
+The part of the system that is affected by the stimulus.
+It answers:
+Which component or resource is involved?
+Examples
+Login API
+Payment Service
+Database
+Cache
+Authentication Module
+Order Service
+ 
+19. Environment :
+The condition under which the stimulus occurs.
+Examples :
+Normal operation
+Peak load
+Production
+During maintenance
+Database unavailable
+ 
+20. replica :
+-A replica is:
+ 
+An exact copy of data stored on another database or server.
+ 
+Or simply:
+ 
+A replica is a duplicate copy of the original data.
+ 
+Its main purpose is to improve:
+ 
+Availability
+Reliability
+Read performance
+Fault tolerance
+ 
+Usually:
+ 
+Write
+Application
+ 
+↓
+ 
+Primary Database
+ 
+Only the Primary handles writes.
+ 
+Read
+Application
+ 
+↓
+ 
+Replica 1
+ 
+or
+ 
+Replica 2
+ 
+or
+ 
+Replica 3
+ 
+Many users can read simultaneously.
+ 
+This reduces the load on the Primary Database
+ 
+ 
+21. Latency :
+Latency is the time delay between requesting an operation and receiving its result.
+-The important idea is delay.
+Simple Definition
+Latency = How long you wait before you get the result.
+Examples
+1. API Request
+Client sends request
+        │
+        ▼
+Server processes
+        │
+        ▼
+Client receives response
+Latency = Total waiting time for the client.
+ 
+2. Database Query
+Application asks database
+↓
+Database executes query
+↓
+Database returns result
+Latency = Time from sending the query until getting the result.
+ 
+3. Disk Read
+Application requests file
+ 
+↓
+ 
+Disk reads data
+ 
+↓
+ 
+Data returned
+Latency = Time to get the requested data.
+Important Difference: Latency vs Processing Time
+These are not always the same.
+Imagine:
+Network to server      = 20 ms
+Waiting in queue       = 10 ms
+Processing             = 50 ms
+Network back to client = 20 ms
+Processing Time
+Only the work:
+50 ms
+Latency (End-to-End)
+Everything the user waits:
+20 + 10 + 50 + 20 = 100 ms
+So:
+Latency ≥ Processing Time
+Latency often includes:
+Waiting
+Network delay
+Queue time
+Processing
+Response transmission
+ 
+ 
+22. Throughput :
+-How many requests or tasks the system can complete in a given period of time.
+- Throughput is the amount of work a system completes per unit of time.
+Examples:
+2,000 requests/second
+500 transactions/second
+100 messages/second
+ 
+23. Data Locality :
+- Keeping data close to the application, service, or processor that uses it most often, so it can be accessed faster.
+- The closer the data is to where it is needed, the faster and more efficient the system becomes.
+ 
+24. Partitioning / Sharding :
+Partitioning
+Partitioning
+Partitioning means splitting a large dataset into smaller parts (partitions).
+- Divide one large dataset into smaller pieces.
+Sharding
+-A type of partitioning where data is distributed across multiple database servers (shards).
+A shard is usually an independent database (or an independent database instance), and each shard typically runs on its own server (or virtual machine/container).
+Every sharding is partitioning, but not every partitioning is sharding.
+ 
+25. Horizontal Scale vs Vertical Scaling :
+- Vertical Scaling (Scale Up)
+Increase the power of a single server by adding more CPU, RAM, storage, or other resources.
+In simple words:
+Make one server bigger and more powerful.
+ 
+- Horizontal Scaling (Scale Out)
+- Increase capacity by adding more servers instead of making one server larger.
+In simple words:
+Add more servers.
+ 
+26. Back-pressure :
+A mechanism that slows down or limits incoming work when a system cannot process requests fast enough.
+In simple words:
+Don't allow work to enter faster than the system can handle it.
+ 
+27. Redundency :
+Having extra or duplicate components so that if one fails, another can continue the work.
+In simple words:
+Keep a backup ready before a failure happens.
+-Redundancy is the practice of adding duplicate or backup components—such as servers, databases, network links, or power supplies—so that if one component fails, another can immediately take over. It improves availability, reliability, and fault tolerance but increases cost and operational complexity.
+ 
+28. Failover,  Isolation, Graceful Degradation :
+Failover :
+Failover is the automatic transfer of work from a failed component to a healthy backup component, ensuring service continuity.
+Isolation :
+Keeping something separate from others so that it does not affect them and they do not affect it.
+Isolation is the architectural practice of containing failures within one component or service so they do not affect the rest of the system.
+Graceful Degradation :
+1️⃣ Graceful:
+Graceful means smooth, controlled, and without causing major problems.
+- Handling a situation calmly and properly instead of failing suddenly.
+2️⃣ Degradation:
+Degradation means becoming worse than before.
+-A reduction in quality, performance, or capability.
+ 
+Graceful degradation is the ability of a system to continue operating with reduced functionality when one or more components fail, instead of becoming completely unavailable.
+
+Focus: "What does the user experience during the failure?"
+When one or more components/services fail, the application does not completely stop. Instead:
+- Continue providing the services that are still available.
+- Disable or reduce only the features that depend on the failed component.
+- The user gets partial functionality instead of a complete outage.
+Example:
+Recommendation Service   FAILED
+        |
+        v
+Application Still Works
+   [OK] Login
+   [OK] Browse Products
+   [OK] Place Orders
+   [--] Recommendations
+This is graceful degradation.
+Note: graceful degradation does not necessarily mean the failed service recovers automatically.
+It only describes how the system behaves WHILE the failure exists.
+
+--- Graceful Degradation vs Resilience ---
+Graceful Degradation asks : "What does the user experience during the failure?"
+Resilience asks           : "How does the system handle the failure over time?"
+
+A resilient system:
+- Detects failures.
+- Continues operating as much as possible.
+- Uses techniques like retries, failover, replicas, circuit breakers, durable messaging, etc.
+- Recovers when the failed component becomes available again.
+- Returns to full functionality.
+Example:
+Payment Service Fails
+        |
+        v
+Application Continues Running
+        |
+        v
+Payment Service Restarts
+        |
+        v
+Payments Work Again
+This is resilience.
+
+The Relationship (resilience is the bigger goal):
+Failure
+    |
+    v
+Graceful Degradation
+(Keep useful services running)
+    |
+    v
+Recovery Mechanisms
+(Retry, Failover, Restart, Replicas...)
+    |
+    v
+Full Service Restored
+Everything above together is resilience.
+
+Easy Analogy - a restaurant.
+Normally it has: Kitchen, Cashier, Delivery, Dining.
+Now the delivery team goes on strike.
+Graceful Degradation - the restaurant says:
+   [OK] Dine-in available
+   [OK] Takeaway available
+   [--] Home delivery unavailable
+The restaurant is still serving customers, just with reduced functionality.
+Resilience - the whole story: it keeps serving through the strike, brings the
+delivery team back, and returns to full service.
+
+So: graceful degradation is one part of resilience (the behaviour during failure);
+resilience also covers detection and recovery afterwards.
+
+29. Reliability:
+The ability of a system to perform its expected functions correctly and consistently over time without failures.
+- The system works correctly every time it is supposed to work.
+ 
+30. Idempotency :
+Performing the same operation multiple times produces the same final result as performing it once.
+In simple words:
+If the same request is sent again, it should not create duplicate effects.
+ 
+31. Durable Messaging :
+Durable messaging means:
+Messages are stored safely so they are not lost even if a server crashes.
+ 
+32. Modularity :
+Breaking a large system into smaller, independent modules, where each module has a specific responsibility.
+In simple words:
+Divide a big application into smaller parts, and let each part do one job.
+Example
+Instead of one huge application:
+Application
+Create modules:
+Authentication Module
+ 
+Order Module
+ 
+Payment Module
+ 
+Notification Module
+Each module has its own responsibility.
+ 
+ 
+33. Fitness Functions?
+An automated check or test that continuously verifies whether the software still satisfies an important architectural rule or quality attribute.
+- A fitness function is an automatic guard that checks whether your architecture is still healthy.
+-> A fitness function is executable.
+It is usually:
+Java test code
+Architecture test code
+Static analysis rules
+Build rules
+CI/CD pipeline checks
+Security scan rules
+Performance tests
+Its job is:
+Automatically verify that the source code still follows the architecture.
+ 
+ 
+34. Code Coverage :
+- "Each module should have automated tests that execute at least 80% of its code." ✅
+- Every module should have automated tests that execute at least 80% of its source code. This is a measure of how much code is exercised by the tests, not a measure of how many tests passed.
+ 
+35. Infer :
+- To reach a conclusion from evidence or clues rather than from a direct statement.
+- In simple words:
+To figure something out from clues.
+- Easy Way to Remember
+See → You are told directly.
+Infer → You figure it out from clues.
+Example:
+Direct: "The server is down."
+Infer: "The website is unreachable and all health checks are failing, so I infer that the server is down."
+ 
+36. Correlation ID
+A Correlation ID is:
+A unique identifier attached to a request so it can be tracked across multiple services.
+In simple words:
+It's like a tracking number for one request.
+ 
+Idempotency Key                            Correlation ID
+ 
+Prevents duplicate operations.       Tracks a request across services
+ 
+Used for reliability.                            Used for observability
+ 
+Business purpose                             Monitoring and debugging purpose
+ 
+"Don't perform the same                "Show me everything that happened to this            operation twice."                              request."
+ 
+ 
+ 
+ 
+37. Metrics
+Meaning (Simple English)
+Metrics are:
+Numerical measurements about the health and performance of a system.
+They answer questions like:
+How many requests?
+How much CPU?
+How much memory?
+How long are responses taking?
+Examples
+CPU Usage
+75%
+Memory
+3.2 GB
+API Requests
+1,200 per second
+Response Time
+180 ms
+These are all metrics.
+ 
+38. Disclosure
+Meaning (Simple English): The act of revealing or making information known, especially information that was previously hidden.
+Progressive Disclosure
+Meaning (Simple English)
+Progressive Disclosure means:
+Showing only the information or options that the user needs at the current moment, and revealing more information only when it becomes necessary.
+In simple words:
+Don't show everything at once. Show information step by step.
+ 
+39.but 
+The ability of a system to automatically increase or decrease computing resources based on demand.
+In simple words:
+Add resources when traffic increases, remove them when traffic decreases.
+ 
+40. Normalization vs Denormalization
+Normalization
+Normalization is the process of organizing data so that each piece of information is stored only once, reducing duplicate data and maintaining consistency.
+When the application needs the customer's name, it uses the Customer ID to retrieve it from the Customers table.
+Advantages
+No duplicate data.
+Easier to update information.
+Better data consistency.
+Less storage usage.
+Disadvantages
+Reading data may require joining multiple tables.
+Complex queries can be slightly slower.
+Denormalization
+Denormalization is the process of intentionally storing duplicate data in multiple places to make data retrieval (reading) faster.
+How it works
+Instead of storing only the Customer ID in the Orders table, the database also stores the Customer Name.
+Example:
+Orders Table
+Order ID: 5001
+Customer ID: 101
+Customer Name: Chandra
+Now the application can display the customer's name without looking it up in another table.
+Advantages
+Faster read operations.
+Fewer database joins.
+Better performance for frequently accessed data.
+Disadvantages
+Duplicate data exists.
+Updates become more complicated.
+Higher chance of inconsistent data if one copy is updated but another is not.
+Increased storage usage.
+ 
+41. Trust Boundary :
+The point where data or requests enter from an untrusted source into a trusted system.
+In simple words:
+The border between trusted and untrusted parts of the system.
+Example :
+Internet Users
+↓
+API Gateway
+↓
+Backend Services
+The API Gateway is a trust boundary.
+Why?
+Because requests come from the Internet.
+Anyone can send them.
+ 
+42. Ubiquitous :
+- present, appearing, or found everywhere.
+- In simple words:
+Something that exists everywhere or is very common.
+ 
+43. Bounded :
+Having clear limits or boundaries.
+-Bounded Context means:
+A Bounded Context divides a large business into smaller, well-defined business areas, where each area has its own model, rules, and vocabulary instead of sharing one huge model for everything.
+ 
+44. linguistic :
+relating to language or linguistics.
+a child's linguistic ability
+ 
+45. Strong Candidate :
+A very suitable or likely choice.
+Example:
+Java is a strong candidate for backend development.
+ 
+46. Persist :
+To continue to exist or continue for a long time.
+In software, it most commonly means:
+To permanently save data so it remains available even after the application stops or restarts.
+ 
+47. Entity vs Value Object :
+Entity
+An Entity is a business object with a unique identity. Even if its properties (state) change over time, it is still considered the same object because its identity remains the same.
+Example
+User (Entity)
+User ID: 101
+Name: Chandra
+Status: Silver
+Later:
+User ID: 101
+Name: Chandra Kiran
+Status: Gold
+Although the name and status changed, the User ID is still 101, so it is the same Entity.
+Value Object
+A Value Object is an object without a unique identity. It is completely defined by its attribute values. If the values change, a new Value Object is usually created instead of modifying the existing one.
+Example
+Address
+Street: MG Road
+City: Hyderabad
+PIN: 500001
+Another Address:
+Street: MG Road
+City: Hyderabad
+PIN: 500001
+Since all the values are the same, these two Address objects are considered equal. There is no Address ID.
+ 
+48. Aggregate, Cluster, Variant, Invariant
+- Aggregate
+Meaning (Simple English)
+An Aggregate is a group of closely related Entities and Value Objects that are treated as a single unit. One main Entity, called the Aggregate Root, controls all changes and ensures the business rules are always followed.
+Example :
+An Order Aggregate:
+Order (Aggregate Root)
+OrderItem (Entity)
+Shipping Address (Value Object)
+Money (Value Object)
+All changes must go through the Order.
+- Cluster
+Meaning (Simple English)
+A Cluster is a group of related things that belong together.
+Example
+An Order contains:
+Order
+Order Items
+Address
+Payment
+Together they form a cluster.
+- Variant
+Meaning (Simple English)
+A Variant is a different version or form of the same thing.
+- Invariant
+Meaning (Simple English)
+An Invariant is a business rule or condition that must always remain true. It cannot be violated.
+inventoryExamples
+Order:
+An order must contain at least one item.
+Total amount cannot be negative.
+Bank Account:
+Balance cannot be less than zero (if overdrafts are not allowed).
+ 
+49. Factory
+A component whose job is to create objects.
+A Factory is a DDD building block responsible for creating complex Entities or Aggregates. It hides the complicated object creation process and ensures that every object is created in a valid business state.
+In simple words:
+When creating an object requires multiple steps or business rules, use a Factory instead of creating it directly.
+Hyperlocal Project Example
+Suppose your application creates a ClassifiedPost.
+Business Rules:
+Generate Post ID.
+Title cannot be empty.
+Price cannot be negative.
+Status should be ACTIVE.
+Created Date should be set automatically.
+At least one image must exist.
+Instead of writing all this logic every time:
+ClassifiedPost post = classifiedPostFactory.create(
+    seller,
+    title,
+    price,
+    images,
+    location
+);
+The Factory performs all validations and initialization internally and returns a valid ClassifiedPost.
+ 
+Factory Responsibilities
+A Factory may:
+Create Entities.
+Create Aggregate Roots.
+Create related child objects.
+Apply business rules during creation.
+Set default values.
+Validate required data.
+Return a fully initialized object.
+ 
+50. Context Mapping :
+A Context Map is a diagram or model that shows how different Bounded Contexts communicate, depend on, and interact with each other.
+Why Do We Need Context Mapping?
+Suppose an e-commerce system has these Bounded Contexts:
+Ordering
+Payment
+Shipping
+Inventory
+These contexts cannot work completely independently.
+For example:
+Payment needs Order information.
+Shipping needs Payment confirmation.
+Inventory needs Order details.
+A Context Map documents these relationships.
+ 
+ 
+ 
+51. Kernel vs Shared Kernel :
+Kernel
+A Kernel is:
+The central, core, or most essential part of something.
+In simple words:
+The most important part.
+In Software
+Kernel means:
+The central part that everything depends on.
+Example:
+The Linux Kernel is the core part of the operating system.
+Everything else uses it.
+ 
+Shared Kernel (DDD) :
+A small part of the domain model that two Bounded Contexts share and maintain together.
+Hyperlocal Example
+Suppose your project has:
+Classified Context
+ 
+Meetup Context
+Both need basic user information.
+Instead of:
+ClassifiedUser
+ 
+MeetupUser
+They agree to share:
+User
+ 
+User ID
+ 
+Name
+This becomes the Shared Kernel.
+Each context still has its own additional fields.
+ 
+52. Upstream and Downstream :
+Upstream
+The provider or producer of data, functionality, or services.
+- The system that sends or provides information.
+Downstream
+The consumer of data, functionality, or services provided by another system.
+- The system that receives or uses information.
+Example 1: Order and Shipping
+Suppose:
+Order Service
+↓
+Shipping Service
+The Shipping Service needs Order information.
+Therefore:
+Order Service → Upstream
+Shipping Service → Downstream
+Why?
+Because Shipping depends on
+ 
+ 
+53. Anti-Corruption Layer (ACL) :
+Note: The name sounds like it's about security or hacking, but it is not.
+Here, "corruption" means:
+Preventing another system's model from "polluting" or changing your own domain model.
+meaning : 
+A translation layer between two systems. It converts the upstream system's model into the downstream system's own domain model, so the downstream system doesn't depend directly on the upstream model.
+In simple words:
+It acts like an interpreter between two systems.
+A translation layer between two systems. It converts the upstream system's model into the downstream system's own domain model, so the downstream system doesn't depend directly on the upstream model.
+In simple words:
+It acts like an interpreter between two systems.
+ 
+54. Open Host Service :
+A bounded context that exposes a stable, well-defined interface (such as an API) so that many other systems can use it.
+In simple words:
+One system provides a public API that multiple other systems can consume.
+Example
+Suppose you build:
+User Service
+It exposes:
+GET /users/{id}
+Many systems use it.
+             User Service
+            (Open Host Service)
+ 
+            REST API
+ 
+        /users/{id}
+ 
+         ▲               ▲                  ▲
+ 
+         │              │                 │
+ 
+ Mobile App  Website  Admin Portal
+One API.
+Many consumers.
+This is an Open Host Service.
+ 
+55. Published Language :
+Published Language: A shared, well-documented interchange format between contexts."
+ 
+A Published Language is:
+A common, agreed-upon format that different Bounded Contexts use to exchange information.
+In simple words:
+It is the "language" (data format/schema) that both systems understand.
+ 
+Open Host Service → How systems communicate (API/protocol).
+Published Language → The common format of the data they exchange.
+ 
+ 
+Open Host Service                                   Published Language
+Defines how systems communicate.       Defines what data format they exchange
+ 
+Example: REST API, GraphQL, gRPC
+                                                                       Example: JSON schema, XML schema,                                                                                Protobuf message
+ 
+Communication mechanism.                     Shared data representation
+ 
+ 
+56. Strategic vs Tactical :
+Strategic Design
+Answers:
+"How should we divide the business?"
+Examples:
+Bounded Contexts
+Context Mapping
+Core Domain
+Supporting Subdomain
+Generic Subdomain
+ 
+Tactical Design
+Answers:
+"How should we model the business inside one Bounded Context?"
+Examples:
+Entity
+Value Object
+Aggregate
+Repository
+Factory
+Domain Service
+ 
+57. Buy or Use Off-the-Shelf ⭐
+This is important vocabulary.
+Off-the-Shelf
+Means:
+A ready-made product that you can buy or use immediately.
+ 
+ 
+58. Interface :
+A contract that defines what operations another module can use.
+It does not specify how those operations are implemented.
+Classified Module
+↓
+UserService Interface
+↓
+User Module
+Here, UserService is an internal interface
+It is not a REST API.
+It is simply a Java interface (or a public service class) used inside the same application.
+Example:
+public interface UserService {
+    User getUserById(Long id);
+}
+The Classified module calls:
+userService.getUserById(id);
+No HTTP.
+No REST.
+No network.
+Just a normal method call inside the same JVM.
+ 
+ 
+59. Deployable Artifact, Archive, Java Archive (JAR), Monolith & Microservices :
+=============================================================
+58.1 Deployable Artifact
+A Deployable Artifact is the final output produced after building an application. It is the unit that is deployed and run on a production platform.
+In simple words:
+A deployable artifact is the package or executable that a production server can run.
+ 
+58.2 Archive
+Meaning (Simple English)
+An Archive is a single file that contains multiple files and folders together.
+Examples
+project.zip
+photos.zip
+backup.tar
+These are all archives.
+In simple words:
+Archive = One container file containing many files.
+ 
+58.3 JAR :
+A Java-specific archive format that packages compiled Java code, resources, libraries, and metadata so the JVM can execute the application.
+ 
+58.4 Monolith :
+A software architecture where all business modules are packaged and deployed as one application.
+A Monolith is defined by how the application is packaged and deployed, not by how many servers it uses.
+Example:
+hyperlocal-community.jar
+ 
+├── User Module
+├── Classified Module
+├── Meetup Module
+├── Emergency Module
+└── Business Module
+Everything is inside one deployable artifact.
+ 
+58.5 Modular Monolith :
+A Modular Monolith is a monolith where the code is strictly structured into highly independent, isolated modules inside a single codebase and database.
+Structure
+hyperlocal-community.jar
+ 
+├── User Module
+├── Classified Module
+├── Payment Module
+├── Emergency Module
+└── Business Module
+Still one application,
+but modules have strong boundaries.
+ 
+Deployment
+hyperlocal-community.jar
+Still one deployable.
+ 
+Communication
+Payment Module
+ 
+↓
+ 
+UserService Interface
+ 
+↓
+ 
+User Module
+Modules communicate through internal interfaces.
+They do not access each other's repositories or private classes.
+ 
+Database
+Usually one database,
+but each module owns its tables logically.
+ 
+58.5 Coarse-Grained Services
+Now we split the application into a few large services.
+Structure
+User Service
+ 
+Order Service
+ 
+Payment Service
+ 
+Notification Service
+Each service handles one large business capability.
+ 
+Deployment
+user-service.jar
+ 
+payment-service.jar
+ 
+order-service.jar
+Each service is deployed independently.
+ 
+Communication
+Order Service
+ 
+↓
+ 
+REST API
+ 
+↓
+ 
+Payment Service
+Network communication.
+ 
+Database
+Each service owns its own database.
+User DB
+ 
+Order DB
+ 
+Payment DB
+ 
+ 
+58.6 Microservices :
+A software architecture where business capabilities are split into multiple independently deployable services.
+In a Microservice architecture, each service has its own deployable artifact.
+Example:
+User Service
+ 
+↓
+ 
+user-service.jar
+ 
+Order Service
+ 
+↓
+ 
+order-service.jar
+ 
+Payment Service
+ 
+↓
+ 
+payment-service.jar
+Each service:
+Has its own deployment.
+Can be updated independently.
+Can be scaled independently.
+Usually owns its own database.
+ 
+60. Internal Interface vs Shared Interface :
+- Internal Interface
+An interface used only inside the same application to allow modules to communicate.
+It is not intended for external systems.
+ 
+- Shared Interface (Between Multiple Applications/Consumers)
+Used in Microservices or when exposing functionality to many consumers.
+Example:
+                User Service
+ 
+                 REST API
+ 
+         ▲          ▲          ▲
+ 
+         │          │          │
+ 
+   Mobile App   Web App   Admin Portal
+The REST API is a shared interface because multiple applications use the same interface.
+ 
+Another Example
+Payment Service
+↓
+REST API
+↓
+Order Service
+↓
+Invoice Service
+↓
+Mobile App
+Here, all these consumers use the same interface.
+That interface is shared.
+ 
+Why Is It Called "Shared"?
+Because the same contract is shared among multiple consumers.
+For example:
+GET /users/{id}
+Everyone uses this same API contract.
+  
+61. Cadence :
+A regular rhythm, pace, or frequency of something happening.
+Examples:
+The project team has a weekly cadence of meetings.
+→ The team meets every week in a regular pattern.
+We release software on a two-week cadence.
+→ We release software every two weeks.
+ 
+62. Confined :
+Limited to a particular area, place, or part; not allowed to spread beyond it.
+- Kept within a boundary.
+ 
+63. Autonomy :
+The ability to make decisions and work independently without depending on others.
+ 
+64. Outweighs :
+Is greater than or is more important than.
+Example
+The benefits outweigh the risks.
+Meaning:
+The benefits are greater than the risks.
+ 
+65. Coordination Cost :
+Coordination
+Means:
+Communicating, planning, and synchronizing work with other teams.
+ 
+Cost
+Here,
+Cost means:
+Meetings
+Waiting
+Planning
+Communication
+Delays
+ 
+Together:
+Coordination Cost
+means:
+The time and effort required for teams to work together.
+ 
+66. Spectrum :
+Spectrum means a complete range of different values, types, or possibilities between two ends.
+In software, spectrum often means:
+👉 a range of options, capabilities, or levels
+Examples:
+A spectrum of security controls
+A spectrum of deployment models
+A spectrum of authentication methods
+⚠️ Common Mistakes
+❌ Spectrum = list
+Not exactly.
+List = separate items
+Spectrum = a continuous range between two ends
+ 
+67. Shared schema:
+Schema?
+The structure or organization of a database. It defines tables, columns, relationships, constraints, indexes, etc.
+-A schema is the blueprint or structure of a database.
+Shared Schema?
+Multiple modules or parts of an application use and modify the same set of database tables.
+Suppose your database has:
+ecommerce_db
+ 
+├── users
+├── orders
+├── payments
+├── products
+And your application has:
+Application
+ 
+├── User Module
+├── Order Module
+├── Payment Module
+If all modules can directly access all tables:
+User Module
+    ↓
+users
+orders
+payments
+ 
+Order Module
+    ↓
+users
+orders
+payments
+ 
+Payment Module
+    ↓
+users
+orders
+payments
+This is a shared schema.
+Everyone shares the same database structure.
+ 
+ 
+67. earn their cost :
+To provide enough benefit to justify the cost.
+- To be worth the cost.
+If:
+Benefits ≤ Costs → have not earned their cost.
+If:
+Benefits > Costs → have earned their cost.
+ 
+68. Heterogeneity vs Homogeneity :
+Heterogeneity.                               Homogeneity
+Diversity                                            Uniformity
+Different types                                 Same type
+Variety                                               Consistency
+Heterogeneity
+The presence of different kinds or different types of things.
+- Things are different from each other.
+Homogeneity
+Everything is the same or very similar.
+- Uniformity.
+ 
+68. Anemic :
+Anemic means weak or lacking strength.
+In software:
+Anemic means an object or class has data only and almost no business logic.
+👉 Simple meaning:
+Has data but no intelligence.
+Example
+Suppose you have:
+--------------------------------------------------------------------
+class User {
+    String name;
+    int age;
+}
+--------------------------------------------------------------------
+Only fields.
+No methods.
+No validation.
+No business rules.
+This is an anemic model.
+A better model:
+--------------------------------------------------------------------
+class User {
+ 
+    String name;
+    int age;
+ 
+    void changePassword(){...}
+ 
+    boolean canVote(){...}
+ 
+    void validate(){...}
+}
+--------------------------------------------------------------------do 
+Now the object has:
+data
+behavior
+Not anemic anymore.
+ 
+ 
+69. Segregation :
+Segregation means separating or dividing things into different groups based on a rule or purpose.
+- separating things into different groups
+💻 Software / System Context (VERY IMPORTANT)
+In software, segregation means separating responsibilities, data, or functionality.
+Examples:
+Segregation of responsibilities
+Segregation of modules
+Segregation of data
+Segregation of duties (SoD)
+ 
+Example 1: Module Segregation
+Instead of one huge module:
+User Module
+├── Login
+├── Payment
+├── Orders
+├── Reports
+├── Notifications
+You separate them:
+Authentication Module
+ 
+Order Module
+ 
+Payment Module
+ 
+Notification Module
+This is module segregation.
+ 
+ 
+70. Command Query Responsibility Segregation (CQRS)
+- Command
+A command is an operation that changes data or the system's state.
+Examples:
+Create a user
+Update a profile
+Delete an order
+Change a password
+Simple meaning:
+An action that modifies data.
+- Query
+A query is an operation that reads data without changing it.
+Examples:
+Get user details
+List all products
+Search orders
+Simple meaning:
+An operation that only retrieves data.
+Note: In general database terminology, "query" is often used for any SQL statement. But in CQRS, "Query" has a specific meaning: it refers only to read operations, while all operations that modify data are called "Commands."
+- Responsibility
+Responsibility means a specific job or duty.
+Command Query Responsibility Segregation (CQRS) :
+Command Query Responsibility Segregation (CQRS) is an architectural pattern that separates operations that modify data (commands) from operations that read data (queries), allowing each side to be designed, optimized, and scaled independently.
+Why Use CQRS?
+Suppose an e-commerce application has:
+10 customers placing orders every minute.
+100,000 customers browsing products every minute.
+Reading is much more frequent than writing.
+With CQRS:
+Clients
+   │
+   ├── Read Requests
+   │         │
+   │         ▼
+   │   Read Database
+   │
+   └── Write Requests
+             │
+             ▼
+       Write Database
+Now you can optimize each side independently.
+ 
+71. EVENT SOURCING & SNAPSHOT :
+Event Sourcing :
+- Sourcing
+Sourcing means using something as the source of truth.
+Simple meaning:
+Getting information from its original source.
+What is Event Sourcing?
+Normally, when data changes, we store only the latest state.
+With Event Sourcing, we store every event (every change) that happened.
+Instead of storing only the current state, Event Sourcing stores the complete history of changes as a sequence of events
+Event Sourcing Approach
+Instead of storing only the balance, store every event.
+Event Store
+1. AccountCreated(₹1000)
+2. MoneyDeposited(₹500)
+3. MoneyWithdrawn(₹200)
+4. MoneyDeposited(₹300)
+Current balance is calculated by replaying the events:
+1000
++500
+-200
++300
+------
+1600
+The events themselves become the source of truth.
+Snapshot :
+A snapshot is a saved copy of the current state of an object at a specific point in time.
+- A snapshot is a checkpoint that saves the current state, so you don't have to replay every event from the beginning.
+ 
+72. Inventory :
+The goods, products, or materials that a business keeps in stock to sell or use.
+In simple words:
+Inventory is the stock of items a company has.
+ 
+73. Saga" (Software Architecture)
+In everyday English, saga means a long story or series of events.
+However, in software architecture, Saga has a very specific meaning.
+- A Saga is an architectural pattern used to manage a business transaction that spans multiple services.
+If one step fails, the Saga undoes (compensates for) the completed steps instead of using one large database transaction.
+Simple meaning:
+A Saga coordinates multiple steps across different services and, if something goes wrong, it reverses the completed steps to keep the system consistent.
+ 
+74. Component, filter, pipe, pipeline :
+component is:
+A self-contained part of a software system that performs a specific responsibility.
+Simple meaning:
+A building block of an application.
+Imagine an e-commerce application.
+E-commerce Application
+│
+├── Authentication Component
+├── Payment Component
+├── Order Component
+├── Inventory Component
+└── Notification Component
+Each component has a specific job.
+Authentication Component → Login and JWT validation.
+Payment Component → Process payments.
+Order Component → Manage orders.
+Inventory Component → Manage stock.
+Each is a component.
+🎯 One-Line Summary
+A component is a self-contained building block of a software system that has a specific responsibility. It receives input, performs its assigned task, and produces output.
+ 
+Filter :
+A component that performs one specific processing task on the input and produces an output.
+Think of it as a worker in a factory.
+It receives something, works on it, and passes it on.
+Example
+Suppose a user uploads an image.
+Resize Filter
+Input:
+4000×3000 Image
+↓
+Resize
+↓
+Output:
+1000×750 Image
+The filter's only responsibility is resizing.
+It doesn't know about compression or storage.
+ 
+What is a Pipe?
+Meaning (Simple English)
+A pipe is:
+The connection or channel that carries data from one filter to the next.
+A pipe does not process the data.
+It only transfers it.
+Example
+Resize Filter
+      │
+      │  (Pipe)
+      ▼
+Compress Filter
+The pipe simply carries the resized image to the compression filter.
+Pipeline?
+A pipeline is:
+The complete sequence of filters connected by pipes that process data from start to finish.
+It is the entire workflow.
+Example
+Image Upload
+↓
+Resize Filter
+↓
+Compress Filter
+↓
+Watermark Filter
+↓
+Storage Filter
+↓
+Image URL
+This entire flow is called the pipeline.
+ 
+4️⃣ Relationship Between Them
+         Filter          Pipe         Filter          Pipe         Filter
+Input ──► [ Resize ] ─────────────► [ Compress ] ─────────────► [ Store ] ──► Output
+Filter → Does the work.
+Pipe → Moves the data.
+Pipeline → The complete chain of filters and pipes.
+ 
+ 
+75. Compatible :
+Able to work together without problems.
+or
+Able to exist or function together successfully.
+or
+- Compatible means able to work together correctly without problems. 
+In software, it means that two systems, versions, or components can interact successfully without requiring changes.
+ 
+EX :
+In Software Engineering
+When we say:
+The new API is compatible with the old client.
+It means:
+The old client can still use the new API without any changes or errors.
+ 
+Backward-compatible ⭐
+A new version can still work with older applications, clients, or systems without requiring them to change.
+- The new version does not break the old users.
+ 
+Compatible
+Two systems can work together.
+Backward-compatible
+A new version works with older versions.
+Forward-compatible
+An older version can work with future versions (less common and usually harder to achieve).
+ 
+76. Tolerant Reader :
+Tolerant Reader :
+A consumer/Reader that reads only the fields it needs and ignores unknown or extra fields.
+This design makes systems more resilient when data formats evolve.
+
+NOTE : 
+What is Resilience? (In Software Context)
+
+The ability of a system to continue providing its services, even when some components fail, by recovering from or isolating the failure.
+Resilience is the ability of a system to gracefully handle failures, unexpected input, network issues,
+
+or changing data formats without completely crashing or going down.
+
+Focus: "How does the system handle the failure over time?"
+A resilient system:
+- Detects failures.
+- Continues operating as much as possible.
+- Uses techniques like retries, failover, replicas, circuit breakers, durable messaging, etc.
+- Recovers when the failed component becomes available again.
+- Returns to full functionality.
+Example:
+Payment Service Fails
+        |
+        v
+Application Continues Running
+        |
+        v
+Payment Service Restarts
+        |
+        v
+Payments Work Again
+This is resilience.
+Graceful degradation is one part of resilience - it describes only the behaviour
+while the failure exists. See 28 for the full comparison.
+
+
+Example
+Version 1 of an API
+{
+  "id": 101,
+  "name": "Alice"
+}
+The client reads:
+id
+name
+ 
+Later, Version 2 adds a new field
+{
+  "id": 101,
+  "name": "Alice",
+  "phone": "9876543210"
+}
+A tolerant reader behaves like this:
+Reads id ✅
+Reads name ✅
+Ignores phone because it doesn't need it ✅
+The application continues working without any changes.
+ 
+Tolerant Reader:
+✅ Reads the fields it needs.
+✅ Validates the fields it needs (correct type, required values, etc.).
+✅ Ignores unknown or additional fields that it doesn't care about.
+❌ Does not validate those unknown fields, because it never uses them.
+For example,
+ 
+Non-tolerant reader
+A non-tolerant reader expects the JSON to be exactly what it knows.
+it might fail with an error like:
+"Unexpected field: phone"
+This makes the system fragile.
+ 
+Why is it important?
+Imagine:
+Mobile app v1 is already installed by millions of users.
+Server is upgraded to v2 and starts sending extra fields.
+If the mobile app is a tolerant reader, it keeps working.
+If it isn't, users may experience crashes until they update the app.
+ 
+77. Robust Boundary :
+Boundary = a border or dividing line between two things.
+Robust      = Strong enough to continue working correctly even when unexpected things happen.
+Robust Boundary :
+Design the communication point between systems so that unexpected, invalid, missing, or extra data cannot easily break your application.
+ 
+78. Synchronous (Sync) Contract   vs    Asynchronous (Async) Contract  :
+Synchronous (Sync) Contract :
+The caller sends a request and waits until it receives a response.
+- The caller cannot continue until the other system finishes.
+- Sync = Request → Wait → Response → Continue
+ 
+Asynchronous (Async) Contract :
+The caller sends a request but does not wait for the work to finish.
+The caller continues doing other work.
+- The response may arrive later, or there may be no direct response at all.
+- Async = Request → Continue → Response/Event later (or sometimes no direct response at all)
+
+
+79. fail the build.   
+Stop compilation and report an error.
+- Disallowed imports 'fail the build'.
+Means:
+If a developer writes an import that violates the architecture rules, the build process immediately stops with an error instead of producing the application.
+  
+80. Infrastructure / Infrastructure Packages :
+Infrastructure :
+Infrastructure is the technical layer of an application that provides the implementation for communicating with technical resources such as databases, web frameworks, networks, external services, message brokers, file systems, and security mechanisms.
+It contains technical implementation details, not business rules.
+Example:
+src/
+├── domain/
+├── application/
+├── infrastructure/
+└── shared/
+Everything inside src/ is your source code.
+But:
+domain/ → Business logic
+application/ → Use cases
+infrastructure/ → Technical implementation
+What Does Infrastructure Contain?
+Infrastructure contains code for communicating with technical resources such as:
+Database (PostgreSQL, MySQL, SQLite)
+Spring Boot / ASP.NET / Express
+REST APIs
+HTTP
+Redis
+Kafka
+RabbitMQ
+Email services
+Payment gateways (Razorpay, Stripe)
+Cloud storage (AWS S3)
+File system
+Security (JWT, OAuth)
+
+What Are Infrastructure Packages?
+Definition (Simple English)
+Infrastructure packages are the packages in your project that contain the technical implementation code for interacting with infrastructure resources.
+They implement how the application communicates with databases, external services, messaging systems, web frameworks, and other technical components.
+Examples of Infrastructure Packages
+infrastructure/
+│
+├── persistence/
+│      └── PostgresOrderRepository.java
+│
+├── web/
+│      └── OrderController.java
+│
+├── messaging/
+│      └── KafkaPublisher.java
+│
+├── security/
+│      └── JwtAuthenticationFilter.java
+│
+└── payment/
+       └── RazorpayPaymentGateway.java
+These classes are infrastructure code, not domain code.
+
+Relationship Between Domain and Infrastructure
+Domain
+│
+│ Defines business rules
+│
+▼
+Interfaces (Abstractions)
+▲
+│
+Infrastructure
+│
+Implements technical details
+│
+▼
+Database / HTTP / Kafka / Redis / Razorpay
+The Domain defines what is needed.
+The Infrastructure implements how it is done.
+
+Important Rule (Clean Architecture)
+Domain code must not reference infrastructure packages.
+Meaning:
+The domain should not directly depend on:
+Spring Boot
+JDBC
+PostgreSQL
+Kafka
+Redis
+Razorpay
+Controllers
+HTTP libraries
+Instead:
+The infrastructure should depend on the domain by implementing interfaces defined by the domain or application.
+
+81. Threshold :
+A predefined limit, boundary, or point at which something changes or a decision is made.
+- It is the maximum, minimum, or fixed limit that something should reach or not exceed.
+
+82. Cascade  :
+A series of events where one event causes the next event, creating a chain reaction.
+- One thing happens, then it causes another thing to happen, and that causes another.
+Cascade in Software
+Imagine this architecture:
+Client
+   │
+   ▼
+API Gateway
+   │
+   ▼
+Order Service
+   │
+   ▼
+Payment Service
+   │
+   ▼
+Inventory Service
+Suppose:
+Payment Service crashes.
+Then:
+Order Service waits and fails.
+API Gateway cannot get a response.
+Client receives an error.
+Payment Service fails
+        │
+        ▼
+Order Service fails
+        │
+        ▼
+API Gateway fails
+        │
+        ▼
+Client gets error
+This is called a cascade failure.
+
+Common IT Phrase
+Cascade Failure
+Meaning:
+A failure in one component causes failures in other components.
+
+83. Fan-out :
+The number of downstream services, components, or operations triggered by a single request.
+Example
+Suppose:
+Client
+
+↓
+
+Order Service
+Order Service calls:
+Payment Service
+
+Inventory Service
+
+Notification Service
+
+Shipping Service
+
+Tax Service
+Diagram:
+                Client
+                    │
+                    ▼
+             Order Service
+        ┌────────┼─────┼─────┐
+        ▼                               ▼                    ▼                   ▼
+    Payment.                  Inventory          Shipping.    Notification
+               │
+               ▼
+          Tax Service
+The fan-out is:
+Payment
+Inventory
+Shipping
+Notification
+Fan-out = 4
+(If you also count the Tax Service because it is called as part of processing, the total dependency chain grows further.)
+
+ Downstream Calls ⭐⭐⭐
+Meaning
+Calls made from one service to services that come later in the processing flow.
+Example:
+Order Service
+      │
+      ▼
+Payment Service
+Payment Service is a downstream service.
+Example sentence:
+The Order Service makes three downstream calls.
+Difference from Fan-out
+Downstream calls = the individual calls.
+Fan-out = the total number of those downstream calls.
+
+
+83. Fan-out :
+The number of downstream services that one request calls.
+- How many other services are contacted because of one incoming request.
+Example
+Suppose:
+Client
+
+↓
+
+Order Service
+Order Service calls:
+Payment Service
+
+Inventory Service
+
+Notification Service
+
+Shipping Service
+
+Tax Service
+Diagram:
+                Client
+                    │
+                    ▼
+             Order Service
+        ┌────────┼─────┼─────┐
+        ▼                               ▼                    ▼                   ▼
+    Payment.                  Inventory          Shipping.    Notification
+               │
+               ▼
+          Tax Service
+The fan-out is:
+Payment
+Inventory
+Shipping
+Notification
+Fan-out = 4
+(If you also count the Tax Service because it is called as part of processing, the total dependency chain grows further.)
+
+Related Vocabulary
+ Downstream Calls ⭐⭐⭐
+Meaning
+Calls made from one service to services that come later in the processing flow.
+Example:
+Order Service
+      │
+      ▼
+Payment Service
+Payment Service is a downstream service.
+Example sentence:
+The Order Service makes three downstream calls.
+Difference from Fan-out
+Downstream calls = the individual calls.
+Fan-out = the total number of those downstream calls.
+
+
+
+
+84. indefinitely  vs  deadlock. :
+indefinitely :
+for an unlimited or unspecified period of time.
+deadlock :
+A situation where two or more processes, threads, or services are waiting for each other indefinitely, so none of them can continue.
+- Everyone is waiting, but nobody can move forward.
+Software Example
+Suppose you have two resources:
+Database Table A
+
+Database Table B
+And two transactions.
+
+Transaction 1
+Locks Table A
+
+↓
+
+Needs Table B
+
+Transaction 2
+Locks Table B
+
+↓
+
+Needs Table A
+Now:
+Transaction 1
+Has: Table A
+Waiting: Table B
+
+Transaction 2
+Has: Table B
+Waiting: Table A
+Neither can continue.
+T1  ← waiting →  T2
+This is a deadlock.
+
+85. Atomic, Holistic, triggered, continuous  fitness functions :
+fitness function is:
+An automated test or check that continuously verifies whether the software architecture follows the desired rules and quality attributes.
+The Four Types
+There are two ways to classify fitness functions:
+                                                          Fitness Functions
+                                                                     │
+          ┌──────────────┴──────────────┐
+          │                             │
+     What do they check?          When do they run?
+          │                             │
+   ┌──────┴──────┐              ┌───────┴────────┐
+   │                                                   │              │                                                              │
+Atomic                                      Holistic    Triggered                                           Continuous
+
+85.1Atomic Fitness Function ⭐
+Definition
+An Atomic Fitness Function checks:
+One small, specific architecture rule.
+It answers:
+"Is this one rule being followed?"
+Example 1
+Rule:
+Domain layer must not import Spring Boot classes.
+Fitness Function:
+Scan all Domain classes
+
+↓
+
+Did any class import Spring Boot?
+
+↓
+
+YES → FAIL
+
+NO → PASS
+Only one rule is checked.
+85.2Holistic Fitness Function ⭐
+Definition
+A Holistic Fitness Function checks:
+How the complete system behaves when all components work together.
+It answers:
+"Does the entire architecture behave correctly?"
+Example
+Architecture:
+Client
+   │
+   ▼
+Gateway
+   │
+   ▼
+Order Service
+   │
+   ├── Payment
+   ├── Inventory
+   ├── Notification
+   └── Database
+Now simulate:
+10,000 users
+Slow database
+Payment service failure
+Network delay
+Observe:
+Throughput
+Latency
+Error rate
+Resilience
+Cascade failures
+This is holistic.
+Notice:
+It is not checking one rule.
+It is checking the behaviour of the whole system.
+ 85.3Triggered Fitness Function ⭐
+Definition
+A Triggered Fitness Function runs:
+Only when a specific event occurs.
+It answers:
+"Should I run now because something happened?"
+Common Triggers/Events
+Git Push
+Pull Request
+Maven Build
+Gradle Build
+CI/CD Pipeline
+Deployment
+Example
+Developer changes code.
+Developer
+
+↓
+
+Git Push
+
+↓
+
+GitHub Actions
+
+↓
+
+Run Architecture Tests
+
+↓
+
+PASS / FAIL
+The tests do not run all day.
+They run because the Git Push Event triggered them.
+85.4. Continuous Fitness Function ⭐
+Definition
+A Continuous Fitness Function runs:
+Continuously while the application is running in production.
+It answers:
+"Is the system still healthy right now?"
+Example
+Every minute:
+Check:
+CPU
+Memory
+Latency
+Error Rate
+Throughput
+If:
+Latency > 300 ms
+↓
+Send Alert.
+
+86. Redis :
+Redis is a separate server (or cluster of servers) that stores data in its own RAM, and all application servers communicate with it over the network.
+Let's visualize it.
+
+Case 1: Single Server
++---------------------------+
+|      Server 1             |
+|                           |
+|  Application              |
+|        │                  |
+|        ▼                  |
+|   Server RAM              |
+| (Session stored here)     |
++---------------------------+
+Everything is inside one machine.
+The application uses its own RAM.
+
+Case 2: Horizontal Scaling (3 Servers)
+Each server has its own RAM.
+           Load Balancer
+                  │
+      ┌───────────┼───────────┐
+      ▼           ▼           ▼
++------------+ +------------+ +------------+
+| Server 1   | | Server 2   | | Server 3   |
+| App        | | App        | | App        |
+| RAM        | | RAM        | | RAM        |
++------------+ +------------+ +------------+
+Notice:
+Server 1 RAM ❌ cannot be directly shared with Server 2.
+Server 2 RAM ❌ cannot be directly shared with Server 3.
+Each machine has its own private memory.
+
+So where does Redis fit?
+Redis is another server.
+                   Load Balancer
+                          │
+        ┌─────────────────┼─────────────────┐
+        ▼                 ▼                 ▼
+   +-----------+    +-----------+    +-----------+
+   | Server 1  |    | Server 2  |    | Server 3  |
+   | App       |    | App       |    | App       |
+   +-----------+    +-----------+    +-----------+
+          \              |               /
+           \             |              /
+            \            |             /
+             ▼           ▼            ▼
+             +------------------------+
+             |      Redis Server      |
+             |      (Own RAM)         |
+             +------------------------+
+Redis has its own RAM.
+All application servers connect to Redis over the network
+
+
+87. Voltile storage and Non-Voltile storage :
+Volatile Storage?
+Volatile storage is memory that needs electricity to keep its data.
+If the power is turned off:
+Electricity OFF
+       ↓
+Data disappears
+Think of it like writing on a whiteboard.
+Write notes
+      ↓
+Turn off the lights and erase the board
+      ↓
+Everything is gone
+The notes existed only while the board was being used.
+Example: RAM
+RAM is volatile memory.
+Non-Volatile Storage?
+Non-volatile storage does not need electricity to keep its data.
+If power is turned off:
+Electricity OFF
+       ↓
+Data remains stored
+Think of it like a notebook.
+You write:
+My Name = Chandu
+Close the notebook.
+Come back tomorrow.
+The writing is still there.
+
+Example: SSD
+An SSD is non-volatile storage.
+
+
+88. Partition Key (Shard Key)
+Definition
+- The column (field) whose value is used to decide which shard stores a record.
+- A partition key is a field (column or attribute) in a record whose value is used by the database's partitioning algorithm to determine which partition (shard) should store and retrieve that record.
+- In some databases (such as MongoDB), the same concept is called a shard key.
+Flow
+Record
+   │
+   ▼
+Partition Key Value (e.g., user_id = 105)
+   │
+   ▼
+Partitioning Algorithm (Hash / Range / etc.)
+   │
+   ▼
+Selected Shard
+   │
+   ▼
+Store or Retrieve Data
+
+89. shed load, Bounded Que, unbounded que :
+Shed Load
+ Reject or drop some incoming requests to reduce pressure on the system.
+Queue Load
+ Temporarily store requests so they can be processed later.
+Bound Queue
+ A queue with a fixed maximum capacity
+Unbounded Queue
+ A queue with no maximum size limit.
+
+90. symmetry vs asymmetry
+Symmetry and Asymmetry describe whether two sides, parts, roles, or relationships are the same or different.
+Symmetry = Balanced, equal, or identical.
+Asymmetry = Unbalanced, unequal, or different.
+
+90. Drift:
+A slow, gradual, often unintentional movement or change away from the original position, direction, state, or goal.
+
+General Meaning
+To move slowly without control.
+To gradually change over time.
+To slowly move away from the original state.
+
+Examples
+The boat drifted away from the shore.
+The boat slowly moved away.
+The conversation drifted to politics.
+The topic gradually changed to politics.
+His goals drifted over time.
+His goals slowly changed.
+
+91. Empirical force :
+Empirical
+Overall Meaning
+Empirical means:
+Based on observation, real-world experience, experiments, or actual evidence rather than theory, assumptions, or beliefs.
+In simple words:
+Something is empirical if it is proven by seeing, measuring, testing, or experiencing it.
+Related Words
+Theoretical → Based on theory or reasoning.
+Empirical → Based on experiments, observations, or measurements.
+Suppose a scientist predicts:
+"I think this object experiences a force of 10 N."
+This is theoretical until it is tested.
+Then they perform an experiment and measure the force:
+Predicted force = 10 N
+
+Measured force = 9.8 N
+Now the 9.8 N is an empirical measurement because it came from an actual experiment.
+
+92. Passive :
+Existing but not actively doing anything by itself. It remains inactive until something else acts on it.
+The opposite is active.
+
+93. Conway's Law :
+Conway's Law says:
+The way an organization is structured influences the way its software is designed.
+-  Teams build software that reflects how the teams communicate.
+-> Melvin Conway is the computer scientist and programmer who introduced Conway's Law in 1967. He stated that any system design mirrors the communication structure of the organization that built it.
+
+94. Implications :
+The possible effects, consequences, or results of a decision, action, or event.
+- What will happen because of something?
+
+95. Maneuver :
+A carefully planned action or strategy to achieve a goal.
+- A strategic move.
+
+96. Decision Records (ADRs) 
+An ADR (Architecture Decision Record) is a short document that records an important architectural decision, why it was made, and its consequences.
+In simple words:
+It is a written record of an important technical decision.
+
+97. Anti-Corruption Layer (ACL) :
+An Anti-Corruption Layer (ACL) is a translation layer that isolates your application's domain model from external or legacy systems, preventing their design and data from affecting your internal architecture.
+Why Do We Need an Anti-Corruption Layer?
+Suppose your application needs customer information from an old legacy system.
+The legacy system returns:
+{
+  "cust_no": 101,
+  "cust_nm": "Ravi"
+}
+But your application expects:
+{
+  "customerId": 101,
+  "customerName": "Ravi"
+}
+Instead of changing your application's model to use cust_no and cust_nm, you create an Anti-Corruption Layer.
+The ACL translates:
+Legacy System
+      │
+      │
+      ▼
+Anti-Corruption Layer
+      │
+      │ cust_no → customerId
+      │ cust_nm → customerName
+      ▼
+Your Application
+Your application continues using clean, meaningful names.
+
+98. Ports & Adapters (Hexagonal Architecture) :
+1. Port
+Meaning (Simple English)
+A Port is:
+An interface that defines how the business logic communicates with the outside world.
+Simple:
+A contract or interface.
+It says:
+"I need someone who can save a user."
+It does not say:
+"Use PostgreSQL."
+2. Adapter
+Meaning (Simple English)
+An Adapter is:
+The implementation of a Port using a specific technology.
+Simple:
+The connector between the interface and the real world.
+Why Is This Useful?
+Suppose today you use SQLite.
+Tomorrow:
+Your company decides:
+SQLite
+↓
+PostgreSQL
+If your business logic directly depends on SQLite:
+You must change many files.
+With Ports & Adapters:
+Business logic stays exactly the same.
+Only the Adapter changes.
+🌟 One-Line Definition
+Ports & Adapters (Hexagonal Architecture) is an architecture pattern that isolates business logic from external technologies by using ports (interfaces) and adapters (implementations), making the system easier to maintain, test, and extend.
+

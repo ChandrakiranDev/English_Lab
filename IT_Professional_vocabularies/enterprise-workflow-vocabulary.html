@@ -1,0 +1,5088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Workflow Vocabulary for Beginners</title>
+<style>
+
+:root{
+  --p:#060f1e;--a:#2563eb;--al:#eff6ff;--done:#1e7e4a;--donebg:#e6f4ec;
+  --warn:#b35c00;--warnbg:#fff3e0;--ns:#b91c1c;--nsbg:#fee2e2;
+  --pu:#6d28d9;--pubg:#f3e8ff;--tl:#0f766e;--tlbg:#ccfbf1;
+  --bd:#d0dce8;--bg:#f5f8fc;--tx:#1c2b3a;--mu:#5a7080;--wh:#fff;
+  --mono:Consolas,"SF Mono",Menlo,monospace;
+  --tbh:53px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;font-size:14px;}
+.hdr{background:linear-gradient(135deg,#060f1e,#1e3a5f);color:white;padding:30px 48px 24px;border-bottom:4px solid var(--a);}
+.hdr h1{font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+.hdr .sub{font-size:.85rem;opacity:.88;margin-top:5px;max-width:920px;}
+.hdr b,.hdr strong{color:#93c5fd;}
+.hdr .up{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:5px;}
+.pills{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;}
+.pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:3px 12px;font-size:.72rem;font-weight:600;}
+.tb{position:sticky;top:0;z-index:30;background:var(--wh);border-bottom:1px solid var(--bd);
+    padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    box-shadow:0 1px 3px rgba(6,15,30,.06);}
+.srch{position:relative;flex:1;min-width:200px;max-width:420px;}
+.srch input{width:100%;padding:6px 30px 6px 30px;border:1px solid var(--bd);border-radius:6px;
+    font-family:inherit;font-size:.82rem;color:var(--tx);background:var(--wh);}
+.srch input:focus{outline:2px solid var(--a);outline-offset:-1px;border-color:var(--a);}
+.srch .ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:.8rem;pointer-events:none;}
+.srch .clr{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;
+    color:var(--mu);cursor:pointer;font-size:.9rem;padding:2px 5px;line-height:1;border-radius:4px;}
+.srch .clr:hover{background:var(--bg);color:var(--tx);}
+.hits{font-size:.7rem;font-weight:700;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.hits.none{color:var(--ns);}
+.seg{display:flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden;}
+.seg button{border:0;background:var(--wh);color:var(--mu);font-family:inherit;font-size:.72rem;font-weight:600;
+    padding:6px 11px;cursor:pointer;border-right:1px solid var(--bd);}
+.seg button:last-child{border-right:0;}
+.seg button:hover{background:var(--al);color:var(--a);}
+.seg button[aria-pressed="true"]{background:var(--p);color:#fff;}
+.tgl{border:1px solid var(--bd);background:var(--wh);color:var(--mu);font-family:inherit;font-size:.72rem;
+    font-weight:600;padding:6px 11px;border-radius:6px;cursor:pointer;}
+.tgl:hover{background:var(--al);color:var(--a);border-color:#93c5fd;}
+.tgl[aria-pressed="true"]{background:var(--warnbg);color:var(--warn);border-color:#fcd34d;}
+.btn-rev{border:0;background:var(--a);color:#fff;font-family:inherit;font-size:.72rem;font-weight:700;
+    padding:7px 14px;border-radius:6px;cursor:pointer;}
+.btn-rev:hover{background:#1d4ed8;}
+.prog{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.7rem;color:var(--mu);font-weight:600;}
+.prog .bar{width:78px;height:5px;background:#e2e8f0;border-radius:3px;overflow:hidden;}
+.prog .bar i{display:block;height:100%;background:var(--done);width:0;transition:width .2s;}
+.prog button{border:0;background:none;color:var(--mu);text-decoration:underline;cursor:pointer;font-size:.68rem;font-family:inherit;}
+.prog button:hover{color:var(--ns);}
+button:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:2px;}
+.lay{display:flex;align-items:flex-start;}
+.nav{width:268px;flex-shrink:0;background:var(--wh);border-right:1px solid var(--bd);
+     position:sticky;top:var(--tbh);height:calc(100vh - var(--tbh));overflow-y:auto;padding:11px 0 40px;}
+.nt{font-size:.61rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);
+    padding:0 13px 7px;border-bottom:1px solid var(--bd);margin-bottom:4px;}
+.ngroup{font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--p);
+    padding:12px 13px 4px;border-top:1px solid var(--bd);margin-top:4px;line-height:1.35;}
+.ngroup:first-of-type{border-top:0;margin-top:0;padding-top:6px;}
+.ng{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);
+    padding:9px 13px 3px;display:flex;align-items:center;gap:6px;}
+.ng i{width:7px;height:7px;border-radius:2px;flex-shrink:0;font-style:normal;}
+.ng span{margin-left:auto;font-weight:600;opacity:.7;}
+.nav a{display:block;padding:2px 13px 2px 26px;color:var(--tx);text-decoration:none;font-size:.72rem;
+    border-left:3px solid transparent;transition:background .12s,color .12s;line-height:1.45;}
+.cat-banner{background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1px solid var(--bd);border-radius:8px;
+    padding:12px 16px;margin:0 0 14px;}
+.cat-banner .cb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.cat-banner .cb-n{font-size:.78rem;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:.06em;}
+.cat-banner .cb-s{font-size:.8rem;color:var(--mu);}
+.cat-banner .cb-e{margin:6px 0 0;font-size:.86rem;color:var(--tx);line-height:1.5;}
+.nav a:hover{background:var(--al);border-left-color:var(--a);color:var(--a);}
+.nav a.on{background:var(--al);border-left-color:var(--a);color:var(--a);font-weight:600;}
+.nav a.hit{background:#fef3c7;border-left-color:var(--warn);color:var(--warn);font-weight:700;}
+.mn{flex:1;min-width:0;padding:20px 34px 60px;max-width:1080px;}
+.sec{background:var(--wh);border:1px solid var(--bd);border-radius:8px;margin-bottom:18px;overflow:hidden;}
+.sh{display:flex;align-items:center;gap:10px;padding:10px 18px;color:white;}
+.sn{width:24px;height:24px;background:rgba(255,255,255,.18);border-radius:50%;display:flex;
+    align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;}
+.st{font-size:.9rem;font-weight:700;}
+.sc-sub{font-size:.72rem;opacity:.85;margin-left:auto;font-weight:400;}
+.sh-p0{background:#060f1e;} .sh-p1{background:#1e3a8a;} .sh-p2{background:#9d174d;}
+.sh-p3{background:#6d28d9;} .sh-p4{background:#0f766e;} .sh-p5{background:#155e75;}
+.sh-p6{background:#b35c00;} .sh-p7{background:#065f46;}
+.sh-p8{background:#7c2d12;} .sh-p9{background:#1d4ed8;} .sh-p10{background:#be185d;}
+.sh-p11{background:#5b21b6;} .sh-p12{background:#0e7490;} .sh-p13{background:#166534;}
+.part-intro{padding:16px 20px 18px;border-bottom:1px solid #e6edf5;background:#f8fafc;}
+.part-intro h4{font-size:.78rem;font-weight:700;color:var(--p);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.05em;}
+.part-intro h4:first-child{margin-top:0;}
+.part-intro p{margin:0 0 10px;font-size:.9rem;}
+.part-intro ol{margin:0 0 10px;padding-left:1.25em;}
+.part-intro li{margin:5px 0;font-size:.88rem;}
+.part-intro .tw{margin:8px 0;}
+.part-intro .path{margin-top:14px;padding-top:14px;border-top:1px solid var(--bd);}
+.part-intro a{color:var(--a);}
+.entry{padding:15px 20px;border-bottom:1px solid #e6edf5;display:grid;
+       grid-template-columns:34px minmax(0,1fr);gap:0 12px;}
+.entry:last-child{border-bottom:0;}
+.entry:target{background:#fffbeb;}
+.entry{scroll-margin-top:calc(var(--tbh) + 14px);}
+.entry.hit{background:#fffbeb;box-shadow:inset 3px 0 0 var(--a);}
+.part-intro.hit{background:#fffbeb;box-shadow:inset 3px 0 0 var(--a);}
+mark.srch-mark{background:#fde68a;padding:0 2px;border-radius:2px;}
+.entry.hit .e-term{color:var(--a);}
+@keyframes hitflash{from{background:#fde68a;}to{background:#fffbeb;}}
+.entry.hit{animation:hitflash .6s ease-out;}
+.e-no{font-family:var(--mono);font-size:.7rem;color:var(--mu);padding-top:4px;font-variant-numeric:tabular-nums;}
+.e-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.e-term{font-size:1rem;font-weight:700;color:var(--p);}
+.e-known{margin-left:auto;border:1px solid var(--bd);background:var(--wh);color:var(--mu);
+    font-family:inherit;font-size:.63rem;font-weight:700;padding:2px 9px;border-radius:11px;cursor:pointer;white-space:nowrap;}
+.e-known:hover{border-color:var(--done);color:var(--done);}
+.e-known[aria-pressed="true"]{background:var(--donebg);color:var(--done);border-color:#86efac;}
+.e-body{margin-top:4px;}
+.e-gist{font-size:.9rem;color:var(--p);font-weight:600;margin-bottom:7px;}
+h4{font-size:.75rem;font-weight:700;color:var(--mu);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.05em;}
+h4.try{color:var(--done);}
+.e-body p{margin-bottom:7px;font-size:.9rem;}
+.e-body ul,.e-body ol{padding-left:19px;margin-bottom:7px;}
+.e-body li{margin-bottom:3px;font-size:.88rem;}
+strong,b{color:var(--p);font-weight:700;}
+code{background:#eef2f7;border:1px solid var(--bd);border-radius:3px;padding:1px 5px;
+     font-family:var(--mono);font-size:.78rem;color:#c0392b;}
+pre.dia{background:#f8fafc;border:1px solid var(--bd);border-left:3px solid #94a3b8;border-radius:5px;
+    padding:10px 12px;margin:8px 0;font-family:var(--mono);font-size:.75rem;line-height:1.55;
+    color:#334155;overflow-x:auto;white-space:pre;}
+pre.flow{background:#f0f9ff;border-left-color:var(--a);color:#0c4a6e;}
+pre.sql{background:#f0fdf4;border-left-color:var(--done);color:#14532d;}
+.callout{border-radius:6px;padding:8px 13px;margin:8px 0;font-size:.86rem;border-left:4px solid;}
+.ci{background:var(--al);border-color:var(--a);color:#1e3a5f;}
+.cd{background:var(--donebg);border-color:var(--done);color:#14532d;}
+.cw{background:var(--warnbg);border-color:var(--warn);color:#78350f;}
+.cr{background:var(--nsbg);border-color:var(--ns);color:#7f1d1d;}
+.callout b,.callout strong{color:inherit;}
+.tw{overflow-x:auto;margin:8px 0;}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:340px;}
+thead tr{background:var(--p);color:white;}
+thead th{padding:6px 10px;text-align:left;font-weight:600;font-size:.76rem;}
+tbody tr:nth-child(even){background:var(--bg);}
+tbody tr:hover{background:var(--al);}
+td{padding:6px 10px;border-bottom:1px solid var(--bd);vertical-align:top;}
+details.ex{border:1px solid var(--bd);border-radius:6px;margin:9px 0;background:var(--wh);overflow:hidden;}
+details.ex>summary{cursor:pointer;padding:8px 13px;font-size:.82rem;font-weight:700;color:var(--a);
+    background:var(--al);list-style:none;display:flex;align-items:center;gap:9px;user-select:none;}
+details.ex>summary::-webkit-details-marker{display:none;}
+details.ex>summary::before{content:'\25B6';font-size:.6rem;transition:transform .15s;flex-shrink:0;}
+details.ex[open]>summary::before{transform:rotate(90deg);}
+details.ex>summary:hover{background:#dbeafe;}
+details.ex .ex-tag{margin-left:auto;font-size:.6rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.05em;background:var(--wh);border:1px solid var(--bd);color:var(--mu);
+    padding:1px 8px;border-radius:9px;white-space:nowrap;}
+details.ex .ex-body{padding:11px 14px 12px;border-top:1px solid var(--bd);}
+details.ex .ex-body>h4:first-child{margin-top:2px;}
+.ex-close{border:1px solid var(--bd);background:var(--bg);color:var(--mu);font-family:inherit;
+    font-size:.7rem;font-weight:700;padding:5px 13px;border-radius:6px;cursor:pointer;margin-top:6px;}
+.ex-close:hover{background:var(--nsbg);color:var(--ns);border-color:#fca5a5;}
+/* Additional Explanation dropdown (Markdown rendered into .md) */
+details.ex.xp{margin:11px 0 3px;}
+.md h3{font-size:1.04rem;font-weight:700;color:var(--p);margin:3px 0 9px;line-height:1.35;}
+.md h4{font-size:.92rem;font-weight:700;color:var(--p);margin:16px 0 6px;text-transform:none;letter-spacing:0;}
+.md p{margin-bottom:8px;font-size:.9rem;}
+.md ul,.md ol{padding-left:21px;margin-bottom:8px;}
+.md li{margin-bottom:4px;font-size:.88rem;}
+.md pre.dia{margin:8px 0 10px;}
+.md .callout{margin:13px 0 4px;}
+.md ol.xflow{list-style:none;padding:0;margin:8px 0 12px;max-width:540px;}
+.md ol.xflow li{position:relative;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;
+    padding:7px 13px;margin:0 0 22px;font-size:.86rem;line-height:1.5;}
+.md ol.xflow li:last-child{margin-bottom:0;}
+.md ol.xflow li:not(:last-child)::after{content:'\2193';position:absolute;left:50%;bottom:-22px;
+    transform:translateX(-50%);color:var(--a);font-weight:700;font-size:.9rem;line-height:22px;}
+.md ol.xflow li b{display:block;color:#0c4a6e;}
+.md ol.xflow li span{color:#334155;}
+.card-ans details.ex.xp{margin-bottom:16px;}
+body.selftest .e-body:not(.shown) details.ex{pointer-events:none;}
+@media print{details.ex{border-color:#999;} details.ex>summary{background:#eee;color:#000;}
+  details.ex .ex-body{display:block!important;} .ex-close{display:none;}}
+.badge{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:10px;
+    text-transform:uppercase;letter-spacing:.04em;}
+.b-st{background:#f1f5f9;color:var(--mu);}
+.b-m{background:var(--al);color:var(--a);}
+.b-f{background:var(--donebg);color:var(--done);}
+body.selftest .e-body{filter:blur(4.5px);cursor:pointer;user-select:none;transition:filter .15s;}
+body.selftest .e-body.shown{filter:none;cursor:auto;user-select:auto;}
+.hint{display:none;font-size:.68rem;color:var(--warn);font-weight:600;}
+body.selftest .hint{display:inline;}
+.empty{background:var(--wh);border:1px dashed var(--bd);border-radius:8px;padding:34px 20px;
+    text-align:center;color:var(--mu);font-size:.85rem;}
+.empty b{display:block;font-size:.95rem;margin-bottom:4px;}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(6,15,30,.78);display:none;align-items:center;justify-content:center;padding:20px;}
+.ov.open{display:flex;}
+.card{background:var(--wh);border-radius:10px;width:100%;max-width:720px;max-height:90vh;
+    display:flex;flex-direction:column;overflow:hidden;}
+.card-top{background:var(--p);color:#fff;padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.card-top .cnt{font-family:var(--mono);font-size:.72rem;opacity:.85;font-variant-numeric:tabular-nums;}
+.card-top .cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    background:rgba(255,255,255,.16);padding:2px 9px;border-radius:10px;}
+.card-top .x{margin-left:auto;border:0;background:none;color:#fff;font-size:1.1rem;cursor:pointer;
+    opacity:.8;line-height:1;padding:2px 6px;border-radius:4px;}
+.card-top .x:hover{opacity:1;background:rgba(255,255,255,.15);}
+.card-bar{height:4px;background:#e2e8f0;}
+.card-bar i{display:block;height:100%;background:var(--a);width:0;transition:width .2s;}
+.card-face{padding:26px 24px;text-align:center;border-bottom:1px solid var(--bd);}
+.card-face h2{font-size:1.4rem;color:var(--p);line-height:1.3;}
+.card-face .badge{margin-top:9px;}
+.card-ans{padding:0 24px;overflow-y:auto;flex:1;}
+.card-ans.hide{display:none;}
+.card-ans .e-gist{font-size:1rem;margin:16px 0 8px;}
+.card-foot{padding:11px 16px;border-top:1px solid var(--bd);background:var(--bg);
+    display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+.card-foot .nav-b{border:1px solid var(--bd);background:var(--wh);color:var(--mu);font-family:inherit;
+    font-size:.75rem;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;}
+.card-foot .nav-b:hover{background:var(--al);color:var(--a);}
+.card-foot .kb{margin-left:auto;font-size:.66rem;color:var(--mu);}
+.big{flex:1;min-width:130px;border:0;font-family:inherit;font-size:.8rem;font-weight:700;
+    padding:10px 14px;border-radius:6px;cursor:pointer;color:#fff;}
+.big-show{background:var(--a);} .big-show:hover{background:#1d4ed8;}
+.big-again{background:var(--warn);} .big-again:hover{background:#92400e;}
+.big-ok{background:var(--done);} .big-ok:hover{background:#166534;}
+.card-done{padding:40px 24px;text-align:center;}
+.card-done h2{font-size:1.3rem;color:var(--done);margin-bottom:6px;}
+.card-done p{font-size:.88rem;color:var(--mu);margin-bottom:14px;}
+.doc-footer{padding:14px 34px;background:var(--wh);border-top:1px solid var(--bd);
+    font-size:.72rem;color:var(--mu);text-align:center;}
+@media(max-width:900px){
+  .nav{display:none;}
+  .mn{padding:12px;}
+  .hdr{padding:18px 14px;}
+  .tb{padding:8px 12px;}
+  .prog{margin-left:0;}
+  .entry{grid-template-columns:minmax(0,1fr);padding:13px 14px;}
+  .e-no{padding:0 0 2px;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media print{
+  .tb,.nav,.ov,.e-known,.doc-footer{display:none!important;}
+  .mn{max-width:100%;padding:0;}
+  body.selftest .e-body{filter:none!important;}
+  .sec{break-inside:avoid;border-color:#999;}
+  body{background:#fff;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="up">Project vocabulary &nbsp;&middot;&nbsp; Explained for beginners</div>
+  <h1>Simple words for understanding enterprise work</h1>
+  <div class="sub">This page explains the business and software words used in this project. Each word starts with <b>a short, simple definition</b>; open <b>Additional explanation</b> for the full walkthrough. Follow the idea: <b>business object</b> &rarr; workflow &rarr; teams and systems &rarr; <b>measure</b>. &nbsp;<a href="enterprise-workflow-map.html" style="color:#93c5fd;">Enterprise Workflow Map</a></div>
+  <div class="pills">
+    <span class="pill" id="pill-count">words</span>
+    <span class="pill">5 groups &middot; 12 parts</span>
+    <span class="pill">CFO = Chief Financial Officer</span>
+    <span class="pill">SAP &ne; workflow</span>
+    <span class="pill">Progress saved in this browser</span>
+  </div>
+</div>
+
+<div class="tb">
+  <div class="srch">
+    <span class="ico">&#9906;</span>
+    <input type="search" id="q" placeholder="Search exact text in the doc  ( / )" autocomplete="off" aria-label="Search for exact text in the document">
+    <button class="clr" id="clr" hidden aria-label="Clear search">&times;</button>
+  </div>
+  <span class="hits" id="hits" hidden aria-live="polite"></span>
+  <div class="seg" role="group" aria-label="Filter by kind">
+    <button data-kind="all" aria-pressed="true">All</button>
+    <button data-kind="st" aria-pressed="false">Words</button>
+    <button data-kind="m" aria-pressed="false">Finance</button>
+    <button data-kind="f" aria-pressed="false">Flows</button>
+  </div>
+  <button class="tgl" id="mask" aria-pressed="false" title="Blur every explanation — click one to reveal it">Self-test</button>
+  <button class="btn-rev" id="startRev">Revise &#9654;</button>
+  <div class="prog">
+    <span id="progTxt">0 / 0 known</span>
+    <span class="bar"><i id="progBar"></i></span>
+    <button id="resetProg" title="Clear saved progress">reset</button>
+  </div>
+</div>
+
+<div class="lay">
+  <nav class="nav" id="nav"><div class="nt">Contents</div></nav>
+  <main class="mn" id="main"></main>
+</div>
+
+<div class="doc-footer">
+  Enterprise Workflow Vocabulary &middot; HTML study version </div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Flashcard revision">
+  <div class="card">
+    <div class="card-top">
+      <span class="cnt" id="rvCnt">1 / 1</span>
+      <span class="cat" id="rvCat">Chapter</span>
+      <button class="x" id="rvClose" aria-label="Close revision">&times;</button>
+    </div>
+    <div class="card-bar"><i id="rvBar"></i></div>
+    <div id="rvLive">
+      <div class="card-face">
+        <h2 id="rvTerm">Topic</h2>
+        <span class="badge b-st" id="rvKind">topic</span>
+      </div>
+      <div class="card-ans hide" id="rvAns"></div>
+      <div class="card-foot" id="rvFoot"></div>
+    </div>
+    <div class="card-done" id="rvDone" hidden>
+      <h2>Deck finished</h2>
+      <p id="rvDoneTxt"></p>
+      <button class="big big-show" id="rvRestart" style="max-width:220px;margin:0 auto;">Shuffle and go again</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     ADDITIONAL EXPLANATIONS (one per word, written in Markdown)
+     Each topic starts with:  @@ <topic number> <title>
+     To change or add an explanation, edit the Markdown under that line.
+     ===================================================================== -->
+
+<script type="text/markdown" data-chapter="Enterprise vocabulary">
+@@ 1 CFO (Chief Financial Officer)
+## What is Chief Financial Officer (CFO)?
+
+The **Chief Financial Officer (CFO)** is the top finance leader of an organization. The CFO is responsible for how the company earns, spends, saves, and reports money.
+
+In simple words:
+
+The CFO is the person who answers the question: "Is our company healthy financially?"
+
+### Let's understand the three words
+
+| Word | Meaning |
+| --- | --- |
+| **Chief** | The top-level leader of an area |
+| **Financial** | Related to money, such as revenue, cost, cash, and profit |
+| **Officer** | A senior person with a formal responsibility in the company |
+
+So, Chief Financial Officer means: **the senior leader who is responsible for the company's financial matters.**
+
+### Example
+
+Imagine a company that sells laptops.
+
+- The CFO reviews the revenue (money earned from sales).
+- The CFO watches spending, profit, and cash available.
+- The CFO notices that customers are now paying in 52 days instead of 45 days.
+- That number tells the CFO there is a problem, but not which workflow step caused it.
+
+### Why is Chief Financial Officer (CFO) important?
+
+- **Financial decisions:** Big decisions about spending, investing, or saving depend on financial information.
+- **Early warnings:** The CFO looks at numbers such as DSO to spot problems early.
+- **Trust:** Investors, banks, and regulators rely on correct financial reporting.
+- **Why it matters for this project:** Many workflow problems first appear as a financial number that the CFO sees.
+
+### From a software engineer's perspective
+
+You will rarely build software for the CFO's job title, but you will build software the CFO depends on.
+
+- Reports and dashboards that show revenue, cash, and DSO.
+- Finance workflows such as Order-to-Cash and Record-to-Report.
+- Accurate data, because wrong data leads to wrong financial decisions.
+
+**Remember:** The CFO is a person (a role), not a system or a measurement. The CFO uses systems and measures such as ERP and DSO to understand the company's finances.
+
+@@ 2 DSO (Days Sales Outstanding)
+## What is Days Sales Outstanding (DSO)?
+
+**Days Sales Outstanding (DSO)** is a finance measurement that estimates the average number of days a company needs to receive payment after selling to a customer on credit.
+
+In simple words:
+
+DSO answers: "How long do we wait, on average, to get our money after we sell?"
+
+### Let's understand the three words
+
+| Word | Meaning |
+| --- | --- |
+| **Days** | The unit of measurement |
+| **Sales** | Products or services sold to customers |
+| **Outstanding** | Not yet paid, still waiting to be collected |
+
+So, Days Sales Outstanding means: **how many days sales stay unpaid on average.**
+
+### Example
+
+Imagine a company sells goods and allows customers to pay later.
+
+- Last quarter, customers paid after about 45 days on average, so DSO was 45.
+- This quarter, customers pay after about 52 days, so DSO is 52.
+- The company now waits a week longer for its money.
+- The delay might come from late invoices, disputes, slow approvals, or weak follow-up.
+
+### Why is Days Sales Outstanding (DSO) important?
+
+- **Cash flow:** A company needs cash to pay salaries and suppliers. Slow collection hurts that.
+- **Early warning:** A rising DSO tells you something in the workflow has slowed down.
+- **Comparison:** Teams can compare DSO from month to month or between customers.
+
+### From a software engineer's perspective
+
+DSO is calculated from data that your software produces.
+
+- Invoice dates and payment dates must be stored accurately.
+- Payments must be matched (applied) to the correct invoices, or DSO will be wrong.
+- DSO tells you that there is a delay, not where. Finding where needs workflow events and timestamps.
+
+**Remember:** DSO is a measurement, not a person, system, or workflow. A higher DSO usually means customers are paying more slowly.
+
+@@ 3 SAP
+## What is SAP?
+
+**SAP** is a software company that builds enterprise software for running large organizations. In this project, "SAP" usually means a SAP system, such as SAP S/4HANA, that stores and updates business records.
+
+In simple words:
+
+SAP is a software brand and platform. It is a tool that records parts of the work, not the work itself.
+
+### Example
+
+Imagine a company running an Order-to-Cash workflow.
+
+- A customer places an order.
+- SAP stores the sales order and later the invoice.
+- A different system handles the delivery of goods.
+- Finance matches the customer's payment to the invoice.
+
+### Why is SAP important?
+
+- **Clarity:** Mixing up SAP and the workflow leads to wrong conclusions about where problems are.
+- **Wide use:** Many large companies run core finance, purchasing, and stock records in SAP.
+- **Communication:** Knowing the difference helps you talk to business teams correctly.
+
+### From a software engineer's perspective
+
+Treat SAP as one system in a larger landscape.
+
+- A workflow usually crosses SAP and other systems, so there are system boundaries to understand.
+- Data may need to be mapped between SAP and non-SAP systems.
+- Never assume that "the SAP data" equals "the full workflow".
+
+### Four things people often mix up
+
+| Name | What it is |
+| --- | --- |
+| **SAP** | The company and brand |
+| **SAP S/4HANA** | One ERP product from SAP |
+| **ERP** | The type or category of business software |
+| **Workflow** | The business work moving through teams and software |
+
+**Remember:** SAP provides business software that can record parts of a workflow, but SAP is not the workflow.
+
+@@ 4 ERP (Enterprise Resource Planning)
+## What is Enterprise Resource Planning (ERP)?
+
+**Enterprise Resource Planning (ERP)** is the process of managing and organizing all the important resources and business activities of an organization using an integrated software system.
+
+In simple words:
+
+ERP helps a company manage different departments, such as Finance, HR, Sales, Inventory, and Procurement, through one connected system.
+
+### Let's understand the three words
+
+| Word | Meaning |
+| --- | --- |
+| **Enterprise** | A business or organization |
+| **Resource** | Things a business needs to operate, such as money, employees, materials, and products |
+| **Planning** | Organizing and managing those resources effectively |
+
+So, Enterprise Resource Planning means: **planning and managing an organization's resources and business activities in an organized and integrated way.**
+
+### Example
+
+Imagine a company that manufactures laptops. It has different departments:
+
+- HR manages employees.
+- Finance manages money.
+- Sales manages customer orders.
+- Inventory manages available laptops and components.
+- Procurement purchases required materials.
+- Without ERP, these departments might maintain separate systems and struggle to share information. With ERP, they use interconnected modules within one integrated system.
+
+### Why is Enterprise Resource Planning (ERP) important?
+
+- **Centralized information:** Different departments can access relevant shared information.
+- **Better coordination:** Departments can work together more effectively.
+- **Less duplication:** Avoid entering and maintaining the same information in multiple disconnected systems.
+- **Better decision-making:** Management can access business information to make decisions.
+
+### From a software engineer's perspective
+
+Think of ERP as a large software application consisting of multiple interconnected modules. For example:
+
+- Finance module
+- HR module
+- Sales module
+- Inventory module
+- Procurement module
+- Each module handles a specific responsibility, but they work together as part of one integrated system.
+
+**Remember:** ERP is not just software for managing employees or money. It is an integrated approach to managing the different resources and business operations of an entire organization.
+
+@@ 5 Workflow
+## What is Workflow?
+
+A **workflow** is the complete path that a business object, such as an order or an invoice, follows from a clear starting point to a useful outcome. It can cross several teams and software systems.
+
+In simple words:
+
+A workflow is the journey of one piece of work from start to finish.
+
+### Example
+
+Imagine a customer order.
+
+- The order is received and approved.
+- The goods are picked and delivered.
+- An invoice is sent.
+- The customer pays and the payment is matched to the invoice.
+- That whole journey, from order to cash, is one workflow.
+
+### How it works
+
+```flow
+Trigger | An event starts the work, such as a customer placing an order
+Business object | The order moves through approval, delivery, and invoicing
+Handoffs | Responsibility passes between teams and systems
+Outcome | The customer's payment is received and applied
+```
+
+### Why is Workflow important?
+
+- **See the whole picture:** Problems often hide between teams, not inside one team.
+- **Find delays:** Following the object shows where it waits.
+- **Shared language:** Teams can talk about the same journey.
+
+### From a software engineer's perspective
+
+When you design or study software, always ask what the workflow is.
+
+- Which business object moves?
+- Which systems record each step?
+- Where does responsibility pass to someone else?
+- What is the final outcome?
+
+### Workflow, process, and stage
+
+| Word | Meaning |
+| --- | --- |
+| **Workflow** | The whole journey of a business object to an outcome |
+| **Process** | A repeatable set of activities |
+| **Stage** | One part of the larger workflow |
+
+**Remember:** A workflow is how one piece of business work moves from start to result.
+
+@@ 6 Business object
+## What is Business Object?
+
+A **business object** is the item that a company works on and tracks. It can be a real-world thing, such as a product, or a record, such as an order, invoice, employee file, or service case.
+
+In simple words:
+
+The business object is the thing that moves through the workflow.
+
+### Let's understand the two words
+
+| Word | Meaning |
+| --- | --- |
+| **Business** | The company and its work |
+| **Object** | A thing that can be identified, tracked, and changed |
+
+So, a business object is **a trackable thing the business cares about.**
+
+### Example
+
+Imagine a company that sells products online.
+
+- A customer order is a business object.
+- The invoice for that order is another business object.
+- A customer, a product, and a support ticket are also business objects.
+- Each one has its own details and its own journey.
+
+### Why is Business Object important?
+
+- **Focus:** Following one object makes the workflow easy to understand.
+- **Tracking:** Each object needs a unique ID so you can find its history.
+- **Clear ownership:** You can ask who is responsible for an object right now.
+
+### From a software engineer's perspective
+
+In software, a business object usually becomes a record or a data model.
+
+- Give every object a stable unique ID.
+- Store its current state and its history.
+- Keep the same ID across systems, otherwise you cannot follow it from end to end.
+
+**Remember:** A business object is the thing moving through the workflow.
+
+@@ 7 System / Application
+## What is System / Application?
+
+A **system** (or **application**) is software that people use to record, see, or change business information. One workflow may use several systems.
+
+In simple words:
+
+A system is a tool that records or supports the work. It is not the work itself.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **System** | A set of connected parts working together, here a software tool |
+| **Application** | A software program built for a specific kind of task |
+
+### Example
+
+Imagine an order that is placed, shipped, and paid for.
+
+- A sales system records the order.
+- A warehouse system records the shipment.
+- An ERP records the invoice and the payment.
+- The workflow is the whole journey; each system holds only a part of it.
+
+### Why is System / Application important?
+
+- **Right tool:** Different jobs need different systems.
+- **Where to look:** Knowing which system holds which record saves time.
+- **Spotting gaps:** Information can be lost when it moves from one system to another.
+
+### From a software engineer's perspective
+
+Think of a system as a boundary around some data and some behavior.
+
+- What data does this system own?
+- What does it send to other systems, and how?
+- What happens if it is unavailable?
+
+**Remember:** A system records or supports the work; it is not the whole workflow.
+
+@@ 8 Function
+## What is Function?
+
+A **function** is a part of the business that performs one kind of work. It may be one team or several teams.
+
+In simple words:
+
+A function answers: "What kind of work is this team responsible for?"
+
+### Example
+
+Imagine an unpaid customer invoice.
+
+- Accounts Receivable is the finance function that manages money customers owe.
+- It follows up on late payments and records payments when they arrive.
+- The same function may take part in many different workflows.
+
+### Why is Function important?
+
+- **Clear responsibility:** People know which part of the business handles which work.
+- **Better handoffs:** You can see which function receives the work next.
+
+### From a software engineer's perspective
+
+When you map a workflow, label each step with the function that performs it.
+
+- This shows where handoffs happen.
+- It also shows which team to talk to about each problem.
+
+### Function, department, and owner
+
+| Word | Meaning |
+| --- | --- |
+| **Function** | A kind of work, such as Accounts Receivable |
+| **Department** | A named group of people in the company |
+| **Owner** | Who is responsible right now |
+
+**Remember:** A function is the part of the business responsible for a type of work.
+
+@@ 9 Feature
+## What is Feature?
+
+A **feature** is one specific thing a product or system can do to help a user perform a task or reach a result.
+
+In simple words:
+
+A feature is one useful ability inside a bigger system.
+
+### Example
+
+Imagine a Procure-to-Pay workflow.
+
+- A team orders goods and the supplier sends an invoice.
+- The system has an automatic invoice matching feature.
+- It compares the invoice with the purchase order and the goods receipt.
+- That feature saves manual checking, but it is only one small part of the workflow.
+
+### Why is Feature important?
+
+- **Value:** Features are what users actually notice and use.
+- **Planning:** Teams decide which features to build first.
+- **Clarity:** Separating feature from workflow avoids confusion.
+
+### From a software engineer's perspective
+
+As a developer you build features, but always ask where each one fits in the workflow.
+
+- Which step does this feature support?
+- What data does it need and produce?
+- What happens in unusual cases?
+
+### Feature compared with nearby words
+
+| Word | Meaning |
+| --- | --- |
+| **Feature** | One capability, such as automatic invoice matching |
+| **System** | The whole software tool containing many features |
+| **Workflow** | The business journey that may use several features |
+
+**Remember:** A feature is a specific capability of a product or system that helps perform a task, often as part of a larger workflow.
+
+@@ 10 Measure / Metric
+## What is Measure / Metric?
+
+A **measure** (or **metric**) is a number that shows performance, such as speed, cost, quality, volume, or number of errors.
+
+In simple words:
+
+A measure tells you how the work performed. It does not always tell you why.
+
+### Example
+
+Imagine a finance team.
+
+- DSO goes up from 45 to 52 days.
+- The measure shows that payment is slower.
+- It does not say whether the cause is invoicing, disputes, or follow-up.
+- The team must look deeper into the workflow to find the cause.
+
+### Why is Measure / Metric important?
+
+- **Visibility:** Numbers make performance visible.
+- **Comparison:** You can compare this month with last month.
+- **Direction:** Measures help teams decide where to improve.
+
+### From a software engineer's perspective
+
+Measures are only as good as the data behind them.
+
+- Define clearly how each measure is calculated.
+- Make sure timestamps and statuses are reliable.
+- Keep enough history so you can investigate when a number changes.
+
+### Examples of measures
+
+| Measure | What it shows |
+| --- | --- |
+| **DSO** | How quickly customers pay |
+| **Invoice error rate** | How often invoices contain mistakes |
+| **Cycle time** | How long work takes from start to finish |
+
+**Remember:** A measure tells you how work performed, not always why it performed that way.
+
+@@ 11 State
+## What is State?
+
+A **state** is the condition a business object is in at a particular moment.
+
+In simple words:
+
+State answers: "What condition is this object in right now?"
+
+### Example
+
+Imagine a supplier invoice.
+
+- It arrives and its state is received.
+- It goes to a manager and its state becomes waiting for approval.
+- The manager approves it, and it becomes approved.
+- After payment, the state is paid.
+
+### Why is State important?
+
+- **Clarity:** Everyone can see where the object is.
+- **Control:** Only certain actions are allowed in certain states.
+- **Reporting:** You can count how many objects are in each state.
+
+### From a software engineer's perspective
+
+Model states explicitly in software.
+
+- Define the list of allowed states.
+- Define which changes between states are allowed.
+- Keep a history of states, not only the latest one.
+
+### Example states of an invoice
+
+| State | Meaning |
+| --- | --- |
+| **Received** | The invoice has arrived |
+| **Waiting for approval** | Someone must approve it |
+| **Approved** | It is allowed to be paid |
+| **Paid** | The money has been sent |
+
+**Remember:** State tells you what condition the business object is in now.
+
+@@ 12 Transition
+## What is Transition?
+
+A **transition** is the move from one state to another. An action or event, such as an approval, usually causes it.
+
+In simple words:
+
+If a state is where the object is, a transition is how it moves to the next place.
+
+### Example
+
+Imagine an invoice.
+
+- It is in the state waiting for approval.
+- A manager approves it.
+- That approval is the transition to the state approved.
+
+### Why is Transition important?
+
+- **Control:** Rules decide which transitions are allowed.
+- **History:** Recording each transition shows how the work progressed.
+- **Timing:** Time between transitions shows where delays happen.
+
+### From a software engineer's perspective
+
+In code, a transition is often a status change with a timestamp.
+
+- Validate that the change is allowed.
+- Record who or what caused it and when.
+- Make sure the same transition is not applied twice by mistake.
+
+### State and transition
+
+| Word | Meaning |
+| --- | --- |
+| **State** | The condition the object is in |
+| **Transition** | The change from one state to another |
+| **Trigger** | The event that causes the change |
+
+**Remember:** A transition is the move from one state to another.
+
+@@ 13 Decision
+## What is Decision?
+
+A **decision** is a point in a workflow where a choice decides what happens next. A person, a rule, or software may make it.
+
+In simple words:
+
+A decision answers: "Which way should this work go now?"
+
+### Example
+
+Imagine a customer order.
+
+- A credit check looks at the customer's payment history.
+- It can approve the order, hold it for review, or reject it.
+- Each choice sends the order down a different path.
+
+### Why is Decision important?
+
+- **Different paths:** Decisions explain why similar cases end up in different places.
+- **Risk control:** Important choices can be checked and recorded.
+- **Automation:** Clear rules allow software to decide simple cases.
+
+### From a software engineer's perspective
+
+Make decisions explicit in your design.
+
+- Who or what decides: a person, a rule, or a model?
+- What information is used?
+- Record the decision, the reason, and the time.
+
+**Remember:** A decision chooses what should happen next.
+
+@@ 14 Owner
+## What is Owner?
+
+The **owner** is the person or team responsible for acting on the work at a given moment. Ownership can change as the object moves.
+
+In simple words:
+
+The owner is the one who must act next.
+
+### Example
+
+Imagine a new customer order.
+
+- Sales owns the order first.
+- When goods are ready to ship, the warehouse owns it.
+- After delivery, Finance owns the invoice and payment.
+
+### Why is Owner important?
+
+- **No confusion:** Everyone knows who must act.
+- **Faster work:** Delays often happen when nobody is clearly the owner.
+- **Accountability:** Problems can be traced to the right team.
+
+### From a software engineer's perspective
+
+Store the current owner with the object.
+
+- Record every change of owner.
+- Allow reports such as work waiting per owner.
+
+**Remember:** The owner is who is responsible for the work right now.
+
+@@ 15 Handoff
+## What is Handoff?
+
+A **handoff** happens when work moves from one owner to the next. The receiving side must know that the work has arrived and what to do.
+
+In simple words:
+
+A handoff is passing the baton in a relay race.
+
+### Example
+
+Imagine a supplier invoice.
+
+- The warehouse confirms that the goods arrived.
+- Accounts Payable now takes over the invoice.
+- If the warehouse does not record the receipt, Accounts Payable does not know it can continue.
+
+### Why is Handoff important?
+
+- **Delays:** Many delays happen at handoffs, not inside a single team.
+- **Lost information:** Details can be missed when work changes hands.
+- **Visibility:** Tracking handoffs shows where work waits.
+
+### From a software engineer's perspective
+
+Treat handoffs as important design points.
+
+- Send a clear signal when work is passed on.
+- Include all details the next owner needs.
+- Confirm that the receiver has accepted it.
+
+**Remember:** A handoff is the moment responsibility moves to someone else.
+
+@@ 16 Queue
+## What is Queue?
+
+A **queue** is a waiting line of work items. Work enters at one end and is handled in some order by a person or system.
+
+In simple words:
+
+A queue is like the line at a ticket counter, but for work items.
+
+### Example
+
+Imagine a manager who approves invoices.
+
+- Twenty invoices are waiting for approval.
+- They form an approval queue.
+- The longer the queue, the longer each invoice waits.
+
+### Why is Queue important?
+
+- **Visible waiting:** A queue shows how much work is waiting.
+- **Planning:** Queue size helps decide how many people are needed.
+- **Problem spotting:** A growing queue signals a bottleneck.
+
+### From a software engineer's perspective
+
+Check how a queue behaves.
+
+- How does work enter the queue?
+- How does the next worker claim an item?
+- Is priority kept, and what happens if processing fails?
+- A queue should not silently lose an item or process the same item twice.
+
+**Remember:** A queue is work waiting for someone or something to process it.
+
+@@ 17 Outcome
+## What is Outcome?
+
+An **outcome** is the final business result the workflow exists to deliver. Finishing a software step is not enough unless the business result is reached.
+
+In simple words:
+
+The outcome is the reason the workflow exists.
+
+### Example
+
+Imagine the Order-to-Cash workflow.
+
+- Sending an invoice is an activity.
+- The real outcome is receiving the customer's payment and applying it to the invoice.
+- If the invoice is sent but never paid, the outcome is not reached.
+
+### Why is Outcome important?
+
+- **Right focus:** Teams should measure results, not just activity.
+- **Clear finish line:** You know when the workflow is really done.
+- **Better design:** Starting from the outcome helps design the steps.
+
+### From a software engineer's perspective
+
+Define the outcome before building the steps.
+
+- What exact result marks success?
+- How will the system know it was reached?
+- What happens to cases that never reach it?
+
+**Remember:** The outcome is the business result the workflow exists to deliver.
+
+@@ 18 Trigger
+## What is Trigger?
+
+A **trigger** is an event that makes work start or move to the next step.
+
+In simple words:
+
+A trigger is the starting signal, like a starting gun in a race.
+
+### Example
+
+Imagine an online store.
+
+- A customer places an order.
+- That event triggers the Order-to-Cash workflow.
+- Later, goods being delivered can trigger invoicing.
+
+### Why is Trigger important?
+
+- **Clear start:** Everyone knows when the work begins.
+- **Automation:** Software can react to triggers automatically.
+- **Reliability:** A missed trigger means work never starts.
+
+### From a software engineer's perspective
+
+In systems, triggers are often events, messages, or scheduled times.
+
+- Make sure each trigger is delivered reliably.
+- Handle the same trigger arriving twice.
+- Record that the trigger happened.
+
+**Remember:** A trigger is what starts the work or moves it forward.
+
+@@ 19 Enterprise
+## What is Enterprise?
+
+An **enterprise** is a large organization whose people, teams, locations, and systems work together. In this project it means the whole business environment we want to understand.
+
+In simple words:
+
+Enterprise means the whole company and everything connected to its work.
+
+### Example
+
+Imagine a retailer.
+
+- It has sales, finance, purchasing, warehouses, stores, and online systems.
+- All of them work together as one enterprise.
+
+### Why is Enterprise important?
+
+- **Scale:** Large organizations need clear structure to work well.
+- **Connections:** Problems often come from how parts connect.
+
+### From a software engineer's perspective
+
+Enterprise software must handle many users, teams, and systems at once.
+
+- Many systems must exchange data.
+- Security and access control matter.
+- Changes must not break other teams.
+
+**Remember:** An enterprise is the whole organization and the connected environment in which its work happens.
+
+@@ 20 Department
+## What is Department?
+
+A **department** is a named part of a company that groups people doing related work.
+
+In simple words:
+
+A department is a team group, like Finance or Sales.
+
+### Example
+
+Imagine a company with these departments:
+
+- Finance, Sales, Human Resources, and Warehouse Operations.
+- A single workflow, such as Order-to-Cash, may involve several of them.
+
+### Why is Department important?
+
+- **Structure:** People know where they belong.
+- **Responsibility:** Each department has its own area of work.
+- **Handoffs:** Work moves between departments.
+
+### From a software engineer's perspective
+
+Departments help you find the right people.
+
+- Ask which department owns each step.
+- Remember that one workflow can cross many departments.
+
+**Remember:** A department is an organizational group for a broad area of work.
+
+@@ 21 Function
+## What is Function?
+
+A **function** is a business capability or area of responsibility. It describes the kind of work being done, even when that work appears in several workflows.
+
+In simple words:
+
+A function describes what work is done, not which team sits where.
+
+### Example
+
+Imagine these functions:
+
+- Accounts Receivable, medical coding, and insurance underwriting.
+- One function can take part in several workflows.
+- For example, Accounts Receivable appears in Order-to-Cash and in month-end reporting.
+
+### Why is Function important?
+
+- **Reusability:** The same capability can serve many workflows.
+- **Clarity:** Naming the function shows who has the skills for the work.
+
+### From a software engineer's perspective
+
+When you break a system into parts, functions are a good starting guide.
+
+- Group related behavior together.
+- Keep each function's data and rules clear.
+
+**Remember:** A function is a type of work the business is responsible for doing.
+
+@@ 22 Owner
+## What is Owner?
+
+The **owner** is the person or team expected to act on the work at a particular point. Ownership is about responsibility, not about who created the object.
+
+In simple words:
+
+The owner is the one who must move the work forward now.
+
+### Example
+
+Imagine an invoice.
+
+- While it waits for approval, the approval team owns the next action.
+- After approval, Accounts Payable becomes the owner.
+
+### Why is Owner important?
+
+- **Accountability:** It is clear who must act.
+- **Less waiting:** Work with no owner tends to sit idle.
+
+### From a software engineer's perspective
+
+Store ownership as data.
+
+- Record who owns each object and since when.
+- Alert when something has had the same owner for too long.
+
+**Remember:** Ownership shows who must move the work forward now.
+
+@@ 23 Process
+## What is Process?
+
+A **process** is an organized sequence of activities used to do work repeatedly. People often use process and workflow as if they mean the same, but this project makes a useful difference.
+
+In simple words:
+
+A process is a recipe of steps. A workflow follows one object through those steps to an outcome.
+
+### Example
+
+Imagine checking customer credit.
+
+- Check customer credit is a process: look up history, apply rules, give a result.
+- It may be one stage inside the larger Order-to-Cash workflow.
+
+### Why is Process important?
+
+- **Consistency:** Processes make work repeatable.
+- **Improvement:** You can improve one process without redesigning everything.
+
+### From a software engineer's perspective
+
+In code, a process is often a defined set of steps or a service.
+
+- Keep each process focused on one purpose.
+- Connect processes through clear inputs and outputs.
+
+### Process, workflow, and stage
+
+| Word | Meaning |
+| --- | --- |
+| **Process** | A repeatable set of activities |
+| **Workflow** | The path of a business object to an outcome |
+| **Stage** | One section of the workflow |
+
+**Remember:** A process is a repeatable set of activities; a workflow follows a business object to an outcome.
+
+@@ 24 Stage
+## What is Stage?
+
+A **stage** is a section of a workflow that groups related steps. It usually does not produce the complete business outcome by itself.
+
+In simple words:
+
+A stage is one chapter of the whole story.
+
+### Example
+
+Imagine Order-to-Cash.
+
+- Credit check is one stage.
+- Fulfillment, invoicing, and payment are other stages.
+- The business outcome is only reached when all of them are done.
+
+### Why is Stage important?
+
+- **Easier to understand:** Big workflows become manageable parts.
+- **Targeted measurement:** You can measure how long each stage takes.
+
+### From a software engineer's perspective
+
+Use stages to place timestamps and measures.
+
+- Record when each stage starts and ends.
+- Compare stage durations to find slow stages.
+
+**Remember:** A stage is one part of a bigger workflow.
+
+@@ 25 Accounts Receivable (AR)
+## What is Accounts Receivable (AR)?
+
+**Accounts Receivable (AR)** is the finance function that tracks customer invoices, follows up on unpaid amounts, and matches incoming payments to the correct invoices.
+
+In simple words:
+
+AR is about money coming in from customers.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Accounts** | Records of money matters |
+| **Receivable** | An amount that you are expecting to receive |
+
+So, Accounts Receivable means: **the records and work for money the company expects to receive.**
+
+### Example
+
+Imagine a customer has not paid a £5,000 invoice.
+
+- Accounts Receivable notices that the due date has passed.
+- The team reminds the customer.
+- When the money arrives, the team records the payment against that invoice.
+
+### Why is Accounts Receivable (AR) important?
+
+- **Cash flow:** The company needs the money to run.
+- **Early warning:** Late payments are noticed quickly.
+- **Accurate records:** Each payment is matched to the right invoice.
+
+### From a software engineer's perspective
+
+AR software must connect invoices, customers, and payments.
+
+- Keep invoice and payment IDs consistent.
+- Support partial payments and disputes.
+- Provide reports such as overdue invoices.
+
+**Remember:** Accounts Receivable manages money customers owe the company. Do not confuse it with Accounts Payable, which is money the company owes.
+
+@@ 26 Accounts Payable (AP)
+## What is Accounts Payable (AP)?
+
+**Accounts Payable (AP)** is the finance function that checks supplier invoices, gets them approved, and arranges payment.
+
+In simple words:
+
+AP is about money going out to suppliers.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Accounts** | Records of money matters |
+| **Payable** | An amount that you must pay |
+
+So, Accounts Payable means: **the records and work for money the company must pay.**
+
+### Example
+
+Imagine a supplier delivers office equipment.
+
+- The supplier sends an invoice.
+- Accounts Payable checks it against the purchase order and the goods receipt.
+- If everything matches and it is approved, AP pays the supplier.
+
+### Why is Accounts Payable (AP) important?
+
+- **Avoid wrong payments:** Checks stop overpaying or paying twice.
+- **Good supplier relations:** Suppliers are paid on time.
+- **Control:** Payments follow approval rules.
+
+### From a software engineer's perspective
+
+AP systems often do matching and approvals.
+
+- Three-way match: purchase order, goods receipt, invoice.
+- Handle exceptions where documents do not match.
+- Prevent duplicate payments.
+
+**Remember:** Accounts Payable manages money the company owes suppliers.
+
+@@ 27 Invoice
+## What is Invoice?
+
+An **invoice** is a document that states what was sold, how much is due, who must pay, and when payment is expected.
+
+In simple words:
+
+An invoice is a bill.
+
+### Example
+
+Imagine a supplier delivers 100 chairs.
+
+- The supplier sends an invoice for those chairs.
+- The buyer's Accounts Payable checks and pays it.
+- From the supplier's side, the same invoice appears in Accounts Receivable.
+
+### Why is Invoice important?
+
+- **Proof:** It records what is owed.
+- **Payment:** It starts the payment step.
+- **Accounting:** Finance uses it to record sales or costs.
+
+### From a software engineer's perspective
+
+Invoices carry important data.
+
+- Store invoice number, dates, amounts, and links to orders.
+- Validate the data before processing.
+- Make sure the same invoice is not processed twice.
+
+### What an invoice usually contains
+
+| Part | Meaning |
+| --- | --- |
+| **Seller and buyer** | Who is asking for money and who must pay |
+| **Items and quantity** | What was supplied |
+| **Amount** | How much must be paid |
+| **Due date** | When payment is expected |
+
+**Remember:** An invoice is a request for payment for goods or services supplied or agreed.
+
+@@ 28 Purchase Order (PO)
+## What is Purchase Order (PO)?
+
+A **Purchase Order (PO)** is the buyer's formal document to a supplier. It records what the buyer wants, the quantity, the agreed price, delivery details, and other terms.
+
+In simple words:
+
+A PO is the buyer saying: "We agree to buy this, at this price."
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Purchase** | Buying something |
+| **Order** | A formal request |
+
+### Example
+
+Imagine a retailer needs shirts.
+
+- It sends a PO for 500 shirts at an agreed price.
+- The supplier delivers the shirts.
+- Later, the supplier's invoice is checked against the PO.
+
+### Why is Purchase Order (PO) important?
+
+- **Agreement:** Both sides know what was agreed.
+- **Control:** Spending needs approval before buying.
+- **Matching:** Invoices can be checked against the PO.
+
+### From a software engineer's perspective
+
+POs link many records.
+
+- A PO connects to suppliers, items, receipts, and invoices.
+- Keep PO numbers consistent across systems.
+- Handle changes to a PO after it was sent.
+
+**Remember:** A purchase order tells a supplier what the company has agreed to buy.
+
+@@ 29 Payment
+## What is Payment?
+
+A **payment** is money sent from one party to another to settle some or all of an amount that is owed.
+
+In simple words:
+
+A payment is the actual money moving.
+
+### Example
+
+Imagine two cases.
+
+- A customer sends £1,000 to pay an invoice.
+- A company sends money to a supplier for delivered goods.
+- In both cases, a payment settles an amount that was due.
+
+### Why is Payment important?
+
+- **Settles debt:** It closes what was owed.
+- **Cash tracking:** The company knows how much money moved.
+- **Partial payments:** Part of an amount can be paid.
+
+### From a software engineer's perspective
+
+Payments need careful handling.
+
+- Never lose or duplicate a payment record.
+- Store payment date, amount, and reference.
+- Match each payment to the invoice it settles.
+
+**Remember:** A payment is money sent to settle an amount that is due.
+
+@@ 30 Cash applied
+## What is Cash Applied?
+
+**Cash applied** means money that was received has been linked to the right invoice or amount owed. Receiving money and applying it are two separate events.
+
+In simple words:
+
+Money in the bank is not enough. Someone must say which invoice it pays.
+
+### Example
+
+Imagine the bank shows a £1,000 payment.
+
+- Accounts Receivable identifies which customer sent it.
+- The team finds invoice 4821.
+- They mark invoice 4821 as paid. Now the cash is applied.
+
+### How it works
+
+```flow
+Payment received | The bank shows money arriving
+Identify customer | Find who sent it
+Find invoice | Match the amount and reference
+Mark paid | The invoice is closed in the system
+```
+
+### Why is Cash Applied important?
+
+- **Correct records:** Invoices show the right status.
+- **Right follow-up:** Customers who paid are not chased.
+- **Accurate DSO:** Measures depend on payments being applied.
+
+### From a software engineer's perspective
+
+Cash application can be automated, but needs good data.
+
+- Use reference numbers to match payments.
+- Have a path for unmatched payments.
+- Handle one payment covering several invoices.
+
+**Remember:** Cash is applied when received money is linked to the correct customer debt.
+
+@@ 31 Receivable
+## What is Receivable?
+
+A **receivable** is an amount of money a customer owes the company. It exists from the moment of a credit sale until the customer pays.
+
+In simple words:
+
+A receivable is one amount waiting to be collected.
+
+### Example
+
+Imagine a £2,000 invoice due next month.
+
+- Until the customer pays, it is a £2,000 receivable.
+- After payment, it is no longer a receivable.
+
+### Why is Receivable important?
+
+- **Shows expected money:** The company knows what it should receive.
+- **Risk:** Large unpaid receivables can mean cash trouble.
+
+### From a software engineer's perspective
+
+In a system, a receivable is usually an open item.
+
+- Track amount, due date, and status.
+- Close it when cash is applied.
+
+### Receivable and Accounts Receivable
+
+| Word | Meaning |
+| --- | --- |
+| **Receivable** | One amount that a customer owes |
+| **Accounts Receivable** | The function that manages such amounts |
+
+**Remember:** A receivable is money the company expects to collect from a customer.
+
+@@ 32 Liability
+## What is Liability?
+
+A **liability** is something the company is required to pay or settle, now or in the future.
+
+In simple words:
+
+A liability is a debt or obligation.
+
+### Example
+
+Imagine an unpaid supplier invoice.
+
+- The company must pay the supplier.
+- Until it pays, that amount is a liability.
+
+### Why is Liability important?
+
+- **True financial picture:** A company must know what it owes.
+- **Planning:** Future payments need cash.
+
+### From a software engineer's perspective
+
+Liabilities appear in financial records.
+
+- Post correct entries when an invoice is received.
+- Close the liability when payment is made.
+
+### Liability and Accounts Payable
+
+| Word | Meaning |
+| --- | --- |
+| **Liability** | The obligation recorded by accounting |
+| **Accounts Payable** | The function that processes many supplier liabilities |
+
+**Remember:** A liability is something the company is required to pay or settle.
+
+@@ 33 Ledger
+## What is Ledger?
+
+A **ledger** is where a company's financial activity is recorded in an organized way. Sales, purchases, receipts, and payments are posted to it as entries.
+
+In simple words:
+
+The ledger is the company's official accounting notebook.
+
+### Example
+
+Imagine a customer invoice.
+
+- When it is issued, entries record the sale and the money owed.
+- When the customer pays, more entries record the cash received.
+
+### Why is Ledger important?
+
+- **Accuracy:** Every money movement leaves a record.
+- **Reporting:** Financial reports are built from ledger entries.
+- **Audit:** Records can be checked later.
+
+### From a software engineer's perspective
+
+Ledger data is critical and must be correct.
+
+- Entries should not be silently changed or deleted.
+- Make sure every entry can be traced to a source.
+- Totals must balance.
+
+### Types of ledger
+
+| Word | Meaning |
+| --- | --- |
+| **General ledger** | The main record of all accounts |
+| **Subledger** | A detailed record for one area, such as receivables, feeding totals into the general ledger |
+
+**Remember:** The ledger is the company's organized financial record. It is not the workflow.
+
+@@ 34 DSO (Days Sales Outstanding)
+## What is Days Sales Outstanding (DSO)?
+
+**Days Sales Outstanding (DSO)** estimates how long, on average, customer sales stay unpaid.
+
+In simple words:
+
+A DSO of 52 means customers pay after about 52 days on average.
+
+### Example
+
+Imagine two quarters.
+
+- Quarter 1: DSO is 45 days.
+- Quarter 2: DSO is 52 days.
+- The company now waits about a week longer for customer cash.
+
+### Why is Days Sales Outstanding (DSO) important?
+
+- **Cash health:** It shows how fast sales become cash.
+- **Trend:** Changes over time show improvement or trouble.
+
+### From a software engineer's perspective
+
+Do not treat DSO as a data point without context.
+
+- Check which invoices and dates feed the calculation.
+- Use workflow events to find why it changed.
+
+**Remember:** DSO measures how quickly the company collects customer money.
+
+@@ 35 DSO increase
+## What is DSO Increase?
+
+A **DSO increase** means customers are paying more slowly. It is a warning sign, not a complete explanation.
+
+In simple words:
+
+DSO going up means money is arriving later.
+
+### Example
+
+Imagine DSO rises from 45 to 52 days.
+
+- Invoices may be sent late.
+- Customers may dispute amounts.
+- Follow-up may be weak.
+- Approvals at the customer may be slower.
+
+### Why is DSO Increase important?
+
+- **Early signal:** It shows a problem before cash runs short.
+- **Starting point:** It tells you to investigate the workflow.
+
+### From a software engineer's perspective
+
+To find the cause, you need step-by-step history.
+
+- Look at timestamps for each stage of Order-to-Cash.
+- Compare normal cases with slow cases.
+
+**Remember:** When DSO rises, the company is generally collecting customer cash more slowly.
+
+@@ 36 O2C (Order-to-Cash)
+## What is Order-to-Cash (O2C)?
+
+**Order-to-Cash (O2C)** is the workflow that begins with a customer order and ends with collected and applied cash. It often includes approval, fulfillment, invoicing, and collection.
+
+In simple words:
+
+O2C turns a customer order into money in the bank, matched to the right invoice.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Order** | The customer's request to buy |
+| **Cash** | The money finally received |
+
+So, Order-to-Cash means: **the journey from an order to the cash.**
+
+### Example
+
+Imagine a customer orders a laptop.
+
+- The order is accepted and credit is checked.
+- The laptop is shipped.
+- An invoice is sent.
+- The customer pays, and the payment is applied to the invoice.
+
+### How it works
+
+```flow
+Order accepted | The customer's order is received and credit is checked
+Fulfillment | Goods are picked, packed, and shipped
+Invoicing | An invoice is created and sent to the customer
+Collection | Late payments are followed up
+Cash applied | The payment is matched to the correct invoice
+```
+
+### Why is Order-to-Cash (O2C) important?
+
+- **Revenue:** It is how a company turns sales into cash.
+- **DSO:** Delays here raise DSO.
+- **Many teams:** Sales, warehouse, and finance all take part.
+
+### From a software engineer's perspective
+
+O2C usually crosses several systems.
+
+- Keep the order ID across all systems.
+- Record events for each stage.
+- Watch for handoffs between teams.
+
+**Remember:** Order-to-Cash turns a customer order into collected and applied cash.
+
+@@ 37 P2P (Procure-to-Pay)
+## What is Procure-to-Pay (P2P)?
+
+**Procure-to-Pay (P2P)** is the workflow that takes a purchase need through ordering, receiving, invoicing, and supplier payment.
+
+In simple words:
+
+P2P is the buying journey, from "we need this" to "we paid for it".
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Procure** | Obtain or buy |
+| **Pay** | Pay the supplier |
+
+### Example
+
+Imagine a team needs office chairs.
+
+- The team requests them.
+- Purchasing sends a purchase order.
+- The warehouse records delivery.
+- Accounts Payable checks and pays the invoice.
+
+### How it works
+
+```flow
+Need | A team requests goods or services
+Purchase order | Purchasing orders from the supplier
+Receipt | The warehouse records that goods arrived
+Invoice check | Accounts Payable compares invoice, order, and receipt
+Payment | The supplier is paid
+```
+
+### Why is Procure-to-Pay (P2P) important?
+
+- **Control:** Spending is approved and checked.
+- **Avoid errors:** Matching documents prevents wrong payments.
+
+### From a software engineer's perspective
+
+P2P links requests, POs, receipts, and invoices.
+
+- Design for three-way matching.
+- Handle exceptions such as mismatched invoices.
+
+**Remember:** Procure-to-Pay takes a purchase need through to supplier payment.
+
+@@ 38 R2R (Record-to-Report)
+## What is Record-to-Report (R2R)?
+
+**Record-to-Report (R2R)** is the workflow that collects accounting entries, checks and adjusts them, closes the accounting period, and produces financial reports.
+
+In simple words:
+
+R2R takes raw financial records and turns them into trusted reports.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Record** | Accounting entries of business activity |
+| **Report** | Financial statements and management reports |
+
+### Example
+
+Imagine month-end.
+
+- Accountants reconcile accounts.
+- They record missing costs.
+- They close the period.
+- Management reports are issued.
+
+### How it works
+
+```flow
+Record | Business transactions become accounting entries
+Reconcile | Accounts are checked against each other
+Adjust | Missing or wrong entries are corrected
+Close | The accounting period is closed
+Report | Financial and management reports are issued
+```
+
+### Why is Record-to-Report (R2R) important?
+
+- **Trust:** Leaders rely on correct reports.
+- **Compliance:** Companies must report accurately.
+
+### From a software engineer's perspective
+
+R2R depends on data from many other workflows.
+
+- Sources include sales, purchasing, and payroll.
+- Data quality problems upstream appear as report problems.
+
+**Remember:** Record-to-Report turns business transactions into checked financial reports.
+
+@@ 39 S2P (Source-to-Pay)
+## What is Source-to-Pay (S2P)?
+
+**Source-to-Pay (S2P)** starts with finding and selecting suppliers, then covers contracts, purchasing, receiving, invoices, and payment.
+
+In simple words:
+
+S2P = Procure-to-Pay plus the earlier work of choosing suppliers and agreeing contracts.
+
+### Example
+
+Imagine a company needs a new material supplier.
+
+- It compares suppliers.
+- It signs a contract.
+- It orders and receives materials.
+- It pays the chosen supplier.
+
+### How it works
+
+```flow
+Source | Find and compare suppliers
+Contract | Agree prices and terms
+Order | Send purchase orders
+Receive | Record delivered goods
+Invoice and pay | Check the invoice and pay the supplier
+```
+
+### Why is Source-to-Pay (S2P) important?
+
+- **Better deals:** Choosing suppliers well saves money.
+- **Whole view:** It covers the full supplier journey.
+
+### From a software engineer's perspective
+
+S2P is broader than P2P.
+
+- Contract data affects price checks later.
+- Keep supplier and contract IDs consistent.
+
+**Remember:** Source-to-Pay covers the supplier journey from selection through payment.
+
+@@ 40 Hire-to-Retire
+## What is Hire-to-Retire?
+
+**Hire-to-Retire** is the workflow that covers recruitment, onboarding, changes during employment, and eventually leaving the company.
+
+In simple words:
+
+It is the whole employee journey.
+
+### Example
+
+Imagine a new employee.
+
+- She is recruited and hired.
+- She goes through onboarding.
+- Her pay changes after a promotion.
+- Later, she leaves and goes through offboarding.
+
+### How it works
+
+```flow
+Recruit | Find and select the candidate
+Onboard | Set up the employee, pay, and access
+Employ | Manage attendance, pay, and performance
+Change | Promotions, transfers, and pay changes
+Offboard | The employee leaves and access is removed
+```
+
+### Why is Hire-to-Retire important?
+
+- **Smooth experience:** Employees get what they need on time.
+- **Accuracy:** Payroll and access must change when status changes.
+
+### From a software engineer's perspective
+
+HR data feeds many systems.
+
+- Employee ID must stay consistent.
+- Changes such as leaving should remove access.
+
+**Remember:** Hire-to-Retire covers the employee journey from joining to leaving.
+
+@@ 41 Issue-to-Resolution
+## What is Issue-to-Resolution?
+
+**Issue-to-Resolution** is the workflow for receiving a problem, understanding it, doing the required work, and confirming it is solved.
+
+In simple words:
+
+It is the journey of a problem from "reported" to "fixed".
+
+### Example
+
+Imagine a customer receives a damaged parcel.
+
+- The customer reports it.
+- Support investigates.
+- A replacement is sent.
+- The case is closed.
+
+### How it works
+
+```flow
+Report | The problem is raised
+Investigate | Support finds the cause
+Fix | The required work is done
+Confirm | The customer agrees it is solved
+Close | The case is closed
+```
+
+### Why is Issue-to-Resolution important?
+
+- **Customer trust:** Problems are solved properly.
+- **Less repeat work:** Good resolution avoids failure demand.
+
+### From a software engineer's perspective
+
+Support tools track cases.
+
+- Each case needs a clear state and owner.
+- Record the time spent in each state.
+
+**Remember:** Issue-to-Resolution takes a reported problem through to a confirmed solution.
+
+@@ 42 KYC onboarding (Know Your Customer)
+## What is Know Your Customer (KYC) Onboarding?
+
+**Know Your Customer (KYC) onboarding** is the set of checks a business performs to confirm a customer's identity and assess required risks.
+
+In simple words:
+
+KYC means: "Before we serve you, we check who you are."
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Know** | Be sure about |
+| **Your customer** | The person or company you serve |
+| **Onboarding** | Bringing them in as a customer |
+
+### Example
+
+Imagine opening a bank account.
+
+- The bank checks identification.
+- It checks address details and sanctions lists.
+- It checks who owns a company customer.
+- Only then is the account opened.
+
+### How it works
+
+```flow
+Collect | Gather identity, address, and ownership details
+Verify | Check the documents are genuine
+Screen | Check sanctions lists and other risks
+Decide | Approve, reject, or ask for more information
+Open | The customer relationship starts
+```
+
+### Why is Know Your Customer (KYC) Onboarding important?
+
+- **Legal requirement:** Many industries must do it.
+- **Fraud prevention:** It helps stop criminals using the business.
+
+### From a software engineer's perspective
+
+KYC software must be careful with data.
+
+- Protect personal data.
+- Keep a clear record of every check and decision.
+- Support manual review for unclear cases.
+
+**Remember:** KYC onboarding checks who the customer is and whether the business can safely serve them.
+
+@@ 43 Product onboarding
+## What is Product Onboarding?
+
+**Product onboarding** moves a new product through the information, approval, pricing, media, and system steps needed before it can be used or sold.
+
+In simple words:
+
+It is the journey from "supplier sent product data" to "product is live".
+
+### Example
+
+Imagine a retailer gets a new kettle from a supplier.
+
+- It receives supplier data.
+- It creates an item record.
+- It checks images and descriptions.
+- It sets a price and publishes it online.
+
+### How it works
+
+```flow
+Receive data | The supplier sends product details
+Create item | The company creates its own item record
+Check content | Descriptions and images are reviewed
+Set price | The selling price is agreed
+Publish | The product goes live on the storefront
+```
+
+### Why is Product Onboarding important?
+
+- **Speed to market:** Products can be sold sooner.
+- **Quality:** Correct information avoids returns and complaints.
+
+### From a software engineer's perspective
+
+Product onboarding touches several systems.
+
+- Product information goes into PIM.
+- Images go into DAM.
+- The final product is published to the storefront.
+
+**Remember:** Product onboarding turns product information into a product the business can use or sell.
+
+@@ 44 Merchandise
+## What is Merchandise?
+
+**Merchandise** is the physical stock a retailer buys in order to resell.
+
+In simple words:
+
+Merchandise is the goods on the shelf.
+
+### Example
+
+Imagine a store.
+
+- Shoes, groceries, and home appliances held for sale are merchandise.
+
+### Why is Merchandise important?
+
+- **Core business:** A retailer earns money by selling it.
+- **Planning:** Buying the right merchandise matters.
+
+### From a software engineer's perspective
+
+Merchandise connects to many records.
+
+- Items, SKUs, inventory, and prices all describe merchandise.
+
+**Remember:** Merchandise is the physical stock a retailer buys to resell.
+
+@@ 45 Product
+## What is Product?
+
+A **product** is what a company offers to customers. One product idea may have several sellable versions.
+
+In simple words:
+
+A product is what the customer sees and buys.
+
+### Example
+
+Imagine a shirt design.
+
+- The shirt design is the product.
+- Its blue, medium-size version may be a separate SKU.
+
+### Why is Product important?
+
+- **Customer focus:** It is what the customer is buying.
+- **Organization:** Clear product structure helps selling.
+
+### From a software engineer's perspective
+
+Model products carefully.
+
+- Separate the general product from its variants.
+- Keep identifiers consistent.
+
+### Product, item, and SKU
+
+| Word | Meaning |
+| --- | --- |
+| **Product** | The customer offer |
+| **Item** | The company's internal record |
+| **SKU** | An identifier for one specific sellable version |
+
+**Remember:** A product is what the company offers to a customer.
+
+@@ 46 Item
+## What is Item?
+
+An **item** is a record a company creates to identify and manage a product, material, or sellable unit in its own systems.
+
+In simple words:
+
+An item is the product's entry in the company's database.
+
+### Example
+
+Imagine a retailer.
+
+- It creates item 10482 for one supplier's blue kettle.
+- It uses this number internally in purchasing and stock.
+
+### Why is Item important?
+
+- **Tracking:** Everything has a record.
+- **Consistency:** Teams refer to the same thing.
+
+### From a software engineer's perspective
+
+Item master data is important.
+
+- Keep one correct record per item.
+- Avoid duplicates.
+
+### Item and SKU
+
+| Word | Meaning |
+| --- | --- |
+| **Item** | Internal record for something sold, purchased, stored, or used |
+| **SKU** | Identifier for one sellable version |
+
+**Remember:** An item is the company's record for a specific product or material.
+
+@@ 47 SKU (Stock Keeping Unit)
+## What is Stock Keeping Unit (SKU)?
+
+A **Stock Keeping Unit (SKU)** identifies one specific sellable version of a product. Different sizes, colors, or packs normally have different SKUs.
+
+In simple words:
+
+A SKU is like a name tag for one exact version of a product.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Stock** | Goods held for sale |
+| **Keeping** | Tracking and managing |
+| **Unit** | One specific sellable version |
+
+### Example
+
+Imagine a black shoe.
+
+- Size 8 has one SKU.
+- Size 9 has a different SKU.
+- Each SKU has its own stock count.
+
+### Why is Stock Keeping Unit (SKU) important?
+
+- **Accurate stock:** You know how many of each version you have.
+- **Fewer mistakes:** Customers get the right size and color.
+
+### From a software engineer's perspective
+
+SKU design matters.
+
+- SKUs must be unique.
+- Do not reuse a SKU for a different version.
+
+**Remember:** A SKU identifies one specific sellable version of a product.
+
+@@ 48 GTIN (Global Trade Item Number)
+## What is Global Trade Item Number (GTIN)?
+
+A **Global Trade Item Number (GTIN)** is a standardized identifier used across companies. It commonly appears in a barcode.
+
+In simple words:
+
+GTIN is a shared product number that everyone understands.
+
+### Example
+
+Imagine a supplier and a retailer.
+
+- Both use the same GTIN to recognize the same packaged product.
+- The retailer scans the barcode at the checkout.
+
+### Why is Global Trade Item Number (GTIN) important?
+
+- **Shared language:** Different companies can match products.
+- **Scanning:** Barcodes make it fast.
+
+### From a software engineer's perspective
+
+Handle GTINs carefully.
+
+- Validate the format.
+- Do not assume one GTIN equals one SKU.
+
+### SKU and GTIN
+
+| Word | Meaning |
+| --- | --- |
+| **SKU** | A company's own identifier |
+| **GTIN** | A standard identifier shared across organizations |
+
+**Remember:** A GTIN is a shared standard number for identifying a trade item across organizations.
+
+@@ 49 Inventory
+## What is Inventory?
+
+**Inventory** is the stock of goods a company has and tracks.
+
+In simple words:
+
+Inventory is what is in the storeroom or warehouse.
+
+### Example
+
+Imagine a warehouse.
+
+- It holds 300 phones available, 20 damaged, and 50 reserved for orders.
+- All of them are inventory, in different conditions.
+
+### Why is Inventory important?
+
+- **Sales:** You can only sell what you have.
+- **Cost:** Stock ties up money.
+
+### From a software engineer's perspective
+
+Inventory data changes often.
+
+- Record every movement.
+- Show quantities by status, such as available or reserved.
+
+**Remember:** Inventory is the physical stock the business has and tracks.
+
+@@ 50 Warehouse
+## What is Warehouse?
+
+A **warehouse** is a place where goods are received, stored, counted, picked, packed, and sent.
+
+In simple words:
+
+A warehouse is a big storage and shipping building.
+
+### Example
+
+Imagine goods arriving from a supplier.
+
+- Workers store them in bins.
+- Later they pick and pack them for customer orders.
+
+### Why is Warehouse important?
+
+- **Smooth supply:** Orders can be shipped quickly.
+- **Accuracy:** Stock locations must be known.
+
+### From a software engineer's perspective
+
+Warehouses are supported by software.
+
+- A WMS tracks where stock is located.
+- Events such as received, picked, and shipped must be recorded.
+
+**Remember:** A warehouse is where the business stores and moves physical inventory.
+
+@@ 51 WMS (Warehouse Management System)
+## What is Warehouse Management System (WMS)?
+
+A **Warehouse Management System (WMS)** is software that manages warehouse tasks and stock locations.
+
+In simple words:
+
+WMS is the warehouse's control software.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Warehouse** | The storage place |
+| **Management** | Organizing and controlling work |
+| **System** | The software |
+
+### Example
+
+Imagine an order is to be picked.
+
+- The WMS tells a worker which bin holds the item.
+- The worker picks it.
+- The WMS records that the item was picked.
+
+### Why is Warehouse Management System (WMS) important?
+
+- **Efficiency:** Workers find items fast.
+- **Accuracy:** Stock records stay correct.
+
+### From a software engineer's perspective
+
+A WMS must connect to other systems.
+
+- It receives orders from sales or ERP.
+- It sends shipment and stock updates back.
+
+**Remember:** A WMS manages warehouse tasks and the movement of inventory.
+
+@@ 52 PIM (Product Information Management)
+## What is Product Information Management (PIM)?
+
+**Product Information Management (PIM)** software stores names, descriptions, dimensions, categories, and other facts about products.
+
+In simple words:
+
+PIM is the one place for product details.
+
+### Example
+
+Imagine a retailer sells on its website and on marketplaces.
+
+- PIM stores one approved description.
+- The same description is sent to all channels.
+
+### Why is Product Information Management (PIM) important?
+
+- **Consistency:** Customers see the same information everywhere.
+- **Less duplication:** Teams edit data in one place.
+
+### From a software engineer's perspective
+
+PIM is a data hub.
+
+- Expect imports from suppliers and exports to channels.
+- Define required fields and validation.
+
+**Remember:** PIM manages the information that describes products.
+
+@@ 53 DAM (Digital Asset Management)
+## What is Digital Asset Management (DAM)?
+
+**Digital Asset Management (DAM)** software stores and organizes digital files used by the business.
+
+In simple words:
+
+DAM is a library for images and videos.
+
+### Example
+
+Imagine a product team.
+
+- It keeps approved shoe images in a DAM.
+- The website then uses the correct files.
+
+### Why is Digital Asset Management (DAM) important?
+
+- **Right files:** Teams use approved versions.
+- **Easy search:** Files are easy to find.
+
+### From a software engineer's perspective
+
+DAM needs good metadata.
+
+- Link each file to a product ID.
+- Track versions and approval status.
+
+### PIM and DAM
+
+| Word | Meaning |
+| --- | --- |
+| **PIM** | Product facts and text |
+| **DAM** | Product files such as images and videos |
+
+**Remember:** DAM manages digital files used to present and support products.
+
+@@ 54 Storefront
+## What is Storefront?
+
+A **storefront** is the shopping experience that customers see. In ecommerce, it is the website or app.
+
+In simple words:
+
+The storefront is the shop window and shop floor online.
+
+### Example
+
+Imagine a shopper.
+
+- She searches the storefront.
+- She opens a product page and chooses a size.
+- She adds the product to the basket.
+
+### Why is Storefront important?
+
+- **Sales:** It is where customers buy.
+- **Experience:** A good storefront makes buying easy.
+
+### From a software engineer's perspective
+
+The storefront depends on back-end data.
+
+- It needs product data from PIM.
+- It needs files from DAM.
+- It needs stock and price from other systems.
+
+**Remember:** The storefront is the shopping experience presented to the customer.
+
+@@ 55 Handoff
+## What is Handoff?
+
+A **handoff** occurs when work moves to a different team, system, or organization. The receiving side must know what arrived and what to do next.
+
+In simple words:
+
+A handoff is passing work across a line.
+
+### Example
+
+Imagine goods arriving at a warehouse.
+
+- The warehouse records that the goods arrived.
+- Accounts Payable can now continue checking the supplier invoice.
+
+### Why is Handoff important?
+
+- **Smooth flow:** Work does not get stuck at the line between teams.
+- **Clarity:** The receiver knows it is now their turn.
+
+### From a software engineer's perspective
+
+Handoffs between systems need a reliable signal.
+
+- Send a clear message or event.
+- Confirm the receiver processed it.
+- Handle failure and retry safely.
+
+**Remember:** A handoff transfers responsibility for the next part of the work.
+
+@@ 56 Queue
+## What is Queue?
+
+A **queue** holds work that is waiting to be processed.
+
+In simple words:
+
+A queue is a waiting line of work.
+
+### Example
+
+Imagine supplier invoices.
+
+- They wait in a manager's approval queue.
+- Accounts Payable cannot pay them until they are approved.
+
+### Why is Queue important?
+
+- **Visible waiting:** You can see how much work is stuck.
+- **Planning:** Queue size shows if more capacity is needed.
+
+### From a software engineer's perspective
+
+Check the details of any queue.
+
+- Who owns the queue?
+- In what order is work taken?
+- What happens on failure: retry, timeout?
+- Can the same item be delivered twice?
+
+**Remember:** A queue shows work that has arrived but has not started its next step.
+
+@@ 57 Boundary
+## What is Boundary?
+
+A **boundary** is the place where work or data crosses between teams, systems, or organizations. Information or responsibility can be lost there.
+
+In simple words:
+
+A boundary is a border between two areas.
+
+### Example
+
+Imagine an order.
+
+- The sales system sends it to the warehouse system.
+- That crossing is a system boundary.
+- If a field is missing in the message, the warehouse may not know what to ship.
+
+### Why is Boundary important?
+
+- **Where problems hide:** Many failures happen at boundaries.
+- **Design focus:** Boundaries need clear agreements.
+
+### From a software engineer's perspective
+
+At a boundary, check these things.
+
+- Who owns the data on each side?
+- Which identifiers are used?
+- Timestamps and security.
+- Failure handling.
+- How both sides confirm the same event was processed.
+
+### Types of boundary
+
+| Type | Example |
+| --- | --- |
+| **System boundary** | An order record moves from a sales system to a warehouse system |
+| **Team boundary** | Approval passes from Sales to Finance |
+
+**Remember:** A boundary is where work crosses into a different system or area of responsibility.
+
+@@ 58 Event
+## What is Event?
+
+An **event** is a record that something happened, to which object, and when.
+
+In simple words:
+
+An event is one fact with a time on it.
+
+### Example
+
+Imagine goods arriving.
+
+- The system records: goods receipt posted at 14:02.
+- That is an event.
+
+### Why is Event important?
+
+- **History:** Events show what happened.
+- **Analysis:** Time between events shows delays.
+
+### From a software engineer's perspective
+
+A useful event needs these parts.
+
+- A stable object ID.
+- An event type.
+- A reliable timestamp.
+- Enough context to interpret it.
+- Decide whether repeated delivery is a duplicate or a new event.
+
+### Event, event log, and audit trail
+
+| Word | Meaning |
+| --- | --- |
+| **Event** | One fact that happened |
+| **Event log** | An ordered collection of events |
+| **Audit trail** | Evidence of who changed or approved something |
+
+**Remember:** An event records what happened, to which object, and when.
+
+@@ 59 Event log
+## What is Event Log?
+
+An **event log** is a collection of events, ordered by time, that lets you follow what actually happened instead of relying only on the current status.
+
+In simple words:
+
+An event log is a diary of what happened to each object.
+
+### Example
+
+Imagine an order log.
+
+- Created, approved, picked, shipped, invoiced, and paid.
+- Each event has a time.
+
+### Why is Event Log important?
+
+- **Real path:** You see what really happened.
+- **Delays:** You can measure time between events.
+
+### From a software engineer's perspective
+
+Event logs need care.
+
+- Use compatible IDs and timestamps across systems.
+- Watch for missing, duplicated, or out-of-order events, because they create a false history.
+
+**Remember:** An event log is the dated history of what happened to business objects.
+
+@@ 60 Audit trail
+## What is Audit Trail?
+
+An **audit trail** is evidence of actions and changes. It helps show who changed something, what changed, and when.
+
+In simple words:
+
+An audit trail answers: "Who did this?"
+
+### Example
+
+Imagine an invoice.
+
+- Ravi changed the amount on Monday.
+- Priya approved it on Tuesday.
+- The audit trail shows both actions.
+
+### Why is Audit Trail important?
+
+- **Accountability:** Actions can be traced.
+- **Compliance:** Auditors can check records.
+
+### From a software engineer's perspective
+
+Audit data must be trustworthy.
+
+- Store who, what, when, and old and new values.
+- Do not allow it to be edited or deleted casually.
+
+### Audit trail and event log
+
+| Word | Meaning |
+| --- | --- |
+| **Audit trail** | Accountability: who changed what |
+| **Event log** | Follows the object's path through the workflow |
+
+**Remember:** An audit trail provides evidence of past actions and changes.
+
+@@ 61 Integration
+## What is Integration?
+
+An **integration** connects systems so they can share data or trigger work, reducing manual copying.
+
+In simple words:
+
+Integration is how separate systems talk to each other.
+
+### Example
+
+Imagine a sales system and a warehouse system.
+
+- An approved order in the sales system is sent to the warehouse system.
+- Picking can begin without anyone copying data by hand.
+
+### How it works
+
+```flow
+Sales system | An approved order is created
+Integration | A message carries the order across
+Warehouse system | The order arrives and picking begins
+```
+
+### Why is Integration important?
+
+- **Less manual work:** Fewer copy-paste errors.
+- **Faster flow:** Work moves automatically.
+
+### From a software engineer's perspective
+
+Check these for every integration.
+
+- Interface contract and message format.
+- Authentication.
+- Timing, retries, and duplicate handling.
+- Monitoring.
+- What happens when one system is unavailable.
+
+### Integration, data mapping, and boundary
+
+| Word | Meaning |
+| --- | --- |
+| **Integration** | The connection and exchange |
+| **Data mapping** | How the data in each system corresponds |
+| **System boundary** | The point where the exchange crosses between systems |
+
+**Remember:** An integration lets separate systems share information or trigger work.
+
+@@ 62 Data mapping
+## What is Data Mapping?
+
+**Data mapping** explains how data in one system corresponds to data in another.
+
+In simple words:
+
+Data mapping is a translation table between systems.
+
+### Example
+
+Imagine two systems.
+
+- One uses customer_id and the other uses account_number.
+- A mapping shows which records refer to the same customer.
+
+### Why is Data Mapping important?
+
+- **Correct meaning:** Data keeps its meaning when it moves.
+- **Fewer errors:** Wrong matches are avoided.
+
+### From a software engineer's perspective
+
+Investigate more than names.
+
+- Data types and required fields.
+- Code-value conversions and units.
+- Date formats and missing values.
+- A field-name match alone does not prove the meanings match.
+
+### Example mapping
+
+| System A | System B |
+| --- | --- |
+| customer_id | account_number |
+| status = 'A' | status = 'Active' |
+
+A mapping tells you which records or values mean the same thing.
+
+**Remember:** Data mapping tells systems how their different data names and values correspond.
+
+@@ 63 Waiting
+## What is Waiting?
+
+**Waiting** is elapsed time in which no one and nothing is actively moving the object forward.
+
+In simple words:
+
+Waiting is idle time for the work item.
+
+### Example
+
+Imagine an invoice.
+
+- It sits for three days before a manager opens the approval queue.
+- Nothing is wrong with the invoice; it simply waits.
+
+### Why is Waiting important?
+
+- **Biggest delay source:** Most workflow time is often waiting, not working.
+- **Easy to overlook:** People only see active work.
+
+### From a software engineer's perspective
+
+To see waiting, you need timestamps.
+
+- Record when each state starts and ends.
+- Compare active time and waiting time.
+
+**Remember:** Waiting is elapsed time in which no active work moves the object forward.
+
+@@ 64 Bottleneck
+## What is Bottleneck?
+
+A **bottleneck** is the slowest part of a flow. Work usually builds up before it.
+
+In simple words:
+
+A bottleneck is the narrow neck of a bottle.
+
+### Example
+
+Imagine one approver.
+
+- He receives 200 requests a day.
+- He can review only 100.
+- The queue keeps growing.
+
+### Why is Bottleneck important?
+
+- **Real improvement:** Fixing other steps will not help if the bottleneck stays.
+- **Focus:** It shows where to act first.
+
+### From a software engineer's perspective
+
+Find bottlenecks with data.
+
+- Look for steps with long queues.
+- Compare arrival rate and completion rate.
+
+**Remember:** A bottleneck is the part that restricts the speed of the overall flow.
+
+@@ 65 Exception
+## What is Exception?
+
+An **exception** is work that needs a different path or extra attention.
+
+In simple words:
+
+An exception is a case that does not fit the normal route.
+
+### Example
+
+Imagine a supplier invoice.
+
+- Its amount does not match the purchase order.
+- It leaves the normal payment path for investigation.
+
+### Why is Exception important?
+
+- **Real life:** Not every case is normal.
+- **Control:** Exceptions need clear owners.
+
+### From a software engineer's perspective
+
+Separate two kinds of problems.
+
+- Business exceptions, such as a real invoice mismatch.
+- Technical failures, such as a network timeout.
+- A retry repeats a failed technical action; it must not repeatedly submit a business action that already succeeded.
+
+**Remember:** An exception is work that needs a different path or extra attention.
+
+@@ 66 Rework
+## What is Rework?
+
+**Rework** is doing work again because an earlier result was wrong, incomplete, or rejected.
+
+In simple words:
+
+Rework is fixing something you already did once.
+
+### Example
+
+Imagine supplier product data.
+
+- The supplier submits incomplete data.
+- It is rejected.
+- The supplier corrects and sends it again.
+
+### Why is Rework important?
+
+- **Hidden cost:** Rework takes time and money.
+- **Quality signal:** A lot of rework means something upstream is wrong.
+
+### From a software engineer's perspective
+
+Reduce rework at the source.
+
+- Validate data early.
+- Record why items were rejected.
+
+**Remember:** Rework means doing work again to fix an earlier problem.
+
+@@ 67 Batch
+## What is Batch?
+
+A **batch** is a group of items handled together, usually on a schedule, instead of one by one.
+
+In simple words:
+
+A batch is a bundle of work handled in one go.
+
+### Example
+
+Imagine payments.
+
+- A company sends all approved payments to the bank once each evening.
+
+### Why is Batch important?
+
+- **Efficiency:** Handling many items together can be cheaper.
+- **Delay:** Items wait for the next batch.
+
+### From a software engineer's perspective
+
+Check these for batch jobs.
+
+- Schedule, batch size, and cut-off time.
+- Partial failures.
+- Safe restart point.
+- Whether rerunning could create duplicate payments or records.
+
+**Remember:** Batch processing handles a group of items together on a schedule.
+
+@@ 68 Variability
+## What is Variability?
+
+**Variability** is the difference in time or path between similar cases.
+
+In simple words:
+
+Variability means "it depends".
+
+### Example
+
+Imagine invoices.
+
+- Simple invoices are approved in one day.
+- Disputed invoices take two weeks and visit extra teams.
+
+### Why is Variability important?
+
+- **Harder planning:** Averages hide the spread.
+- **Reveals problems:** Slow cases show where the trouble is.
+
+### From a software engineer's perspective
+
+Do not rely only on averages.
+
+- Look at the spread and the slowest cases.
+- Group cases by type.
+
+**Remember:** Variability is the difference in time or path between similar cases.
+
+@@ 69 Backlog
+## What is Backlog?
+
+A **backlog** is the stock of work still waiting to be finished.
+
+In simple words:
+
+A backlog is a pile of unfinished work.
+
+### Example
+
+Imagine a support team.
+
+- It receives 500 cases but closes only 400.
+- 100 cases are added to the backlog.
+
+### Why is Backlog important?
+
+- **Warning sign:** A growing backlog means capacity is too low.
+- **Customer impact:** Waiting customers are unhappy.
+
+### From a software engineer's perspective
+
+Track backlog over time.
+
+- Measure arrivals, completions, and age of items.
+- Alert when it grows.
+
+### Backlog and queue
+
+| Word | Meaning |
+| --- | --- |
+| **Queue** | Work waiting at a specific step |
+| **Backlog** | The overall pile of unfinished work |
+
+**Remember:** A backlog is the stock of work still waiting to be finished.
+
+@@ 70 Failure demand
+## What is Failure Demand?
+
+**Failure demand** is avoidable new work caused by an earlier failure.
+
+In simple words:
+
+It is the extra work you get because you did not do it right the first time.
+
+### Example
+
+Imagine a customer call.
+
+- The first answer did not fix the problem.
+- The customer calls again.
+- The second call exists only because the first response failed.
+
+### Why is Failure Demand important?
+
+- **Hidden load:** It makes teams busier without adding value.
+- **Improvement target:** Fix the cause and the extra work disappears.
+
+### From a software engineer's perspective
+
+Look for repeat patterns.
+
+- Link repeat contacts to the original case.
+- Count how many cases are repeats.
+
+**Remember:** Failure demand is avoidable new work caused by an earlier failure.
+
+@@ 71 Observability
+## What is Observability?
+
+**Observability** makes the real state, path, and timing of workflow work visible.
+
+In simple words:
+
+Observability means you can see inside the workflow.
+
+### Example
+
+Imagine a manager.
+
+- She sees that 40 invoices are waiting for approval.
+- 12 of them have waited more than five days.
+
+### Why is Observability important?
+
+- **Find problems:** You can see where work waits.
+- **Prove improvement:** You can compare before and after.
+
+### From a software engineer's perspective
+
+Build visibility into the design.
+
+- Keep business object IDs across systems.
+- Record states, events, timestamps, errors, retries, and owners.
+- Technical server logs alone rarely explain where business work waits.
+
+**Remember:** Observability makes the real state, path, and timing of workflow work visible.
+
+@@ 72 Process mining
+## What is Process Mining?
+
+**Process mining** rebuilds real workflow paths from recorded events. It can reveal delays, repeated steps, and unexpected routes.
+
+In simple words:
+
+Process mining is like drawing a map from GPS tracks.
+
+### Example
+
+Imagine an analyst.
+
+- She uses order events to compare the normal delivery path.
+- She also looks at orders that were returned for correction.
+
+### How it works
+
+```flow
+Event data | Systems record what happened and when
+Event log | Events are collected for each case
+Rebuild | The real paths are drawn from the data
+Find delays | Slow steps and repeats stand out
+```
+
+### Why is Process Mining important?
+
+- **Real picture:** It shows what happened, not what people think happened.
+- **Finds waste:** Repeated steps stand out.
+
+### From a software engineer's perspective
+
+It needs a good event log.
+
+- Case ID, activity, and timestamp are the minimum.
+- Missing or wrong timestamps give a false map.
+
+**Remember:** Process mining reconstructs real workflow paths from recorded events.
+
+@@ 73 Event log
+## What is Event Log?
+
+An **event log** used for process mining records, for each event, the business object, what happened, and when.
+
+In simple words:
+
+It is the raw data that process mining reads.
+
+### Example
+
+Imagine order 1042.
+
+- Created at 09:00.
+- Approved at 11:15.
+- Shipped two days later.
+
+### Why is Event Log important?
+
+- **Foundation:** Without it, process mining cannot work.
+- **Quality matters:** Bad logs give bad conclusions.
+
+### From a software engineer's perspective
+
+Prepare the log carefully.
+
+- Use one ID per case across systems.
+- Check time zones and ordering.
+
+### Minimum columns
+
+| Column | Meaning |
+| --- | --- |
+| **Case ID** | Which business object |
+| **Activity** | What happened |
+| **Timestamp** | When it happened |
+
+**Remember:** An event log supplies the object, activity, and time needed to rebuild a workflow.
+
+@@ 74 Cycle time
+## What is Cycle Time?
+
+**Cycle time** is the total time taken by a case, workflow, or part of it, including both active work and waiting.
+
+In simple words:
+
+Cycle time is the total time on the clock.
+
+### Example
+
+Imagine an order.
+
+- Received on Monday and delivered on Friday.
+- The order-to-delivery cycle time is four days.
+
+### Why is Cycle Time important?
+
+- **Speed:** It measures how fast the business responds.
+- **Comparison:** You can compare stages and periods.
+
+### From a software engineer's perspective
+
+Define start and end clearly.
+
+- Pick the exact events that mark start and finish.
+- Handle cases that never finish.
+
+### Cycle time and waiting time
+
+| Word | Meaning |
+| --- | --- |
+| **Cycle time** | The whole span, active work and waiting |
+| **Waiting time** | The part with no active work |
+
+**Remember:** Cycle time measures how long work takes from a chosen start to a chosen finish.
+
+@@ 75 Waiting time
+## What is Waiting Time?
+
+**Waiting time** is the idle part of cycle time.
+
+In simple words:
+
+It is the time the work just sits there.
+
+### Example
+
+Imagine an invoice.
+
+- It takes five days overall.
+- People work on it for only one hour.
+- Most of its cycle time is waiting.
+
+### Why is Waiting Time important?
+
+- **Biggest opportunity:** Cutting waiting often helps more than speeding up work.
+- **Hidden:** It is easy to miss.
+
+### From a software engineer's perspective
+
+Calculate it from events.
+
+- Subtract active work time from cycle time.
+- Or measure time between completion of one step and start of the next.
+
+**Remember:** Waiting time measures how long an object sits without active work.
+
+@@ 76 Current state
+## What is Current State?
+
+**Current state** is the latest known condition of an object. It does not explain how the object got there.
+
+In simple words:
+
+Current state answers: "Where is it now?"
+
+### Example
+
+Imagine an order.
+
+- It shows shipped.
+- That does not reveal that it waited three days for stock.
+
+### Why is Current State important?
+
+- **Daily work:** People need to know what to do now.
+- **Limits:** It cannot explain delay.
+
+### From a software engineer's perspective
+
+Do not overwrite history.
+
+- If you only store the latest status, you lose the past.
+- Keep history alongside the current value.
+
+### Three related ideas
+
+| Word | Meaning |
+| --- | --- |
+| **Current state** | The latest condition |
+| **Historical state** | The condition at an earlier time |
+| **Temporal truth** | Keeping when each condition was true |
+
+**Remember:** Current state answers: where is the object now?
+
+@@ 77 Historical state
+## What is Historical State?
+
+**Historical state** is the condition an object had at a past moment. It is needed to understand changes, delays, and past reports.
+
+In simple words:
+
+Historical state answers: "Where was it back then?"
+
+### Example
+
+Imagine an invoice.
+
+- Today it is paid.
+- Last Friday its state was waiting for approval.
+
+### Why is Historical State important?
+
+- **Understand delays:** You can see how long each state lasted.
+- **Correct past reports:** Old numbers can be reproduced.
+
+### From a software engineer's perspective
+
+Store state changes as records.
+
+- Each change has a state and a start time.
+- Query by date to see the state at that time.
+
+**Remember:** Historical state answers: where was the object at that earlier time?
+
+@@ 78 Temporal truth
+## What is Temporal Truth?
+
+**Temporal truth** keeps the time of a fact, not only its latest value.
+
+In simple words:
+
+It is a fact together with its dates.
+
+### Example
+
+Imagine a product.
+
+- It is buyable today.
+- Analysis may need the exact date and time it first became buyable.
+
+### Why is Temporal Truth important?
+
+- **Trustworthy history:** Past answers are correct.
+- **Better analysis:** You can ask what was true on a certain date.
+
+### From a software engineer's perspective
+
+Model time explicitly.
+
+- Store valid-from and valid-to times.
+- Do not just overwrite old values.
+
+**Remember:** Temporal truth keeps the time of a fact, not only its latest value.
+
+@@ 79 Decision support
+## What is Decision Support?
+
+**Decision support** helps a human decide. It does not take the decision away.
+
+In simple words:
+
+The software advises; the person decides.
+
+### Example
+
+Imagine an invoice.
+
+- Software highlights it as unusual and shows the reason.
+- An employee decides whether to approve it.
+
+### Why is Decision Support important?
+
+- **Better choices:** People see more information.
+- **Human control:** Responsibility stays clear.
+
+### From a software engineer's perspective
+
+Show the reason.
+
+- Explain why the software suggests something.
+- Record the final human decision.
+
+**Remember:** Decision support helps a human decide; it does not take away the decision.
+
+@@ 80 Assisted execution
+## What is Assisted Execution?
+
+**Assisted execution** shares the work between software and a person.
+
+In simple words:
+
+The software does part of the work; the person checks it.
+
+### Example
+
+Imagine customer support.
+
+- Software prepares a reply.
+- The agent checks it and sends it.
+
+### Why is Assisted Execution important?
+
+- **Faster work:** Drafts save time.
+- **Safe:** A person still reviews.
+
+### From a software engineer's perspective
+
+Make review easy.
+
+- Show what the software did.
+- Let the person edit or reject it.
+
+**Remember:** Assisted execution shares the work between software and a person.
+
+@@ 81 Automation
+## What is Automation?
+
+**Automation** lets a system complete a defined action without normal human effort. Good automation still needs clear rules, controls, and handling for unusual cases.
+
+In simple words:
+
+Automation means the system does it by itself.
+
+### Example
+
+Imagine invoice matching.
+
+- The system automatically matches a supplier invoice.
+- It does this when amount and quantity agree with the purchase order and receipt.
+
+### Why is Automation important?
+
+- **Speed:** Routine work is done quickly.
+- **Consistency:** The same rule is applied each time.
+
+### From a software engineer's perspective
+
+Plan for the unusual.
+
+- Define rules clearly.
+- Send exceptions to a person.
+- Log what the system did.
+
+**Remember:** Automation lets a system complete a defined action without normal human effort.
+
+@@ 82 AI
+## What is Artificial Intelligence (AI)?
+
+**Artificial Intelligence (AI)** is software designed to perform tasks that involve patterns, language, prediction, or judgment-like support. It may support decisions, assist work, or automate a carefully defined action.
+
+In simple words:
+
+AI is a tool that can help with work. It is not a replacement for understanding the workflow.
+
+### Example
+
+Imagine a service case.
+
+- AI summarizes it for an agent.
+- The workflow still needs clear data, ownership, and rules.
+
+### Why is Artificial Intelligence (AI) important?
+
+- **Support:** It can help people and systems.
+- **Needs a base:** Poor data or unclear workflow leads to poor results.
+
+### From a software engineer's perspective
+
+Understand the workflow first.
+
+- Decide if AI will advise, assist, or act.
+- Keep humans in control for risky decisions.
+- Monitor results.
+
+**Remember:** AI is a tool that can support work; understanding the workflow comes first.
+
+@@ 83 AML (Anti-Money Laundering)
+## What is Anti-Money Laundering (AML)?
+
+**Anti-Money Laundering (AML)** means the laws, rules, and checks that businesses use to detect and prevent criminals from making illegally obtained money look legitimate.
+
+In simple words:
+
+AML is like a security guard at a bank door who watches for suspicious behaviour, such as large unexplained cash or strange transfers, and reports it.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Anti** | Against |
+| **Money laundering** | Hiding the illegal source of money by moving it through normal-looking transactions |
+
+### Example
+
+A bank notices a customer who suddenly receives many small deposits and quickly sends all of it abroad.
+
+- The bank's AML system raises an alert.
+- An analyst reviews the customer's history.
+- If the activity looks suspicious, the bank reports it to the authorities.
+
+### Why is AML important?
+
+- **Legal duty:** Many businesses must follow AML rules by law.
+- **Protects the business:** Failure can lead to heavy fines and damaged trust.
+- **Stops crime:** It makes it harder to hide illegal money.
+
+### From a software engineer's perspective
+
+AML systems mostly monitor and review transactions.
+
+- Rules and models create alerts from transaction data.
+- Alerts need case handling, owners, and an audit trail.
+- KYC data feeds AML checks, so customer data must be accurate.
+
+**Remember:** AML work helps stop the financial system being used to hide illegal money.
+
+@@ 84 CAPA (Corrective and Preventive Action)
+## What is Corrective and Preventive Action (CAPA)?
+
+**Corrective and Preventive Action (CAPA)** is a controlled method for fixing the cause of a quality problem and reducing the chance that it, or a similar problem, happens again.
+
+In simple words:
+
+If a pipe leaks, mopping the floor is not enough. CAPA means fixing the pipe (corrective) and checking the other pipes so the same leak does not happen elsewhere (preventive).
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Corrective** | Fix the cause of a problem that already happened |
+| **Preventive** | Stop a possible problem before it happens |
+| **Action** | A planned, recorded step that someone owns |
+
+### Example
+
+A factory finds that several products have a faulty label.
+
+- Corrective action: repair the labelling machine and recheck the batch.
+- Preventive action: add a label check at the start of every shift.
+- The team records the cause, owner, due date, and whether the fix worked.
+
+### Why is CAPA important?
+
+- **Fixes root causes:** The same problem does not return.
+- **Regulation:** Many industries, such as medicine and manufacturing, must follow it.
+- **Evidence:** Every step is recorded.
+
+### From a software engineer's perspective
+
+CAPA tools are case-tracking workflows.
+
+- Model states such as opened, investigated, action planned, verified, and closed.
+- Keep owners, due dates, and an audit trail.
+- Link each action to the original problem record.
+
+**Remember:** CAPA corrects a problem and works to prevent its return.
+
+@@ 85 EDI (Electronic Data Interchange)
+## What is Electronic Data Interchange (EDI)?
+
+**Electronic Data Interchange (EDI)** is a standard way for companies to exchange structured business documents, such as purchase orders and invoices, directly between their computer systems.
+
+In simple words:
+
+EDI is like two companies agreeing to write all their letters in the same fixed form, so that computers can read them without a person retyping anything.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Electronic** | Sent by computer |
+| **Data** | Structured business information |
+| **Interchange** | Exchange between two parties |
+
+### Example
+
+A retailer sends a purchase order to a supplier.
+
+- The retailer's system creates an EDI purchase order.
+- The supplier's system reads it automatically.
+- Later, the supplier sends an EDI invoice back.
+
+### Why is EDI important?
+
+- **Speed:** Documents arrive in seconds.
+- **Fewer errors:** Nobody retypes the data.
+- **Standard format:** Many partners can use the same rules.
+
+### From a software engineer's perspective
+
+EDI is an integration style.
+
+- You map your internal fields to EDI document fields (data mapping).
+- Handle acknowledgements, rejections, and duplicates.
+- Monitor failed transmissions.
+
+**Remember:** EDI sends documents such as orders and invoices from system to system.
+
+@@ 86 S&OP (Sales and Operations Planning)
+## What is Sales and Operations Planning (S&OP)?
+
+**Sales and Operations Planning (S&OP)** is a regular planning process in which sales, operations, supply, and finance agree on one plan that balances expected customer demand with what the company can supply.
+
+In simple words:
+
+S&OP is like a restaurant deciding how much food to cook for Saturday. Sales says how many guests are likely to come, the kitchen says how much it can cook, and together they agree on one plan.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Sales** | The expected customer demand |
+| **Operations** | Making, buying, storing, and delivering |
+| **Planning** | Agreeing one plan for a period |
+
+### Example
+
+A company expects demand for fans to double in summer.
+
+- Sales forecasts the demand.
+- Operations checks factory capacity and supplier lead times.
+- The group agrees to build extra stock in spring.
+
+### Why is S&OP important?
+
+- **Avoids shortages:** Enough stock for customers.
+- **Avoids waste:** Not too much unsold stock.
+- **One plan:** Teams stop working from different numbers.
+
+### From a software engineer's perspective
+
+S&OP tools combine data from many systems.
+
+- Forecasts, inventory, orders, and capacity must be consistent.
+- Plans change, so keep versions and history.
+- Scenario comparison is a common feature.
+
+**Remember:** S&OP helps the company align what customers may buy with what it can supply.
+
+@@ 87 QA (Quality Assurance)
+## What is Quality Assurance (QA)?
+
+**Quality Assurance (QA)** is planned work that checks and improves how quality is achieved, with the aim of preventing defects instead of only finding them later.
+
+In simple words:
+
+QA is like a chef who follows a tested recipe and tastes at every step, so that the final dish is good every time.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Quality** | How well something meets the need |
+| **Assurance** | Confidence, supported by checks and evidence |
+
+### Example
+
+A software team releases a new feature.
+
+- QA writes test cases and runs them.
+- Bugs are reported and fixed.
+- The feature is released only when the checks pass.
+
+### Why is QA important?
+
+- **Fewer defects:** Problems are found early.
+- **Trust:** Customers get consistent results.
+- **Lower cost:** Fixing early is cheaper.
+
+### From a software engineer's perspective
+
+- Write automated tests that run on every change.
+- Keep test data realistic.
+- Track defects through clear states.
+
+**Remember:** QA helps the business produce consistent quality and prevent defects.
+
+@@ 88 PEP (Politically Exposed Person)
+## What is a Politically Exposed Person (PEP)?
+
+A **Politically Exposed Person (PEP)** is a person who holds, or recently held, a prominent public role, such as a senior government official. Because of that role, the person may face a higher risk of bribery or corruption, so businesses apply extra checks.
+
+In simple words:
+
+A PEP is like a customer who gets a second, closer look at the door. It is not because they did anything wrong, but because their position carries more risk.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Politically** | Related to government or public office |
+| **Exposed** | Open to higher risk because of the position |
+| **Person** | The individual, and sometimes close family and associates |
+
+### Example
+
+A bank opens an account for a senior government minister.
+
+- During KYC, the bank finds the customer is a PEP.
+- Senior approval and extra checks are required.
+- The account is monitored more closely.
+
+### Why is PEP important?
+
+- **Risk control:** Higher-risk customers get stronger review.
+- **Legal duty:** Many regulations require it.
+- **Fairness:** PEP status alone does not mean wrongdoing.
+
+### From a software engineer's perspective
+
+- PEP screening uses lists and matching, so handle name variations.
+- Record why a match was accepted or rejected.
+- Protect sensitive personal data.
+
+**Remember:** PEP status signals a need for stronger risk review; it does not by itself mean wrongdoing.
+
+@@ 89 ITSM (IT Service Management)
+## What is IT Service Management (ITSM)?
+
+**IT Service Management (ITSM)** is the organized way an IT team designs, delivers, supports, and improves technology services for the people who use them.
+
+In simple words:
+
+ITSM is like the help desk and maintenance team of a building. When the lift breaks or a light stops working, there is a clear way to report it, someone owns it, and it gets fixed and recorded.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **IT** | Information technology |
+| **Service** | Technology provided to users, such as email or VPN |
+| **Management** | Organizing, tracking, and improving that service |
+
+### Example
+
+An employee cannot connect to the company VPN.
+
+- The employee raises a ticket.
+- The IT team assigns an owner and investigates.
+- The fix is applied and the ticket is closed.
+
+### Why is ITSM important?
+
+- **Reliable service:** Problems are handled in a consistent way.
+- **Visibility:** Tickets, queues, and times are tracked.
+- **Improvement:** Repeated problems can be found and removed.
+
+### From a software engineer's perspective
+
+ITSM tools are workflow tools.
+
+- Incidents, requests, and changes move through states.
+- SLAs create timers and escalations.
+- Integrate with monitoring so alerts become tickets.
+
+**Remember:** ITSM manages technology as a service to the business.
+
+@@ 90 BI (Business Intelligence)
+## What is Business Intelligence (BI)?
+
+**Business Intelligence (BI)** is the set of tools and practices that turn business data into reports, dashboards, and analysis that people can use to make decisions.
+
+In simple words:
+
+BI is like the dashboard of a car. You do not see the engine, but you can see speed and fuel and decide what to do.
+
+### Let's understand the words
+
+| Word | Meaning |
+| --- | --- |
+| **Business** | The company and its activity |
+| **Intelligence** | Useful understanding drawn from information |
+
+### Example
+
+A finance manager opens a dashboard.
+
+- It shows DSO by month.
+- It shows the customers with the most overdue invoices.
+- The manager decides which customers to contact first.
+
+### Why is BI important?
+
+- **Decisions:** People decide using facts.
+- **Visibility:** Trends and problems are easy to see.
+- **Shared view:** Everyone uses the same numbers.
+
+### From a software engineer's perspective
+
+- BI depends on clean, consistent data from many systems.
+- Define each measure once and reuse it.
+- Keep history, so past numbers can be reproduced.
+
+**Remember:** BI helps people understand business data and make informed decisions.
+
+@@ 91 Business object, workflow, number
+## What is the relationship between a business object, a workflow, and a number?
+
+**SAP, Order-to-Cash, Accounts Receivable, an invoice, and DSO** are different kinds of things. The flow below shows how they relate without mixing up a system, a workflow, a team, a record, and a measurement.
+
+In simple words:
+
+Follow the business object through the workflow, notice which teams and systems touch it, and use measures to judge the result.
+
+### Example
+
+A customer order for a laptop:
+
+- The order is the business object.
+- Order-to-Cash is the workflow it follows.
+- Sales, the warehouse, and Accounts Receivable are the teams that handle it.
+- SAP is one system that records parts of it.
+- The invoice and the payment are records created along the way.
+- DSO is the measure of how quickly the cash arrived.
+
+### How it fits together
+
+```flow
+Customer order | The business object we follow
+O2C workflow | The life of that order
+Different teams work on it | Functions and owners
+Different systems record parts of it | SAP is one example of a system
+Invoice and payment | Records created along the way
+DSO | Measures part of the resulting performance; the CFO sees the number got worse
+```
+
+### Important distinction
+
+| Thing | What kind of thing it is |
+| --- | --- |
+| Customer order | A business object |
+| Order-to-Cash | A workflow |
+| Accounts Receivable | A team or function |
+| SAP | A system |
+| Invoice | A record |
+| DSO | A measure |
+
+**Remember:** Follow the business object through the workflow, notice which teams and systems touch it, and use measures to judge the result.
+
+</script>
+
+<!-- ===================== end of additional explanations ===================== -->
+
+<script>
+const CATS=[
+ {
+  "id": "p1",
+  "n": "Part 1 \u00b7 CFO, DSO, SAP, and ERP",
+  "sub": "Words from the exact paragraph",
+  "g": "g1"
+ },
+ {
+  "id": "p2",
+  "n": "Part 2 \u00b7 The shape of a workflow",
+  "sub": "The most important Chapter 1 vocabulary",
+  "g": "g1"
+ },
+ {
+  "id": "p3",
+  "n": "Part 3 \u00b7 The organization around the work",
+  "sub": "Business and enterprise words",
+  "g": "g1"
+ },
+ {
+  "id": "p4",
+  "n": "Part 4 \u00b7 Money owed, money paid, and the measure",
+  "sub": "Finance vocabulary",
+  "g": "g2"
+ },
+ {
+  "id": "p5",
+  "n": "Part 5 \u00b7 Names for workflow shapes",
+  "sub": "Workflow names you will see repeatedly",
+  "g": "g2"
+ },
+ {
+  "id": "p6",
+  "n": "Part 6 \u00b7 Goods, identifiers, and the systems around them",
+  "sub": "Supply-chain and product words",
+  "g": "g3"
+ },
+ {
+  "id": "p7",
+  "n": "Part 7 \u00b7 Where work and records cross",
+  "sub": "Integration and data words",
+  "g": "g3"
+ },
+ {
+  "id": "p8",
+  "n": "Part 8 \u00b7 Words that matter in Chapters 9\u201311",
+  "sub": "Problem vocabulary",
+  "g": "g4"
+ },
+ {
+  "id": "p9",
+  "n": "Part 9 \u00b7 Seeing what happened, and when",
+  "sub": "Observability and analysis vocabulary",
+  "g": "g4"
+ },
+ {
+  "id": "p10",
+  "n": "Part 10 \u00b7 Help, shared work, and a system acting alone",
+  "sub": "AI and automation vocabulary",
+  "g": "g4"
+ },
+ {
+  "id": "p11",
+  "n": "Part 11 \u00b7 Industry abbreviations",
+  "sub": "Industry abbreviations",
+  "g": "g5"
+ },
+ {
+  "id": "p12",
+  "n": "Part 12 \u00b7 The relationship",
+  "sub": "The distinction to keep",
+  "g": "g5"
+ }
+];
+
+const GROUPS=[
+ {
+  "id": "g1",
+  "n": "1. Core Words & the Shape of Work",
+  "s": "Parts 1\u20133",
+  "e": "Start here. Learn the key company words (CFO, DSO, SAP, ERP), the basic parts of a workflow, and how a large organization is divided."
+ },
+ {
+  "id": "g2",
+  "n": "2. Finance & Workflow Names",
+  "s": "Parts 4\u20135",
+  "e": "Understand the money words (invoice, payment, ledger, receivable) and the names of the common end-to-end business journeys such as Order-to-Cash."
+ },
+ {
+  "id": "g3",
+  "n": "3. Products, Systems & Data",
+  "s": "Parts 6\u20137",
+  "e": "Learn how goods and products are identified and stored, and how work and data cross between teams and systems."
+ },
+ {
+  "id": "g4",
+  "n": "4. Problems, Insight & AI",
+  "s": "Parts 8\u201310",
+  "e": "See why work slows down, how to observe what really happened, and how software and AI can help or act."
+ },
+ {
+  "id": "g5",
+  "n": "5. Quick Reference & Summary",
+  "s": "Parts 11\u201312",
+  "e": "Look up short forms quickly, then see how the business object, workflow, team, system, and measure fit together."
+ }
+];
+
+const PART_INTROS={
+ "p1": "<div class=\"part-intro\" id=\"part-p1-intro\"><p>This page explains the business and software words used in this project. Each word starts with a short, simple definition. Open <b>Additional explanation</b> under any word for the full walkthrough.</p><p>These words appear together in Chapter 1, but they describe different things. A CFO is a person. DSO is a measurement. SAP is a software company and platform. ERP is a type of business software.</p><div class=\"callout ci\"><b>Start with this idea.</b> A business object is something the company works on, such as an order or invoice. A workflow is the path that object follows from start to finish. People do the work, systems record parts of it, and measures show how well it went. These ideas are related, but they are not the same thing.</div><div class=\"callout cd\"><b>How to use this HTML:</b> work part by part, open <b>Additional explanation</b> under any word, mark words <b>Known</b>, use <b>Self-test</b> to blur explanations, and <b>Revise</b> for flashcards. Progress is saved in this browser.</div><div class=\"callout cd\"><b>Outcome:</b> Understand that a CFO, DSO, SAP, and ERP are four different kinds of things.</div></div>",
+ "p2": "<div class=\"part-intro\" id=\"part-p2-intro\"><p>These words describe how work starts, what moves, how it changes, who handles it, and what result the business wants. Learn this group first because the rest of the page builds on it.</p><div class=\"callout cd\"><b>Outcome:</b> Describe how work starts, what moves, who handles it, and what result is wanted.</div></div>",
+ "p3": "<div class=\"part-intro\" id=\"part-p3-intro\"><p>A large company divides work among departments and business functions. Those groups may own different stages of the same workflow. A process is a sequence of activities; this project uses workflow more specifically for the path of a business object to an outcome.</p><div class=\"callout cd\"><b>Outcome:</b> Tell apart enterprise, department, function, process, and stage.</div></div>",
+ "p4": "<div class=\"part-intro\" id=\"part-p4-intro\"><p>Finance records who owes money, who must be paid, and whether payments have reached the right invoices. Accounts Receivable handles customer money coming in; Accounts Payable handles supplier money going out.</p><div class=\"callout cd\"><b>Outcome:</b> Explain who owes money to whom, and how payments reach the right invoice.</div></div>",
+ "p5": "<div class=\"part-intro\" id=\"part-p5-intro\"><p>These names describe common end-to-end business journeys. The exact boundaries can differ between companies, so understand the moving object and the intended result instead of memorizing only the label.</p><div class=\"callout cd\"><b>Outcome:</b> Recognize the main end-to-end business journeys by their names.</div></div>",
+ "p6": "<div class=\"part-intro\" id=\"part-p6-intro\"><p>Companies need to identify products, store accurate product details, track physical stock, and publish sellable information. These words describe the goods, records, locations, and systems involved.</p><div class=\"callout cd\"><b>Outcome:</b> Tell apart product, item, SKU, and GTIN, and know what WMS, PIM, and DAM do.</div></div>",
+ "p7": "<div class=\"part-intro\" id=\"part-p7-intro\"><p>A workflow often crosses teams and software systems. These terms explain how responsibility moves, how systems exchange data, and how the history of the work is recorded.</p><div class=\"callout cd\"><b>Outcome:</b> Explain how work, data, and history cross between systems.</div></div>",
+ "p8": "<div class=\"part-intro\" id=\"part-p8-intro\"><p>Work does not always move smoothly. It may wait, fail a check, return for correction, or build up faster than people can finish it. These words help describe those problems clearly.</p><div class=\"callout cd\"><b>Outcome:</b> Name the common reasons work slows down or comes back.</div></div>",
+ "p9": "<div class=\"part-intro\" id=\"part-p9-intro\"><p>To improve a workflow, you need to see what happened, in what order, and how long each part took. A current status shows only now; history shows how the object reached that status.</p><div class=\"callout cd\"><b>Outcome:</b> Explain how to see what really happened, and when.</div></div>",
+ "p10": "<div class=\"part-intro\" id=\"part-p10-intro\"><p>Software can advise a person, help a person perform work, or perform a defined action by itself. AI may support any of these, but the workflow and business rules must be understood first.</p><div class=\"callout cd\"><b>Outcome:</b> Tell apart decision support, assisted execution, and automation.</div></div>",
+ "p11": "<div class=\"part-intro\" id=\"part-p11-intro\"><p>You do not need to memorize these at once. Use the table when a short form appears in the documents. Each row gives the full form, its plain-English meaning, and the main point to remember.</p><h4>Quick reference</h4><div class=\"tw\"><table><thead><tr><th>Abbreviation</th><th>Full form and meaning</th><th>One line to remember</th></tr></thead><tbody><tr><td><b>CFO</b></td><td><b>Chief Financial Officer.</b> The senior leader responsible for the company's money and financial results.</td><td>The CFO leads the company's financial management.</td></tr><tr><td><b>DSO</b></td><td><b>Days Sales Outstanding.</b> A measure of how many days, on average, customer sales take to become collected cash.</td><td>Higher DSO usually means slower customer payment.</td></tr><tr><td><b>ERP</b></td><td><b>Enterprise Resource Planning.</b> Software that connects and manages core business activities and records.</td><td>ERP brings major business operations and data into an integrated system.</td></tr><tr><td><b>SAP</b></td><td><b>SAP.</b> A company that makes enterprise software; the name also commonly refers to its software systems.</td><td>SAP software can support parts of workflows, but it is not the workflow.</td></tr><tr><td><b>AR</b></td><td><b>Accounts Receivable.</b> The finance function that manages money customers owe the company.</td><td>AR manages customer money coming in.</td></tr><tr><td><b>AP</b></td><td><b>Accounts Payable.</b> The finance function that manages money the company owes suppliers.</td><td>AP manages supplier money going out.</td></tr><tr><td><b>PO</b></td><td><b>Purchase Order.</b> The buyer's formal record of what it has agreed to buy from a supplier.</td><td>A PO states what the company has ordered.</td></tr><tr><td><b>PIM</b></td><td><b>Product Information Management.</b> Software for managing product facts and sales content.</td><td>PIM manages the information that describes products.</td></tr><tr><td><b>DAM</b></td><td><b>Digital Asset Management.</b> Software for organizing files such as product images, videos, and manuals.</td><td>DAM manages digital files used by the business.</td></tr><tr><td><b>WMS</b></td><td><b>Warehouse Management System.</b> Software that manages warehouse tasks and tracks stock movement.</td><td>WMS helps run warehouse operations.</td></tr><tr><td><b>KYC</b></td><td><b>Know Your Customer.</b> Checks used to confirm a customer's identity and assess required risks.</td><td>KYC helps a business know who its customer is.</td></tr><tr><td><b>AML</b></td><td><b>Anti-Money Laundering.</b> Rules and checks used to detect and prevent criminals from making illegal money look legitimate.</td><td>AML work helps stop the financial system being used to hide illegal money.</td></tr><tr><td><b>CAPA</b></td><td><b>Corrective and Preventive Action.</b> A controlled way to fix the cause of a quality problem and reduce the chance of it happening again.</td><td>CAPA corrects a problem and works to prevent its return.</td></tr><tr><td><b>GTIN</b></td><td><b>Global Trade Item Number.</b> A standard number used across organizations to identify a trade item.</td><td>GTIN gives a product a shared standard identifier.</td></tr><tr><td><b>SKU</b></td><td><b>Stock Keeping Unit.</b> A company's own identifier for one specific sellable product version.</td><td>A SKU identifies a particular size, color, pack, or other sellable version.</td></tr><tr><td><b>EDI</b></td><td><b>Electronic Data Interchange.</b> A standard way for companies to exchange structured business documents directly between systems.</td><td>EDI sends documents such as orders and invoices from system to system.</td></tr><tr><td><b>S&amp;OP</b></td><td><b>Sales and Operations Planning.</b> A planning process that balances expected customer demand with supply, inventory, and operating capacity.</td><td>S&amp;OP helps the company align what customers may buy with what it can supply.</td></tr><tr><td><b>R2R</b></td><td><b>Record-to-Report.</b> The finance workflow from accounting entries through checks, period close, and financial reports.</td><td>R2R turns transactions into checked financial reports.</td></tr><tr><td><b>O2C</b></td><td><b>Order-to-Cash.</b> The workflow from accepting a customer order to receiving and applying payment.</td><td>O2C turns a customer order into collected cash.</td></tr><tr><td><b>P2P</b></td><td><b>Procure-to-Pay.</b> The workflow from a purchase need through ordering, receiving, invoicing, and supplier payment.</td><td>P2P takes a purchase need through to supplier payment.</td></tr><tr><td><b>S2P</b></td><td><b>Source-to-Pay.</b> The wider workflow from selecting suppliers and agreeing contracts through purchasing and payment.</td><td>S2P covers the supplier journey from selection to payment.</td></tr><tr><td><b>QA</b></td><td><b>Quality Assurance.</b> Planned work that checks and improves how quality is achieved, with the aim of preventing problems.</td><td>QA helps the business produce consistent quality and prevent defects.</td></tr><tr><td><b>PEP</b></td><td><b>Politically Exposed Person.</b> A person whose prominent public role may create higher bribery or corruption risk and therefore require additional checks.</td><td>PEP status signals a need for stronger risk review; it does not by itself mean wrongdoing.</td></tr><tr><td><b>ITSM</b></td><td><b>IT Service Management.</b> The organized way an IT team designs, delivers, supports, and improves technology services for users.</td><td>ITSM manages technology as a service to the business.</td></tr><tr><td><b>BI</b></td><td><b>Business Intelligence.</b> Tools and practices that turn business data into reports, dashboards, and analysis for decisions.</td><td>BI helps people understand business data and make informed decisions.</td></tr></tbody></table></div><div class=\"callout cd\"><b>Outcome:</b> Recognize the short forms used in the project documents.</div></div>",
+ "p12": "<div class=\"part-intro\" id=\"part-p12-intro\"><p>SAP, Order-to-Cash, Accounts Receivable, an invoice, and DSO are different kinds of things. The flow below shows how they relate without mixing up a system, workflow, team, record, and measurement.</p><div class=\"callout cd\"><b>Outcome:</b> Keep a system, workflow, team, record, and measure apart.</div></div>"
+};
+
+const DATA=[
+{
+"n": 1,
+"t": "CFO (Chief Financial Officer)",
+"k": "m",
+"c": "p1",
+"g": "The CFO is the senior leader in a company who is responsible for its money and financial health.",
+"h": "<p>The CFO is the person who answers the question: \"Is our company healthy financially?\"</p>"
+},
+{
+"n": 2,
+"t": "DSO (Days Sales Outstanding)",
+"k": "m",
+"c": "p1",
+"g": "DSO is a number that shows, on average, how many days a company takes to collect money after it makes a sale on credit.",
+"h": "<p>DSO answers: \"How long do we wait, on average, to get our money after we sell?\"</p>"
+},
+{
+"n": 3,
+"t": "SAP",
+"k": "st",
+"c": "p1",
+"g": "SAP is a company that makes business software, and its name is also used for its software products, such as SAP S/4HANA.",
+"h": "<p>SAP is a software brand and platform. It is a tool that records parts of the work, not the work itself.</p>"
+},
+{
+"n": 4,
+"t": "ERP (Enterprise Resource Planning)",
+"k": "st",
+"c": "p1",
+"g": "ERP (Enterprise Resource Planning) is a complete, integrated software system that helps an organization manage and coordinate its different business activities and resources.",
+"h": "<p>ERP helps a company manage different departments, such as Finance, HR, Sales, Inventory, and Procurement, through one connected system.</p>"
+},
+{
+"n": 5,
+"t": "Workflow",
+"k": "f",
+"c": "p2",
+"g": "A workflow is the full path that a piece of business work follows from its start to a useful result.",
+"h": "<p>A workflow is the journey of one piece of work from start to finish.</p>"
+},
+{
+"n": 6,
+"t": "Business object",
+"k": "st",
+"c": "p2",
+"g": "A business object is the item the company is working on or tracking, such as an order, invoice, or employee record.",
+"h": "<p>The business object is the thing that moves through the workflow.</p>"
+},
+{
+"n": 7,
+"t": "System / Application",
+"k": "st",
+"c": "p2",
+"g": "A system, also called an application, is software that people use to store, view, or change business information.",
+"h": "<p>A system is a tool that records or supports the work. It is not the work itself.</p>"
+},
+{
+"n": 8,
+"t": "Function",
+"k": "st",
+"c": "p2",
+"g": "A function is a business area that performs a particular kind of work, such as finance or purchasing.",
+"h": "<p>A function answers: \"What kind of work is this team responsible for?\"</p>"
+},
+{
+"n": 9,
+"t": "Feature",
+"k": "st",
+"c": "p2",
+"g": "A feature is a specific capability of a product or system that helps users do a task.",
+"h": "<p>A feature is one useful ability inside a bigger system.</p>"
+},
+{
+"n": 10,
+"t": "Measure / Metric",
+"k": "st",
+"c": "p2",
+"g": "A measure, also called a metric, is a number used to judge how well work is performing.",
+"h": "<p>A measure tells you how the work performed. It does not always tell you why.</p>"
+},
+{
+"n": 11,
+"t": "State",
+"k": "st",
+"c": "p2",
+"g": "A state describes the current condition of a business object, or where it is in the work.",
+"h": "<p>State answers: \"What condition is this object in right now?\"</p>"
+},
+{
+"n": 12,
+"t": "Transition",
+"k": "st",
+"c": "p2",
+"g": "A transition is the change that moves a business object from one state to the next.",
+"h": "<p>If a state is where the object is, a transition is how it moves to the next place.</p>"
+},
+{
+"n": 13,
+"t": "Decision",
+"k": "st",
+"c": "p2",
+"g": "A decision is a choice that changes the next step or path in a workflow.",
+"h": "<p>A decision answers: \"Which way should this work go now?\"</p>"
+},
+{
+"n": 14,
+"t": "Owner",
+"k": "st",
+"c": "p2",
+"g": "An owner is the person or team responsible for moving the work forward right now.",
+"h": "<p>The owner is the one who must act next.</p>"
+},
+{
+"n": 15,
+"t": "Handoff",
+"k": "st",
+"c": "p2",
+"g": "A handoff is the moment when responsibility for the work passes from one person, team, or company to another.",
+"h": "<p>A handoff is passing the baton in a relay race.</p>"
+},
+{
+"n": 16,
+"t": "Queue",
+"k": "st",
+"c": "p2",
+"g": "A queue is a list of work that has arrived but has not yet been handled.",
+"h": "<p>A queue is like the line at a ticket counter, but for work items.</p>"
+},
+{
+"n": 17,
+"t": "Outcome",
+"k": "st",
+"c": "p2",
+"g": "An outcome is the useful business result that a workflow is meant to produce.",
+"h": "<p>The outcome is the reason the workflow exists.</p>"
+},
+{
+"n": 18,
+"t": "Trigger",
+"k": "st",
+"c": "p2",
+"g": "A trigger is the event that starts a workflow or causes a new step to begin.",
+"h": "<p>A trigger is the starting signal, like a starting gun in a race.</p>"
+},
+{
+"n": 19,
+"t": "Enterprise",
+"k": "st",
+"c": "p3",
+"g": "An enterprise is a large organization with many people, teams, locations, and systems.",
+"h": "<p>Enterprise means the whole company and everything connected to its work.</p>"
+},
+{
+"n": 20,
+"t": "Department",
+"k": "st",
+"c": "p3",
+"g": "A department is a named group in a company that does related work.",
+"h": "<p>A department is a team group, like Finance or Sales.</p>"
+},
+{
+"n": 21,
+"t": "Function",
+"k": "st",
+"c": "p3",
+"g": "A function is a type of work the business is responsible for doing, such as Accounts Receivable.",
+"h": "<p>A function describes what work is done, not which team sits where.</p>"
+},
+{
+"n": 22,
+"t": "Owner",
+"k": "st",
+"c": "p3",
+"g": "The owner is the person or team expected to act on the work at that point.",
+"h": "<p>The owner is the one who must move the work forward now.</p>"
+},
+{
+"n": 23,
+"t": "Process",
+"k": "st",
+"c": "p3",
+"g": "A process is an organized set of activities used to do a piece of work again and again.",
+"h": "<p>A process is a recipe of steps. A workflow follows one object through those steps to an outcome.</p>"
+},
+{
+"n": 24,
+"t": "Stage",
+"k": "st",
+"c": "p3",
+"g": "A stage is one meaningful part of a larger workflow.",
+"h": "<p>A stage is one chapter of the whole story.</p>"
+},
+{
+"n": 25,
+"t": "Accounts Receivable (AR)",
+"k": "m",
+"c": "p4",
+"g": "Accounts Receivable is the finance function that manages money customers owe the company.",
+"h": "<p>AR is about money coming in from customers.</p>"
+},
+{
+"n": 26,
+"t": "Accounts Payable (AP)",
+"k": "m",
+"c": "p4",
+"g": "Accounts Payable is the finance function that manages money the company owes to its suppliers.",
+"h": "<p>AP is about money going out to suppliers.</p>"
+},
+{
+"n": 27,
+"t": "Invoice",
+"k": "m",
+"c": "p4",
+"g": "An invoice is a document sent by a seller to a buyer asking for payment for goods or services.",
+"h": "<p>An invoice is a bill.</p>"
+},
+{
+"n": 28,
+"t": "Purchase Order (PO)",
+"k": "m",
+"c": "p4",
+"g": "A purchase order is the buyer's formal request to a supplier saying what it wants to buy.",
+"h": "<p>A PO is the buyer saying: \"We agree to buy this, at this price.\"</p>"
+},
+{
+"n": 29,
+"t": "Payment",
+"k": "m",
+"c": "p4",
+"g": "A payment is money transferred from one party to another to settle an amount owed.",
+"h": "<p>A payment is the actual money moving.</p>"
+},
+{
+"n": 30,
+"t": "Cash applied",
+"k": "m",
+"c": "p4",
+"g": "Cash applied means a received customer payment has been matched to the correct invoice.",
+"h": "<p>Money in the bank is not enough. Someone must say which invoice it pays.</p>"
+},
+{
+"n": 31,
+"t": "Receivable",
+"k": "m",
+"c": "p4",
+"g": "A receivable is an amount a customer owes the company for a sale that has not been paid yet.",
+"h": "<p>A receivable is one amount waiting to be collected.</p>"
+},
+{
+"n": 32,
+"t": "Liability",
+"k": "m",
+"c": "p4",
+"g": "A liability is money or another obligation that the company owes to someone else.",
+"h": "<p>A liability is a debt or obligation.</p>"
+},
+{
+"n": 33,
+"t": "Ledger",
+"k": "m",
+"c": "p4",
+"g": "A ledger is the organized accounting record of a company's financial activity.",
+"h": "<p>The ledger is the company's official accounting notebook.</p>"
+},
+{
+"n": 34,
+"t": "DSO (Days Sales Outstanding)",
+"k": "m",
+"c": "p4",
+"g": "DSO estimates the average number of days the company takes to collect customer payments after credit sales.",
+"h": "<p>A DSO of 52 means customers pay after about 52 days on average.</p>"
+},
+{
+"n": 35,
+"t": "DSO increase",
+"k": "m",
+"c": "p4",
+"g": "A DSO increase means customer cash is taking longer to arrive on average.",
+"h": "<p>DSO going up means money is arriving later.</p>"
+},
+{
+"n": 36,
+"t": "O2C (Order-to-Cash)",
+"k": "f",
+"c": "p5",
+"g": "Order-to-Cash is the workflow that starts when a customer order is accepted and ends when the payment is received and matched.",
+"h": "<p>O2C turns a customer order into money in the bank, matched to the right invoice.</p>"
+},
+{
+"n": 37,
+"t": "P2P (Procure-to-Pay)",
+"k": "f",
+"c": "p5",
+"g": "Procure-to-Pay is the workflow for requesting, ordering, receiving, and paying for goods or services.",
+"h": "<p>P2P is the buying journey, from \"we need this\" to \"we paid for it\".</p>"
+},
+{
+"n": 38,
+"t": "R2R (Record-to-Report)",
+"k": "f",
+"c": "p5",
+"g": "Record-to-Report is the finance workflow that turns accounting entries into checked financial reports.",
+"h": "<p>R2R takes raw financial records and turns them into trusted reports.</p>"
+},
+{
+"n": 39,
+"t": "S2P (Source-to-Pay)",
+"k": "f",
+"c": "p5",
+"g": "Source-to-Pay is the wider supplier workflow, from choosing suppliers to paying them.",
+"h": "<p>S2P = Procure-to-Pay plus the earlier work of choosing suppliers and agreeing contracts.</p>"
+},
+{
+"n": 40,
+"t": "Hire-to-Retire",
+"k": "f",
+"c": "p5",
+"g": "Hire-to-Retire follows an employee's journey with the company, from hiring to leaving.",
+"h": "<p>It is the whole employee journey.</p>"
+},
+{
+"n": 41,
+"t": "Issue-to-Resolution",
+"k": "f",
+"c": "p5",
+"g": "Issue-to-Resolution is the workflow that takes a reported problem through to a confirmed solution.",
+"h": "<p>It is the journey of a problem from \"reported\" to \"fixed\".</p>"
+},
+{
+"n": 42,
+"t": "KYC onboarding (Know Your Customer)",
+"k": "f",
+"c": "p5",
+"g": "KYC onboarding is the work a business does to confirm who a new customer is before serving them.",
+"h": "<p>KYC means: \"Before we serve you, we check who you are.\"</p>"
+},
+{
+"n": 43,
+"t": "Product onboarding",
+"k": "f",
+"c": "p5",
+"g": "Product onboarding is the work of getting a new product ready to be used or sold.",
+"h": "<p>It is the journey from \"supplier sent product data\" to \"product is live\".</p>"
+},
+{
+"n": 44,
+"t": "Merchandise",
+"k": "st",
+"c": "p6",
+"g": "Merchandise means physical goods that a retailer buys from suppliers and sells to customers.",
+"h": "<p>Merchandise is the goods on the shelf.</p>"
+},
+{
+"n": 45,
+"t": "Product",
+"k": "st",
+"c": "p6",
+"g": "A product is the thing or service a company offers to a customer.",
+"h": "<p>A product is what the customer sees and buys.</p>"
+},
+{
+"n": 46,
+"t": "Item",
+"k": "st",
+"c": "p6",
+"g": "An item is the company's internal record for a specific product or material.",
+"h": "<p>An item is the product's entry in the company's database.</p>"
+},
+{
+"n": 47,
+"t": "SKU (Stock Keeping Unit)",
+"k": "st",
+"c": "p6",
+"g": "A SKU is a company's identifier for one specific sellable version of a product.",
+"h": "<p>A SKU is like a name tag for one exact version of a product.</p>"
+},
+{
+"n": 48,
+"t": "GTIN (Global Trade Item Number)",
+"k": "st",
+"c": "p6",
+"g": "A GTIN is a standard number that identifies a trade item across different organizations.",
+"h": "<p>GTIN is a shared product number that everyone understands.</p>"
+},
+{
+"n": 49,
+"t": "Inventory",
+"k": "st",
+"c": "p6",
+"g": "Inventory is the physical stock a company owns or controls for sale, production, or business use.",
+"h": "<p>Inventory is what is in the storeroom or warehouse.</p>"
+},
+{
+"n": 50,
+"t": "Warehouse",
+"k": "st",
+"c": "p6",
+"g": "A warehouse is a physical place where goods are received, stored, picked, packed, and sent out.",
+"h": "<p>A warehouse is a big storage and shipping building.</p>"
+},
+{
+"n": 51,
+"t": "WMS (Warehouse Management System)",
+"k": "st",
+"c": "p6",
+"g": "A WMS is software that helps run warehouse work and track where stock is and how it moves.",
+"h": "<p>WMS is the warehouse's control software.</p>"
+},
+{
+"n": 52,
+"t": "PIM (Product Information Management)",
+"k": "st",
+"c": "p6",
+"g": "PIM is software that stores and organizes product facts and sales content.",
+"h": "<p>PIM is the one place for product details.</p>"
+},
+{
+"n": 53,
+"t": "DAM (Digital Asset Management)",
+"k": "st",
+"c": "p6",
+"g": "DAM is software that stores and organizes files such as product photos, videos, and manuals.",
+"h": "<p>DAM is a library for images and videos.</p>"
+},
+{
+"n": 54,
+"t": "Storefront",
+"k": "st",
+"c": "p6",
+"g": "A storefront is the customer-facing shop where products are shown and purchased.",
+"h": "<p>The storefront is the shop window and shop floor online.</p>"
+},
+{
+"n": 55,
+"t": "Handoff",
+"k": "st",
+"c": "p7",
+"g": "A handoff is when work or responsibility moves from one team, system, or organization to another.",
+"h": "<p>A handoff is passing work across a line.</p>"
+},
+{
+"n": 56,
+"t": "Queue",
+"k": "st",
+"c": "p7",
+"g": "A queue is work that has reached a step but is waiting for a person or system to handle it.",
+"h": "<p>A queue is a waiting line of work.</p>"
+},
+{
+"n": 57,
+"t": "Boundary",
+"k": "st",
+"c": "p7",
+"g": "A boundary is a point where work crosses from one team, system, company, or area to another.",
+"h": "<p>A boundary is a border between two areas.</p>"
+},
+{
+"n": 58,
+"t": "Event",
+"k": "st",
+"c": "p7",
+"g": "An event is a recorded fact that something happened to a business object at a particular time.",
+"h": "<p>An event is one fact with a time on it.</p>"
+},
+{
+"n": 59,
+"t": "Event log",
+"k": "st",
+"c": "p7",
+"g": "An event log is a time-ordered list of events that happened to business objects.",
+"h": "<p>An event log is a diary of what happened to each object.</p>"
+},
+{
+"n": 60,
+"t": "Audit trail",
+"k": "st",
+"c": "p7",
+"g": "An audit trail is a historical record of actions and changes, showing who did what and when.",
+"h": "<p>An audit trail answers: \"Who did this?\"</p>"
+},
+{
+"n": 61,
+"t": "Integration",
+"k": "st",
+"c": "p7",
+"g": "An integration is a connection that lets software systems exchange data or start actions in one another.",
+"h": "<p>Integration is how separate systems talk to each other.</p>"
+},
+{
+"n": 62,
+"t": "Data mapping",
+"k": "st",
+"c": "p7",
+"g": "Data mapping defines how a field or value in one system matches the corresponding one in another system.",
+"h": "<p>Data mapping is a translation table between systems.</p>"
+},
+{
+"n": 63,
+"t": "Waiting",
+"k": "st",
+"c": "p8",
+"g": "Waiting is time when a business object is not being actively worked on, even though the workflow is not finished.",
+"h": "<p>Waiting is idle time for the work item.</p>"
+},
+{
+"n": 64,
+"t": "Bottleneck",
+"k": "st",
+"c": "p8",
+"g": "A bottleneck is a step whose limited capacity slows the whole workflow.",
+"h": "<p>A bottleneck is the narrow neck of a bottle.</p>"
+},
+{
+"n": 65,
+"t": "Exception",
+"k": "st",
+"c": "p8",
+"g": "An exception is a case that cannot follow the normal path because something is missing, unusual, or outside a rule.",
+"h": "<p>An exception is a case that does not fit the normal route.</p>"
+},
+{
+"n": 66,
+"t": "Rework",
+"k": "st",
+"c": "p8",
+"g": "Rework is work that must be corrected or repeated because the earlier result was wrong or incomplete.",
+"h": "<p>Rework is fixing something you already did once.</p>"
+},
+{
+"n": 67,
+"t": "Batch",
+"k": "st",
+"c": "p8",
+"g": "A batch is a group of items processed together at a chosen time.",
+"h": "<p>A batch is a bundle of work handled in one go.</p>"
+},
+{
+"n": 68,
+"t": "Variability",
+"k": "st",
+"c": "p8",
+"g": "Variability means similar cases do not all take the same time or follow the same path.",
+"h": "<p>Variability means \"it depends\".</p>"
+},
+{
+"n": 69,
+"t": "Backlog",
+"k": "st",
+"c": "p8",
+"g": "A backlog is unfinished work that has built up because work arrived faster than it was completed.",
+"h": "<p>A backlog is a pile of unfinished work.</p>"
+},
+{
+"n": 70,
+"t": "Failure demand",
+"k": "st",
+"c": "p8",
+"g": "Failure demand is extra work created because an earlier service or process did not solve the original need.",
+"h": "<p>It is the extra work you get because you did not do it right the first time.</p>"
+},
+{
+"n": 71,
+"t": "Observability",
+"k": "st",
+"c": "p9",
+"g": "Observability is the ability to see what is happening in a workflow: where each object is, which path it followed, and where problems occurred.",
+"h": "<p>Observability means you can see inside the workflow.</p>"
+},
+{
+"n": 72,
+"t": "Process mining",
+"k": "f",
+"c": "p9",
+"g": "Process mining uses time-stamped event data to rebuild the paths that cases actually followed.",
+"h": "<p>Process mining is like drawing a map from GPS tracks.</p>"
+},
+{
+"n": 73,
+"t": "Event log",
+"k": "st",
+"c": "p9",
+"g": "In process mining, the event log is the historical data used to rebuild workflows.",
+"h": "<p>It is the raw data that process mining reads.</p>"
+},
+{
+"n": 74,
+"t": "Cycle time",
+"k": "st",
+"c": "p9",
+"g": "Cycle time is the total elapsed time a case takes from a chosen start to a chosen finish.",
+"h": "<p>Cycle time is the total time on the clock.</p>"
+},
+{
+"n": 75,
+"t": "Waiting time",
+"k": "st",
+"c": "p9",
+"g": "Waiting time is the part of cycle time when no active work is being done on the object.",
+"h": "<p>It is the time the work just sits there.</p>"
+},
+{
+"n": 76,
+"t": "Current state",
+"k": "st",
+"c": "p9",
+"g": "Current state tells you the condition of an object right now.",
+"h": "<p>Current state answers: \"Where is it now?\"</p>"
+},
+{
+"n": 77,
+"t": "Historical state",
+"k": "st",
+"c": "p9",
+"g": "Historical state tells you what condition an object was in at an earlier time.",
+"h": "<p>Historical state answers: \"Where was it back then?\"</p>"
+},
+{
+"n": 78,
+"t": "Temporal truth",
+"k": "st",
+"c": "p9",
+"g": "Temporal truth means knowing when a fact became true and, when relevant, when it stopped being true.",
+"h": "<p>It is a fact together with its dates.</p>"
+},
+{
+"n": 79,
+"t": "Decision support",
+"k": "st",
+"c": "p10",
+"g": "Decision support is software that gives a person helpful information or recommendations while the person still makes the final choice.",
+"h": "<p>The software advises; the person decides.</p>"
+},
+{
+"n": 80,
+"t": "Assisted execution",
+"k": "st",
+"c": "p10",
+"g": "Assisted execution means software helps a person perform the work, while the person remains involved and responsible.",
+"h": "<p>The software does part of the work; the person checks it.</p>"
+},
+{
+"n": 81,
+"t": "Automation",
+"k": "st",
+"c": "p10",
+"g": "Automation means a system performs a defined action without the usual manual step.",
+"h": "<p>Automation means the system does it by itself.</p>"
+},
+{
+"n": 82,
+"t": "AI",
+"k": "st",
+"c": "p10",
+"g": "AI is software that performs tasks involving patterns, language, prediction, or judgment-like support.",
+"h": "<p>AI is a tool that can help with work. It is not a replacement for understanding the workflow.</p>"
+},
+{
+"n": 83,
+"t": "AML (Anti-Money Laundering)",
+"k": "st",
+"c": "p11",
+"g": "Rules and checks used to detect and prevent criminals from making illegal money look legitimate.",
+"h": "<p>AML work helps stop the financial system being used to hide illegal money.</p>"
+},
+{
+"n": 84,
+"t": "CAPA (Corrective and Preventive Action)",
+"k": "st",
+"c": "p11",
+"g": "A controlled way to fix the cause of a quality problem and reduce the chance of it happening again.",
+"h": "<p>CAPA corrects a problem and works to prevent its return.</p>"
+},
+{
+"n": 85,
+"t": "EDI (Electronic Data Interchange)",
+"k": "st",
+"c": "p11",
+"g": "A standard way for companies to exchange structured business documents directly between systems.",
+"h": "<p>EDI sends documents such as orders and invoices from system to system.</p>"
+},
+{
+"n": 86,
+"t": "S&amp;OP (Sales and Operations Planning)",
+"k": "st",
+"c": "p11",
+"g": "A planning process that balances expected customer demand with supply, inventory, and operating capacity.",
+"h": "<p>S&amp;OP helps the company align what customers may buy with what it can supply.</p>"
+},
+{
+"n": 87,
+"t": "QA (Quality Assurance)",
+"k": "st",
+"c": "p11",
+"g": "Planned work that checks and improves how quality is achieved, with the aim of preventing problems.",
+"h": "<p>QA helps the business produce consistent quality and prevent defects.</p>"
+},
+{
+"n": 88,
+"t": "PEP (Politically Exposed Person)",
+"k": "st",
+"c": "p11",
+"g": "A person whose prominent public role may create higher bribery or corruption risk and therefore needs extra checks.",
+"h": "<p>PEP status signals a need for stronger risk review; it does not by itself mean wrongdoing.</p>"
+},
+{
+"n": 89,
+"t": "ITSM (IT Service Management)",
+"k": "st",
+"c": "p11",
+"g": "The organized way an IT team designs, delivers, supports, and improves technology services for users.",
+"h": "<p>ITSM manages technology as a service to the business.</p>"
+},
+{
+"n": 90,
+"t": "BI (Business Intelligence)",
+"k": "st",
+"c": "p11",
+"g": "Tools and practices that turn business data into reports, dashboards, and analysis for decisions.",
+"h": "<p>BI helps people understand business data and make informed decisions.</p>"
+},
+{
+"n": 91,
+"t": "Business object \u2192 workflow \u2192 number",
+"k": "f",
+"c": "p12",
+"g": "Follow the business object through the workflow, then use measures to judge the result.",
+"h": "<p>SAP, Order-to-Cash, Accounts Receivable, an invoice, and DSO are different kinds of things.</p>"
+}
+];
+
+const SW={"p1": "#1e3a8a", "p2": "#9d174d", "p3": "#6d28d9", "p4": "#0f766e", "p5": "#155e75", "p6": "#b35c00", "p7": "#065f46", "p8": "#7c2d12", "p9": "#1d4ed8", "p10": "#be185d", "p11": "#5b21b6", "p12": "#0e7490"};
+
+
+const KEY='enterprise-workflow-vocab-known-v1';
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
+const saveKnown=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]));}catch(e){}};
+
+const KIND={st:'word',m:'finance',f:'flow'};
+const KCLS={st:'b-st',m:'b-m',f:'b-f'};
+
+let kind='all', query='';
+
+function stripHtml(html){
+  return String(html||'')
+    .replace(/<script[\s\S]*?<\/script>/gi,' ')
+    .replace(/<style[\s\S]*?<\/style>/gi,' ')
+    .replace(/<[^>]+>/g,' ')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')
+    .replace(/&nbsp;/g,' ').replace(/&middot;/g,'·')
+    .replace(/\s+/g,' ').trim().toLowerCase();
+}
+
+const PART_SEARCH=[];
+Object.keys(PART_INTROS).forEach(id=>{
+  const cat=CATS.find(c=>c.id===id);
+  PART_SEARCH.push({
+    id:'part-'+id+'-intro',
+    catId:id,
+    label:cat?cat.n:id,
+    text:stripHtml(PART_INTROS[id])
+  });
+});
+
+/* ---------- Additional Explanation ----------
+   The detailed notes live in the text/markdown blocks placed above this script.
+   Each topic starts with a line "@@ <topic number> <title>" followed by plain Markdown:
+   ## title, ### heading, paragraphs, - bullets, 1. numbered lists, | tables |,
+   ``` code fences, **bold**, `inline code`. A ```flow fence draws steps: "Label | description". */
+const escH=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function mdInline(s){
+  return s.split('`').map((part,i)=> i%2
+    ? '<code>'+escH(part)+'</code>'
+    : escH(part).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')).join('');
+}
+function mdRender(src){
+  const L=src.replace(/\r/g,'').split('\n');
+  const isBlock=l=>/^(#{2,3} |```|\||- |\d+\. )/.test(l);
+  let out='', i=0, m;
+  while(i<L.length){
+    const l=L[i];
+    if(!l.trim()){ i++; continue; }
+    if((m=l.match(/^```(\w*)\s*$/))){
+      const buf=[]; i++;
+      while(i<L.length && !/^```\s*$/.test(L[i])) buf.push(L[i++]);
+      i++;
+      if(m[1]==='flow'){
+        out+='<ol class="xflow">'+buf.filter(x=>x.trim()).map(x=>{
+          const k=x.indexOf('|');
+          return k<0 ? '<li><b>'+mdInline(x.trim())+'</b></li>'
+            : '<li><b>'+mdInline(x.slice(0,k).trim())+'</b><span>'+mdInline(x.slice(k+1).trim())+'</span></li>';
+        }).join('')+'</ol>';
+      } else {
+        out+='<pre class="dia'+(m[1]==='sql'?' sql':'')+'">'+escH(buf.join('\n'))+'</pre>';
+      }
+      continue;
+    }
+    if((m=l.match(/^(#{2,3}) (.*)$/))){
+      const tag=m[1].length===2?'h3':'h4';
+      out+='<'+tag+'>'+mdInline(m[2].trim().replace(/^\*\*|\*\*$/g,''))+'</'+tag+'>';
+      i++; continue;
+    }
+    if(l.startsWith('|')){
+      const rows=[];
+      while(i<L.length && L[i].startsWith('|')) rows.push(L[i++]);
+      const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const isSep=r=>/^\|[\s:|-]+$/.test(r.trim());
+      let body=rows, head='';
+      if(rows.length>1 && isSep(rows[1])){
+        head='<thead><tr>'+cells(rows[0]).map(c=>'<th>'+mdInline(c)+'</th>').join('')+'</tr></thead>';
+        body=rows.slice(2);
+      }
+      out+='<div class="tw"><table>'+head+'<tbody>'+
+        body.map(r=>'<tr>'+cells(r).map(c=>'<td>'+mdInline(c)+'</td>').join('')+'</tr>').join('')+
+        '</tbody></table></div>';
+      continue;
+    }
+    if(/^- /.test(l) || /^\d+\. /.test(l)){
+      const ordered=/^\d+\. /.test(l), re=ordered?/^\d+\. /:/^- /, items=[];
+      while(i<L.length && re.test(L[i])) items.push(L[i++].replace(re,''));
+      out+=(ordered?'<ol>':'<ul>')+items.map(x=>'<li>'+mdInline(x)+'</li>').join('')+(ordered?'</ol>':'</ul>');
+      continue;
+    }
+    const buf=[l]; i++;
+    while(i<L.length && L[i].trim() && !isBlock(L[i])) buf.push(L[i++]);
+    const txt=buf.join(' ');
+    out+= /^\*\*Remember:?\*\*/.test(txt)
+      ? '<div class="callout cd">'+mdInline(txt)+'</div>'
+      : '<p>'+mdInline(txt)+'</p>';
+  }
+  return out;
+}
+const EXTRA={};
+document.querySelectorAll('script[type="text/markdown"]').forEach(s=>{
+  s.textContent.split(/^@@[ \t]*(?=\d)/m).slice(1).forEach(chunk=>{
+    const m=chunk.match(/^(\d+)[^\n]*\n([\s\S]*)$/);
+    if(m) EXTRA[+m[1]]=mdRender(m[2]);
+  });
+});
+function exHtml(d){
+  if(!d.x) return '';
+  return '<details class="ex xp"><summary>Additional Explanation<span class="ex-tag">detailed notes</span></summary>'+
+    '<div class="ex-body md">'+d.x+
+    '<button type="button" class="ex-close" data-close-ex>Close &#9650;</button></div></details>';
+}
+
+DATA.forEach(d=>{
+  const cat=CATS.find(c=>c.id===d.c);
+  d.tl=d.t.toLowerCase();
+  d.gl=stripHtml(d.g);
+  d.cl=(cat?cat.n:'').toLowerCase();
+  d.x=EXTRA[d.n]||'';
+  d.mainText=stripHtml(d.t+' '+d.g+' '+d.h+' '+d.cl);
+  d.searchText=d.mainText+' '+stripHtml(d.x);
+});
+
+const main=document.getElementById('main'), nav=document.getElementById('nav');
+
+function build(){
+  let mHTML='', nHTML='<div class="nt">Contents</div>', lastG=null;
+  CATS.forEach((cat,ci)=>{
+    const items=DATA.filter(d=>d.c===cat.id);
+    if(!items.length) return;
+    const grp=GROUPS.find(g=>g.id===cat.g);
+    if(grp && cat.g!==lastG){
+      nHTML+='<div class="ngroup" data-navgroup="'+grp.id+'">'+grp.n+'</div>';
+      mHTML+='<div class="cat-banner" id="group-'+grp.id+'" data-group="'+grp.id+'"><div class="cb-head"><span class="cb-n">'+grp.n+'</span><span class="cb-s">'+grp.s+'</span></div><p class="cb-e">'+grp.e+'</p></div>';
+      lastG=cat.g;
+    }
+    mHTML+='<section class="sec" id="cat-'+cat.id+'"><div class="sh sh-'+cat.id+'"><div class="sn">'+(ci+1)+
+      '</div><div class="st">'+cat.n+'</div><span class="sc-sub">'+cat.sub+'</span></div>';
+    if(PART_INTROS[cat.id]) mHTML+=PART_INTROS[cat.id];
+    nHTML+='<div class="ng" data-navcat="'+cat.id+'"><i style="background:'+SW[cat.id]+'"></i>'+cat.n+
+      '<span>'+items.length+'</span></div>';
+    items.forEach(d=>{
+      const on=known.has(d.n);
+      mHTML+='<article class="entry" id="t'+d.n+'" data-n="'+d.n+'">'+
+        '<div class="e-no">'+String(d.n).padStart(2,'0')+'</div><div>'+
+        '<div class="e-head"><span class="e-term">'+d.t+'</span>'+
+        '<span class="badge '+KCLS[d.k]+'">'+KIND[d.k]+'</span>'+
+        '<span class="hint">click to reveal</span>'+
+        '<button class="e-known" aria-pressed="'+on+'" data-mark="'+d.n+'">'+(on?'&#10003; Known':'Mark known')+'</button>'+
+        '</div><div class="e-body"><div class="e-gist">'+d.g+'</div>'+d.h+exHtml(d)+'</div></div></article>';
+      nHTML+='<a href="#t'+d.n+'" data-navterm="'+d.n+'">'+d.t+'</a>';
+    });
+    mHTML+='</section>';
+  });
+  mHTML+='<div class="empty" id="empty" hidden><b>Nothing to show</b>Switch the kind filter back to All.</div>';
+  main.innerHTML=mHTML; nav.innerHTML=nHTML;
+}
+build();
+
+function visible(d){ return kind==='all' || d.k===kind; }
+function applyFilter(){
+  let shown=0;
+  DATA.forEach(d=>{
+    const el=document.getElementById('t'+d.n);
+    const on=visible(d);
+    if(el) el.hidden=!on;
+    const a=nav.querySelector('[data-navterm="'+d.n+'"]');
+    if(a) a.hidden=!on;
+    if(on) shown++;
+  });
+  CATS.forEach(cat=>{
+    const items=DATA.filter(d=>d.c===cat.id && visible(d));
+    const sec=document.getElementById('cat-'+cat.id);
+    const ng=nav.querySelector('[data-navcat="'+cat.id+'"]');
+    const hide=!items.length;
+    if(sec) sec.hidden=hide;
+    if(ng){ ng.hidden=hide; const sp=ng.querySelector('span'); if(sp) sp.textContent=items.length; }
+  });
+  GROUPS.forEach(grp=>{
+    const any=CATS.some(c=>c.g===grp.id && DATA.some(d=>d.c===c.id && visible(d)));
+    const navG=nav.querySelector('[data-navgroup="'+grp.id+'"]');
+    const ban=document.getElementById('group-'+grp.id);
+    if(navG) navG.hidden=!any;
+    if(ban) ban.hidden=!any;
+  });
+  const empty=document.getElementById('empty');
+  if(empty) empty.hidden=shown>0;
+  if(query) runSearch(true);
+  updateNavSpy();
+}
+
+const q=document.getElementById('q'), clr=document.getElementById('clr'), hitsEl=document.getElementById('hits');
+let matches=[], mi=0;
+
+function textMatches(text){ return text.includes(query); }
+function scoreChapter(d){
+  let s=0;
+  if(d.tl.includes(query)) s+=100;
+  if(d.gl.includes(query)) s+=40;
+  if(d.searchText.includes(query)) s+=10;
+  if(d.cl.includes(query)) s+=5;
+  return s;
+}
+function makeSnippet(text){
+  const i=text.indexOf(query); if(i<0) return '';
+  const a=Math.max(0,i-28), b=Math.min(text.length,i+query.length+36);
+  return (a>0?'…':'')+text.slice(a,b).trim()+(b<text.length?'…':'');
+}
+function findMatches(){
+  if(!query) return [];
+  const out=[];
+  PART_SEARCH.forEach(p=>{
+    if(!textMatches(p.text)) return;
+    const first=DATA.find(d=>d.c===p.catId && visible(d));
+    if(!first) return;
+    out.push({kind:'part', d:first, elId:p.id, label:p.label, score:80, snippet:makeSnippet(p.text)});
+  });
+  DATA.forEach(d=>{
+    if(!visible(d)) return;
+    if(!textMatches(d.searchText)) return;
+    const score=scoreChapter(d);
+    out.push({kind:'chapter', d, score, snippet:makeSnippet(d.searchText)});
+  });
+  out.sort((a,b)=>b.score-a.score || a.d.n-b.d.n);
+  return out;
+}
+function clearSearchMarks(){
+  document.querySelectorAll('mark.srch-mark').forEach(m=>{
+    const p=m.parentNode;
+    if(p) p.replaceChild(document.createTextNode(m.textContent), m);
+    p&&p.normalize();
+  });
+}
+function highlightQuery(root){
+  if(!root || !query) return;
+  const walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p=n.parentElement;
+      if(p&&(p.closest('script,style,button,.e-known')||p.tagName==='MARK')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    const text=node.nodeValue;
+    const lower=text.toLowerCase();
+    const i=lower.indexOf(query);
+    if(i<0) return;
+    const before=document.createTextNode(text.slice(0,i));
+    const mark=document.createElement('mark');
+    mark.className='srch-mark';
+    mark.textContent=text.slice(i,i+query.length);
+    const after=document.createTextNode(text.slice(i+query.length));
+    const frag=document.createDocumentFragment();
+    frag.appendChild(before); frag.appendChild(mark); frag.appendChild(after);
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+function markHit(match, scroll){
+  document.querySelectorAll('.entry.hit').forEach(e=>e.classList.remove('hit'));
+  document.querySelectorAll('.part-intro.hit').forEach(e=>e.classList.remove('hit'));
+  nav.querySelectorAll('a.hit').forEach(a=>a.classList.remove('hit'));
+  clearSearchMarks();
+  // Explanations that search opened: close them once the hit moves to another topic.
+  main.querySelectorAll('details.ex[data-auto]').forEach(x=>{
+    if(match && !x.closest('#t'+match.d.n)) x.open=false;
+    if(!match || !x.open) x.removeAttribute('data-auto');
+  });
+  if(!match) return;
+  if(match.kind==='part'){
+    const pel=document.getElementById(match.elId);
+    if(pel){
+      pel.classList.add('hit');
+      if(scroll) pel.scrollIntoView({behavior:'smooth',block:'start'});
+      highlightQuery(pel);
+    }
+  }
+  const el=document.getElementById('t'+match.d.n);
+  if(el){
+    requestAnimationFrame(()=>{
+      el.classList.add('hit');
+      if(scroll && match.kind!=='part') el.scrollIntoView({behavior:'smooth',block:'start'});
+      const body=el.querySelector('.e-body');
+      if(body){
+        if(match.kind==='chapter') body.classList.add('shown');
+        if(match.kind==='chapter') highlightQuery(body);
+        // Match sits only inside the collapsed Additional Explanation: open it so the hit is visible.
+        const ex=body.querySelector('details.ex');
+        if(match.kind==='chapter' && ex && !ex.open && !match.d.mainText.includes(query)
+           && ex.querySelector('mark.srch-mark')){
+          ex.open=true; ex.setAttribute('data-auto','');
+          if(scroll) ex.querySelector('mark.srch-mark').scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      }
+    });
+  }
+  const a=nav.querySelector('[data-navterm="'+match.d.n+'"]');
+  if(a){a.classList.add('hit');a.scrollIntoView({block:'nearest'});}
+}
+function runSearch(keepPosition){
+  matches=findMatches();
+  if(!query){ mi=0; markHit(null); hitsEl.hidden=true; hitsEl.classList.remove('none'); return; }
+  hitsEl.hidden=false;
+  if(!matches.length){
+    mi=0; markHit(null);
+    hitsEl.classList.add('none');
+    hitsEl.textContent='no match';
+    return;
+  }
+  hitsEl.classList.remove('none');
+  if(!keepPosition || mi>=matches.length) mi=0;
+  const m=matches[mi];
+  let label=m.kind==='part' ? m.label : m.d.t;
+  if(m.snippet) label+=' — '+m.snippet;
+  const more=matches.length>1?'  (↵ next)':'';
+  hitsEl.textContent=(mi+1)+' of '+matches.length+': '+label+more;
+  hitsEl.title=label;
+  markHit(m,true);
+}
+function step(dir){
+  if(!matches.length) return;
+  mi=(mi+dir+matches.length)%matches.length;
+  runSearch(true);
+}
+
+q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();clr.hidden=!q.value;runSearch(false);});
+q.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();step(e.shiftKey?-1:1);}
+  else if(e.key==='Escape'){q.value='';query='';clr.hidden=true;runSearch(false);}
+});
+clr.addEventListener('click',()=>{q.value='';query='';clr.hidden=true;runSearch(false);q.focus();});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.kind;
+  document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+  applyFilter();
+}));
+
+function refreshProgress(){
+  const n=known.size;
+  document.getElementById('progTxt').textContent=n+' / '+DATA.length+' known';
+  document.getElementById('progBar').style.width=Math.round(n/DATA.length*100)+'%';
+}
+function setKnown(n,on){
+  on?known.add(n):known.delete(n); saveKnown();
+  const b=main.querySelector('[data-mark="'+n+'"]');
+  if(b){b.setAttribute('aria-pressed',String(on));b.innerHTML=on?'&#10003; Known':'Mark known';}
+  refreshProgress();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close-ex]');
+  if(!c) return;
+  const d=c.closest('details.ex');
+  if(d){d.open=false; d.scrollIntoView({block:'nearest'});}
+  e.stopPropagation();
+});
+main.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mark]');
+  if(b){setKnown(+b.dataset.mark, b.getAttribute('aria-pressed')!=='true');return;}
+  if(e.target.closest('details.ex')) return;
+  if(document.body.classList.contains('selftest')){
+    const body=e.target.closest('.e-body');
+    if(body) body.classList.toggle('shown');
+  }
+});
+document.getElementById('resetProg').addEventListener('click',()=>{
+  if(!known.size || confirm('Clear progress for all '+known.size+' words marked known?')){
+    known.clear();saveKnown();
+    main.querySelectorAll('[data-mark]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='Mark known';});
+    refreshProgress();
+  }
+});
+refreshProgress();
+
+const mask=document.getElementById('mask');
+mask.addEventListener('click',()=>{
+  const on=mask.getAttribute('aria-pressed')!=='true';
+  mask.setAttribute('aria-pressed',String(on));
+  document.body.classList.toggle('selftest',on);
+  if(!on) main.querySelectorAll('.e-body.shown').forEach(x=>x.classList.remove('shown'));
+});
+
+function setNavActive(n, scrollNav){
+  nav.querySelectorAll('a.on').forEach(x=>x.classList.remove('on'));
+  const a=nav.querySelector('[data-navterm="'+n+'"]');
+  if(a && !a.hidden){
+    a.classList.add('on');
+    if(scrollNav) a.scrollIntoView({block:'nearest'});
+  }
+}
+function updateNavSpy(){
+  const tbh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||53;
+  const line=tbh+14;
+  let current=null;
+  main.querySelectorAll('.entry:not([hidden])').forEach(el=>{
+    if(el.getBoundingClientRect().top<=line) current=el;
+  });
+  if(current) setNavActive(+current.dataset.n, false);
+}
+let spyTick=false;
+window.addEventListener('scroll',()=>{
+  if(spyTick) return;
+  spyTick=true;
+  requestAnimationFrame(()=>{ spyTick=false; updateNavSpy(); });
+},{passive:true});
+nav.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-navterm]');
+  if(!a) return;
+  setNavActive(+a.dataset.navterm, true);
+});
+window.addEventListener('hashchange',()=>{
+  const m=location.hash.match(/^#t(\d+)$/);
+  if(m) setNavActive(+m[1], true);
+});
+
+const ov=document.getElementById('ov');
+let deck=[], idx=0, revealed=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function openRev(){
+  deck=shuffle(DATA.filter(visible).slice());
+  if(!deck.length){alert('No words match the current kind filter — switch it back to All.');return;}
+  idx=0; ov.classList.add('open');
+  document.getElementById('rvDone').hidden=true;
+  document.getElementById('rvLive').hidden=false;
+  show(); document.getElementById('rvClose').focus();
+}
+function closeRev(){ov.classList.remove('open');}
+function show(){
+  const d=deck[idx]; revealed=false;
+  document.getElementById('rvCnt').textContent=(idx+1)+' / '+deck.length;
+  document.getElementById('rvCat').textContent=CATS.find(c=>c.id===d.c).n;
+  document.querySelector('.card-top').style.background=SW[d.c];
+  document.getElementById('rvTerm').innerHTML=d.t;
+  const kb=document.getElementById('rvKind');
+  kb.textContent=KIND[d.k]; kb.className='badge '+KCLS[d.k];
+  const ans=document.getElementById('rvAns');
+  ans.innerHTML='<div class="e-gist">'+d.g+'</div>'+d.h+exHtml(d);
+  ans.classList.add('hide'); ans.scrollTop=0;
+  document.getElementById('rvBar').style.width=Math.round(idx/deck.length*100)+'%';
+  foot();
+}
+function foot(){
+  document.getElementById('rvFoot').innerHTML = revealed
+    ? '<button class="big big-again" data-act="again">Still learning</button>'+
+      '<button class="big big-ok" data-act="ok">&#10003; I know this</button>'+
+      '<span class="kb">1 / 2 &middot; Esc to close</span>'
+    : '<button class="nav-b" data-act="prev">&larr;</button>'+
+      '<button class="big big-show" data-act="show">Show answer</button>'+
+      '<button class="nav-b" data-act="skip">Skip &rarr;</button>'+
+      '<span class="kb">Space to reveal &middot; Esc to close</span>';
+}
+function reveal(){revealed=true;document.getElementById('rvAns').classList.remove('hide');foot();}
+function next(){
+  if(idx>=deck.length-1){
+    document.getElementById('rvLive').hidden=true;
+    document.getElementById('rvDone').hidden=false;
+    document.getElementById('rvBar').style.width='100%';
+    document.getElementById('rvDoneTxt').textContent=
+      'You went through '+deck.length+' cards. '+known.size+' of '+DATA.length+' words are now marked known.';
+    return;
+  }
+  idx++; show();
+}
+document.getElementById('startRev').addEventListener('click',openRev);
+document.getElementById('rvClose').addEventListener('click',closeRev);
+document.getElementById('rvRestart').addEventListener('click',openRev);
+ov.addEventListener('click',e=>{if(e.target===ov)closeRev();});
+document.getElementById('rvFoot').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const a=b.dataset.act;
+  if(a==='show') reveal();
+  else if(a==='skip') next();
+  else if(a==='prev'){ if(idx>0){idx--;show();} }
+  else if(a==='ok'){ setKnown(deck[idx].n,true); next(); }
+  else if(a==='again'){ setKnown(deck[idx].n,false); next(); }
+});
+
+document.addEventListener('keydown',e=>{
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if(ov.classList.contains('open')){
+    if(e.key==='Escape') closeRev();
+    else if(e.key===' '){e.preventDefault(); revealed?next():reveal();}
+    else if(e.key==='ArrowRight') next();
+    else if(e.key==='ArrowLeft'&&idx>0){idx--;show();}
+    else if(e.key==='1'&&revealed){setKnown(deck[idx].n,false);next();}
+    else if(e.key==='2'&&revealed){setKnown(deck[idx].n,true);next();}
+    return;
+  }
+  if(e.key==='/'&&!typing){e.preventDefault();q.focus();q.select();}
+  else if(e.key==='Escape'&&typing){q.value='';query='';clr.hidden=true;runSearch(false);q.blur();}
+});
+
+document.getElementById('pill-count').textContent=DATA.length+' words';
+applyFilter();
+const sm=location.hash.match(/^#s(\d+)$/);
+if(sm){const tg=document.getElementById('cat-p'+sm[1]); if(tg) setTimeout(()=>{tg.scrollIntoView(); window.scrollBy(0,-70);},0);}
+const hashMatch=location.hash.match(/^#t(\d+)$/);
+if(hashMatch) setNavActive(+hashMatch[1], true);
+else updateNavSpy();
+
+</script>
+</body>
+</html>
